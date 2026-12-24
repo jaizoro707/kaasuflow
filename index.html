@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -8,16 +8,19 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0E13'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='none' stroke='%23F8FAFC' stroke-width='4'/%3E%3Cpath d='M22 22l10-8 8 8' fill='none' stroke='%2310B981' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>
     try {
+      var _tColors = { obsidian: '#050609', dark: '#050609', frost: '#EEF2F8', light: '#EEF2F8', ocean: '#040B14', emerald: '#04100C', aurora: '#090612' };
+      var _tMap = { dark: 'obsidian', light: 'frost' };
       var _kf = JSON.parse(localStorage.getItem('kaasuflow_state_v2') || '{}');
-      if (_kf && (_kf.theme === 'light' || _kf.theme === 'dark')) {
-        document.documentElement.setAttribute('data-theme', _kf.theme);
-        document.getElementById('meta-theme-color').setAttribute('content', _kf.theme === 'dark' ? '#050609' : '#EEF2F8');
+      var _t = _tMap[_kf.theme] || _kf.theme;
+      if (_t && _tColors[_t]) {
+        document.documentElement.setAttribute('data-theme', _t);
+        document.getElementById('meta-theme-color').setAttribute('content', _tColors[_t]);
       }
     } catch (e) {}
   </script>
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS — DUAL DARK & WHITE LIQUID GLASS SYSTEM
+       1. DESIGN TOKENS — 5 LIQUID GLASS THEMES
        ========================================================================== */
     :root {
       --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,6 +31,8 @@
       --transition-theme: background-color 0.16s ease, color 0.16s ease;
     }
 
+    /* THEME 1: OBSIDIAN (Liquid Silver on Deep Obsidian) */
+    html[data-theme="obsidian"],
     html[data-theme="dark"] {
       color-scheme: dark;
       --bg-page: #050609;
@@ -35,50 +40,45 @@
       --text-primary: #F8FAFC;
       --text-secondary: #A3B1C6;
       --text-muted: #6B7A90;
+      --accent: #E2E8F0;
 
-      /* Solid semi-opaque fallbacks first */
       --glass-bg-fallback: #141720;
       --glass-card-fallback: #1B202E;
       --glass-bg: rgba(255, 255, 255, 0.08);
       --glass-bg-elevated: rgba(255, 255, 255, 0.13);
-      --glass-card-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(15, 19, 28, 0.42) 68%, rgba(255, 255, 255, 0.13) 100%);
+      --glass-card-bg: linear-gradient(142deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 36%, rgba(12, 16, 26, 0.44) 68%, rgba(255, 255, 255, 0.14) 100%);
       --glass-border: rgba(255, 255, 255, 0.28);
       --glass-border-subtle: rgba(255, 255, 255, 0.14);
-      --glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
       --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
 
-      /* Glossy surface overlays (zero blur cost) */
-      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0.18) 100%);
+      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(0, 0, 0, 0.18) 100%);
       --gloss-row-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.24);
       --gloss-btn-primary: linear-gradient(180deg, #FFFFFF 0%, #EFF4FA 50%, #CBD5E1 100%);
       --gloss-btn-primary-shadow: inset 0 1.5px 0 #FFFFFF, inset 0 -1.5px 0 rgba(15, 23, 42, 0.18), 0 10px 26px rgba(0, 0, 0, 0.36);
-      --gloss-btn-secondary: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.10) 100%);
-      --gloss-sheen: linear-gradient(115deg, transparent 8%, rgba(255, 255, 255, 0.22) 26%, rgba(255, 255, 255, 0.05) 42%, transparent 56%);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.11) 100%);
+      --gloss-sheen: linear-gradient(118deg, transparent 8%, rgba(255, 255, 255, 0.24) 24%, rgba(255, 255, 255, 0.05) 40%, transparent 56%);
 
-      /* High-contrast semi-solid list surfaces for razor-sharp typography */
-      --surface-row: rgba(20, 24, 34, 0.88);
+      --surface-row: rgba(20, 24, 34, 0.86);
       --surface-row-hover: rgba(30, 35, 48, 0.96);
       --surface-input: rgba(255, 255, 255, 0.08);
       --surface-sheet: linear-gradient(180deg, rgba(24, 29, 40, 0.98) 0%, rgba(12, 15, 21, 0.98) 100%);
-      --surface-nav: linear-gradient(180deg, rgba(36, 42, 56, 0.86) 0%, rgba(16, 19, 28, 0.90) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(36, 42, 56, 0.84) 0%, rgba(14, 17, 25, 0.90) 100%);
 
-      /* High-contrast monochrome primary buttons */
       --btn-solid-bg: #F8FAFC;
       --btn-solid-text: #07080B;
       --btn-secondary-bg: rgba(255, 255, 255, 0.11);
       --btn-secondary-text: #F8FAFC;
 
-      /* Semantic money colors */
       --income: #10B981;
       --income-soft: rgba(16, 185, 129, 0.16);
       --expense: #F43F5E;
       --expense-soft: rgba(244, 63, 94, 0.16);
 
-      /* Floating ambient monochrome orbs */
-      --orb-1: radial-gradient(circle, rgba(241, 245, 249, 0.28) 0%, rgba(148, 163, 184, 0.08) 52%, transparent 72%);
+      --orb-1: radial-gradient(circle, rgba(241, 245, 249, 0.30) 0%, rgba(148, 163, 184, 0.09) 52%, transparent 72%);
       --orb-2: radial-gradient(circle, rgba(203, 213, 225, 0.22) 0%, rgba(71, 85, 105, 0.06) 54%, transparent 72%);
-      --orb-3: radial-gradient(circle, rgba(226, 232, 240, 0.18) 0%, rgba(30, 41, 59, 0.03) 58%, transparent 75%);
-      --glare-color: rgba(255, 255, 255, 0.34);
+      --orb-3: radial-gradient(circle, rgba(226, 232, 240, 0.19) 0%, rgba(30, 41, 59, 0.03) 58%, transparent 75%);
+      --glare-color: rgba(255, 255, 255, 0.36);
       --chip-bg: rgba(255, 255, 255, 0.12);
       --chip-active-bg: #F8FAFC;
       --chip-active-text: #07080B;
@@ -86,36 +86,39 @@
       --backdrop-scrim: rgba(0, 0, 0, 0.66);
     }
 
+    /* THEME 2: FROST (Crystal Liquid Mirror on Ice White) */
+    html[data-theme="frost"],
     html[data-theme="light"] {
       color-scheme: light;
-      --bg-page: #E2E8F2;
+      --bg-page: #DFE6F1;
       --bg-frame: #EEF2F8;
       --text-primary: #0B0F19;
       --text-secondary: #475569;
       --text-muted: #64748B;
+      --accent: #0F172A;
 
       --glass-bg-fallback: #FFFFFF;
       --glass-card-fallback: #FFFFFF;
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.88);
-      --glass-card-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.68) 44%, rgba(226, 232, 240, 0.62) 72%, rgba(255, 255, 255, 0.90) 100%);
-      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.90);
+      --glass-card-bg: linear-gradient(142deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.66) 44%, rgba(214, 224, 238, 0.62) 72%, rgba(255, 255, 255, 0.92) 100%);
+      --glass-border: rgba(255, 255, 255, 0.98);
       --glass-border-subtle: rgba(15, 23, 42, 0.09);
       --glass-highlight: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgba(15, 23, 42, 0.07);
       --glass-shadow: 0 22px 48px rgba(15, 23, 42, 0.12), 0 6px 14px rgba(15, 23, 42, 0.06);
 
-      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 52%, rgba(226, 232, 240, 0.52) 100%);
+      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 52%, rgba(226, 232, 240, 0.54) 100%);
       --gloss-row-highlight: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.06);
       --gloss-btn-primary: linear-gradient(180deg, #334155 0%, #111827 50%, #05070B 100%);
       --gloss-btn-primary-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), inset 0 -1.5px 0 rgba(0, 0, 0, 0.52), 0 10px 24px rgba(15, 23, 42, 0.24);
       --gloss-btn-secondary: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.84) 55%, rgba(226, 232, 240, 0.72) 100%);
-      --gloss-sheen: linear-gradient(115deg, transparent 8%, rgba(255, 255, 255, 0.82) 26%, rgba(255, 255, 255, 0.22) 42%, transparent 56%);
+      --gloss-sheen: linear-gradient(118deg, transparent 8%, rgba(255, 255, 255, 0.86) 24%, rgba(255, 255, 255, 0.24) 40%, transparent 56%);
 
       --surface-row: rgba(255, 255, 255, 0.90);
       --surface-row-hover: rgba(255, 255, 255, 1);
       --surface-input: rgba(15, 23, 42, 0.05);
       --surface-sheet: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
-      --surface-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 241, 248, 0.88) 100%);
 
       --btn-solid-bg: #0B0F19;
       --btn-solid-text: #FFFFFF;
@@ -127,15 +130,177 @@
       --expense: #E11D48;
       --expense-soft: rgba(225, 29, 72, 0.12);
 
-      --orb-1: radial-gradient(circle, rgba(148, 163, 184, 0.40) 0%, rgba(203, 213, 225, 0.16) 52%, transparent 72%);
-      --orb-2: radial-gradient(circle, rgba(186, 214, 245, 0.50) 0%, rgba(226, 232, 240, 0.18) 52%, transparent 72%);
-      --orb-3: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(203, 213, 225, 0.24) 58%, transparent 75%);
-      --glare-color: rgba(255, 255, 255, 0.88);
+      --orb-1: radial-gradient(circle, rgba(148, 163, 184, 0.42) 0%, rgba(203, 213, 225, 0.16) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(165, 205, 248, 0.54) 0%, rgba(226, 232, 240, 0.20) 52%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(203, 213, 225, 0.26) 58%, transparent 75%);
+      --glare-color: rgba(255, 255, 255, 0.90);
       --chip-bg: rgba(15, 23, 42, 0.06);
       --chip-active-bg: #0B0F19;
       --chip-active-text: #FFFFFF;
       --divider: rgba(15, 23, 42, 0.07);
       --backdrop-scrim: rgba(15, 23, 42, 0.36);
+    }
+
+    /* THEME 3: OCEAN (Aqua Sapphire Liquid Glass) */
+    html[data-theme="ocean"] {
+      color-scheme: dark;
+      --bg-page: #040B14;
+      --bg-frame: #040B14;
+      --text-primary: #F0F9FF;
+      --text-secondary: #93C5E8;
+      --text-muted: #5C8FB3;
+      --accent: #38BDF8;
+
+      --glass-bg-fallback: #0D1E30;
+      --glass-card-fallback: #102840;
+      --glass-bg: rgba(56, 189, 248, 0.10);
+      --glass-bg-elevated: rgba(56, 189, 248, 0.16);
+      --glass-card-bg: linear-gradient(142deg, rgba(125, 211, 252, 0.30) 0%, rgba(56, 189, 248, 0.10) 38%, rgba(6, 22, 38, 0.56) 68%, rgba(45, 212, 191, 0.18) 100%);
+      --glass-border: rgba(125, 211, 252, 0.34);
+      --glass-border-subtle: rgba(125, 211, 252, 0.16);
+      --glass-highlight: inset 0 1.5px 0 rgba(186, 230, 253, 0.55), inset 0 -1px 0 rgba(45, 212, 191, 0.14);
+      --glass-shadow: 0 22px 56px rgba(0, 12, 28, 0.68), 0 6px 20px rgba(14, 165, 233, 0.12);
+
+      --gloss-surface: linear-gradient(180deg, rgba(125, 211, 252, 0.15) 0%, rgba(56, 189, 248, 0.03) 46%, rgba(2, 10, 22, 0.24) 100%);
+      --gloss-row-highlight: inset 0 1px 0 rgba(186, 230, 253, 0.26), inset 0 -1px 0 rgba(0, 8, 20, 0.32), 0 6px 18px rgba(0, 10, 24, 0.30);
+      --gloss-btn-primary: linear-gradient(180deg, #E0F2FE 0%, #38BDF8 55%, #0284C7 100%);
+      --gloss-btn-primary-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 0 -1.5px 0 rgba(3, 105, 161, 0.45), 0 10px 26px rgba(14, 165, 233, 0.30);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(125, 211, 252, 0.22) 0%, rgba(14, 165, 233, 0.07) 52%, rgba(45, 212, 191, 0.12) 100%);
+      --gloss-sheen: linear-gradient(118deg, transparent 8%, rgba(186, 230, 253, 0.30) 24%, rgba(56, 189, 248, 0.06) 40%, transparent 56%);
+
+      --surface-row: rgba(11, 26, 44, 0.84);
+      --surface-row-hover: rgba(16, 36, 60, 0.94);
+      --surface-input: rgba(56, 189, 248, 0.09);
+      --surface-sheet: linear-gradient(180deg, rgba(12, 30, 50, 0.98) 0%, rgba(5, 13, 24, 0.98) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(16, 42, 68, 0.84) 0%, rgba(6, 16, 30, 0.90) 100%);
+
+      --btn-solid-bg: #38BDF8;
+      --btn-solid-text: #031524;
+      --btn-secondary-bg: rgba(56, 189, 248, 0.14);
+      --btn-secondary-text: #E0F2FE;
+
+      --income: #2DD4BF;
+      --income-soft: rgba(45, 212, 191, 0.16);
+      --expense: #FB7185;
+      --expense-soft: rgba(251, 113, 133, 0.16);
+
+      --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0.12) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(45, 212, 191, 0.32) 0%, rgba(20, 184, 166, 0.08) 54%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(125, 211, 252, 0.28) 0%, rgba(2, 132, 199, 0.05) 58%, transparent 75%);
+      --glare-color: rgba(186, 230, 253, 0.42);
+      --chip-bg: rgba(56, 189, 248, 0.14);
+      --chip-active-bg: #38BDF8;
+      --chip-active-text: #031524;
+      --divider: rgba(125, 211, 252, 0.12);
+      --backdrop-scrim: rgba(2, 8, 18, 0.68);
+    }
+
+    /* THEME 4: EMERALD (Liquid Jade Mint Glass) */
+    html[data-theme="emerald"] {
+      color-scheme: dark;
+      --bg-page: #04100C;
+      --bg-frame: #04100C;
+      --text-primary: #ECFDF5;
+      --text-secondary: #86D4B8;
+      --text-muted: #529B82;
+      --accent: #10B981;
+
+      --glass-bg-fallback: #0B221A;
+      --glass-card-fallback: #0F2E24;
+      --glass-bg: rgba(16, 185, 129, 0.10);
+      --glass-bg-elevated: rgba(52, 211, 153, 0.16);
+      --glass-card-bg: linear-gradient(142deg, rgba(110, 231, 183, 0.28) 0%, rgba(16, 185, 129, 0.10) 38%, rgba(4, 24, 18, 0.56) 68%, rgba(52, 211, 153, 0.18) 100%);
+      --glass-border: rgba(110, 231, 183, 0.32);
+      --glass-border-subtle: rgba(110, 231, 183, 0.16);
+      --glass-highlight: inset 0 1.5px 0 rgba(167, 243, 208, 0.52), inset 0 -1px 0 rgba(16, 185, 129, 0.14);
+      --glass-shadow: 0 22px 56px rgba(0, 16, 10, 0.68), 0 6px 20px rgba(16, 185, 129, 0.12);
+
+      --gloss-surface: linear-gradient(180deg, rgba(110, 231, 183, 0.14) 0%, rgba(16, 185, 129, 0.03) 46%, rgba(2, 12, 8, 0.24) 100%);
+      --gloss-row-highlight: inset 0 1px 0 rgba(167, 243, 208, 0.24), inset 0 -1px 0 rgba(0, 10, 6, 0.32), 0 6px 18px rgba(0, 14, 10, 0.30);
+      --gloss-btn-primary: linear-gradient(180deg, #D1FAE5 0%, #34D399 55%, #059669 100%);
+      --gloss-btn-primary-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 0 -1.5px 0 rgba(4, 120, 87, 0.45), 0 10px 26px rgba(16, 185, 129, 0.28);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(110, 231, 183, 0.22) 0%, rgba(16, 185, 129, 0.07) 52%, rgba(52, 211, 153, 0.12) 100%);
+      --gloss-sheen: linear-gradient(118deg, transparent 8%, rgba(167, 243, 208, 0.28) 24%, rgba(16, 185, 129, 0.06) 40%, transparent 56%);
+
+      --surface-row: rgba(10, 29, 22, 0.84);
+      --surface-row-hover: rgba(15, 42, 32, 0.94);
+      --surface-input: rgba(52, 211, 153, 0.09);
+      --surface-sheet: linear-gradient(180deg, rgba(11, 34, 26, 0.98) 0%, rgba(4, 16, 12, 0.98) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(16, 46, 35, 0.84) 0%, rgba(6, 20, 15, 0.90) 100%);
+
+      --btn-solid-bg: #34D399;
+      --btn-solid-text: #032017;
+      --btn-secondary-bg: rgba(52, 211, 153, 0.14);
+      --btn-secondary-text: #D1FAE5;
+
+      --income: #34D399;
+      --income-soft: rgba(52, 211, 153, 0.16);
+      --expense: #FB7185;
+      --expense-soft: rgba(251, 113, 133, 0.16);
+
+      --orb-1: radial-gradient(circle, rgba(52, 211, 153, 0.40) 0%, rgba(16, 185, 129, 0.12) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(132, 204, 22, 0.26) 0%, rgba(16, 185, 129, 0.07) 54%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(110, 231, 183, 0.26) 0%, rgba(5, 150, 105, 0.05) 58%, transparent 75%);
+      --glare-color: rgba(167, 243, 208, 0.40);
+      --chip-bg: rgba(52, 211, 153, 0.13);
+      --chip-active-bg: #34D399;
+      --chip-active-text: #032017;
+      --divider: rgba(110, 231, 183, 0.12);
+      --backdrop-scrim: rgba(2, 10, 7, 0.68);
+    }
+
+    /* THEME 5: AURORA (Iridescent Violet-Rose Liquid Glass) */
+    html[data-theme="aurora"] {
+      color-scheme: dark;
+      --bg-page: #090612;
+      --bg-frame: #090612;
+      --text-primary: #FAF5FF;
+      --text-secondary: #C4B5FD;
+      --text-muted: #8B7BB8;
+      --accent: #C084FC;
+
+      --glass-bg-fallback: #1B1330;
+      --glass-card-fallback: #23183D;
+      --glass-bg: rgba(167, 139, 250, 0.10);
+      --glass-bg-elevated: rgba(192, 132, 252, 0.17);
+      --glass-card-bg: linear-gradient(142deg, rgba(216, 180, 254, 0.30) 0%, rgba(167, 139, 250, 0.12) 38%, rgba(22, 12, 38, 0.56) 68%, rgba(244, 114, 182, 0.20) 100%);
+      --glass-border: rgba(216, 180, 254, 0.34);
+      --glass-border-subtle: rgba(196, 181, 253, 0.16);
+      --glass-highlight: inset 0 1.5px 0 rgba(243, 232, 255, 0.54), inset 0 -1px 0 rgba(236, 72, 153, 0.14);
+      --glass-shadow: 0 22px 56px rgba(10, 2, 24, 0.70), 0 6px 20px rgba(168, 85, 247, 0.14);
+
+      --gloss-surface: linear-gradient(180deg, rgba(216, 180, 254, 0.15) 0%, rgba(167, 139, 250, 0.03) 46%, rgba(10, 4, 22, 0.24) 100%);
+      --gloss-row-highlight: inset 0 1px 0 rgba(233, 213, 255, 0.25), inset 0 -1px 0 rgba(8, 2, 18, 0.32), 0 6px 18px rgba(10, 2, 22, 0.32);
+      --gloss-btn-primary: linear-gradient(180deg, #F3E8FF 0%, #C084FC 55%, #9333EA 100%);
+      --gloss-btn-primary-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 0 -1.5px 0 rgba(107, 33, 168, 0.45), 0 10px 26px rgba(168, 85, 247, 0.32);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(216, 180, 254, 0.22) 0%, rgba(167, 139, 250, 0.07) 52%, rgba(244, 114, 182, 0.13) 100%);
+      --gloss-sheen: linear-gradient(118deg, transparent 8%, rgba(243, 232, 255, 0.30) 24%, rgba(244, 114, 182, 0.08) 40%, transparent 56%);
+
+      --surface-row: rgba(24, 16, 42, 0.84);
+      --surface-row-hover: rgba(34, 22, 58, 0.94);
+      --surface-input: rgba(192, 132, 252, 0.09);
+      --surface-sheet: linear-gradient(180deg, rgba(28, 18, 48, 0.98) 0%, rgba(11, 7, 22, 0.98) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(38, 24, 62, 0.84) 0%, rgba(14, 8, 28, 0.90) 100%);
+
+      --btn-solid-bg: #C084FC;
+      --btn-solid-text: #160728;
+      --btn-secondary-bg: rgba(192, 132, 252, 0.14);
+      --btn-secondary-text: #F3E8FF;
+
+      --income: #34D399;
+      --income-soft: rgba(52, 211, 153, 0.16);
+      --expense: #FB7185;
+      --expense-soft: rgba(251, 113, 133, 0.18);
+
+      --orb-1: radial-gradient(circle, rgba(192, 132, 252, 0.44) 0%, rgba(147, 51, 234, 0.12) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(244, 114, 182, 0.34) 0%, rgba(219, 39, 119, 0.08) 54%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(129, 140, 248, 0.30) 0%, rgba(79, 70, 229, 0.06) 58%, transparent 75%);
+      --glare-color: rgba(243, 232, 255, 0.42);
+      --chip-bg: rgba(192, 132, 252, 0.14);
+      --chip-active-bg: #C084FC;
+      --chip-active-text: #160728;
+      --divider: rgba(216, 180, 254, 0.12);
+      --backdrop-scrim: rgba(6, 2, 14, 0.68);
     }
 
     /* ==========================================================================
@@ -1021,9 +1186,177 @@
       background: #141720;
       color: #F8FAFC;
     }
+    html[data-theme="frost"] .select-pill option,
     html[data-theme="light"] .select-pill option {
       background: #FFFFFF;
       color: #0B0F19;
+    }
+
+    /* 5-Theme Liquid Glass Picker */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .theme-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 4px 9px;
+      border-radius: 16px;
+      border: 1.5px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), border-color 0.16s ease;
+    }
+    .theme-card:active { transform: scale(0.94); }
+    .theme-card.active {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: var(--glass-highlight), 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+    .theme-swatch {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .theme-swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.52) 0%, transparent 48%, rgba(255,255,255,0.14) 100%);
+    }
+    .theme-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* Custom Category Creator & Manager */
+    .cat-pill.add-pill {
+      border-style: dashed;
+      border-color: var(--glass-border);
+      background: transparent;
+      color: var(--text-primary);
+    }
+    .cat-budget-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-del-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      background: var(--expense-soft);
+      color: var(--expense);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .cat-del-btn:active { transform: scale(0.9); }
+    .custom-cat-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .custom-cats-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .custom-cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gloss-btn-secondary);
+      border: 1px solid var(--glass-border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+    .emoji-opt {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s var(--ease-spring), border-color 0.14s;
+    }
+    .emoji-opt:active { transform: scale(0.9); }
+    .emoji-opt.active {
+      background: var(--chip-active-bg);
+      border-color: var(--accent);
+      box-shadow: var(--glass-highlight);
+    }
+    .color-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4);
+      transition: transform 0.14s var(--ease-spring);
+    }
+    .color-swatch:active { transform: scale(0.9); }
+    .color-swatch.active {
+      border-color: var(--text-primary);
+      transform: scale(1.1);
+    }
+    .custom-cat-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--gloss-btn-secondary);
+      border: 1px solid var(--glass-border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
     }
 
     /* ==========================================================================
@@ -1318,9 +1651,9 @@
             <div class="brand-sub" id="header-sub">Personal money tracker</div>
           </div>
         </div>
-        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Toggle theme">
-          <span id="theme-icon">☀️</span>
-          <span id="theme-label">Light</span>
+        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch liquid theme">
+          <span class="theme-pill-dot" id="theme-pill-dot" style="background:linear-gradient(135deg,#94A3B8,#1E293B);"></span>
+          <span id="theme-label">Obsidian</span>
         </button>
       </header>
 
@@ -1487,7 +1820,7 @@
 
         <div class="section-head">
           <h2 class="section-title">Category Limits</h2>
-          <span style="font-size:11.5px; color:var(--text-muted);">Tap to set</span>
+          <button class="btn btn-secondary btn-sm" id="add-cat-budget-btn" type="button">+ Add Category</button>
         </div>
         <div id="cat-budget-list"></div>
       </section>
@@ -1497,13 +1830,25 @@
            ================================================================ -->
       <section class="view" id="view-settings">
         <div class="panel-card">
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">Appearance</div>
-              <div class="setting-desc">Dual Dark &amp; White Liquid Glass</div>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="settings-theme-btn" type="button">Switch Theme</button>
+          <div style="margin-bottom:4px;">
+            <div class="setting-title">Liquid Theme</div>
+            <div class="setting-desc">Choose from 5 liquid glass finishes</div>
           </div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin:0 0 6px;">
+            <div>
+              <div class="setting-title">Custom Categories</div>
+              <div class="setting-desc">Add your own expense or income tags</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="add-cat-settings-btn" type="button">+ Add</button>
+          </div>
+          <div class="custom-cats-list" id="settings-custom-cats"></div>
+        </div>
+
+        <div class="panel-card">
           <div class="setting-row">
             <div>
               <div class="setting-title">Currency</div>
@@ -1567,7 +1912,7 @@
         </div>
 
         <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
-          <strong>Kaasu Flow</strong> v1.0.7 · 100% Offline &amp; Private<br/>
+          <strong>Kaasu Flow</strong> v1.0.8 · 100% Offline &amp; Private<br/>
           All data stays safely on your device.
         </div>
       </section>
@@ -1685,6 +2030,50 @@
     </div>
   </div>
 
+  <!-- Add Custom Category Sheet -->
+  <div class="sheet-backdrop" id="cat-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cat-sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="cat-sheet-title">New Category</h3>
+        <button class="icon-btn" id="cat-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="cat-form" novalidate>
+        <div class="type-toggle">
+          <button class="type-btn expense active" data-ctype="expense" type="button">Expense</button>
+          <button class="type-btn income" data-ctype="income" type="button">Income</button>
+        </div>
+
+        <div style="text-align:center;">
+          <div class="custom-cat-preview" id="custom-cat-preview">
+            <span id="preview-cat-emoji">☕</span>
+            <span id="preview-cat-name">Category Name</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="custom-cat-name">Category Name</label>
+          <input class="form-input" id="custom-cat-name" type="text" maxlength="20" placeholder="e.g. Tea, Gym, Subscriptions..." />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Pick Icon</span>
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Accent Color</span>
+          <div class="color-row" id="cat-color-row"></div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-secondary" id="cat-cancel-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Confirm Clear Sheet -->
   <div class="sheet-backdrop" id="confirm-sheet-backdrop" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true">
@@ -1759,12 +2148,69 @@
         return w;
       }
 
-      function allCatMap() {
-        const m = {};
-        EXPENSE_CATS.concat(INCOME_CATS).forEach(c => { m[c.id] = c; });
-        return m;
+      const THEMES = [
+        { id: 'obsidian', name: 'Obsidian', hex: '#050609', isDark: true, swatch: 'linear-gradient(135deg, #475569 0%, #0F172A 60%, #050609 100%)', dot: 'linear-gradient(135deg, #E2E8F0, #475569)' },
+        { id: 'frost', name: 'Frost', hex: '#EEF2F8', isDark: false, swatch: 'linear-gradient(135deg, #FFFFFF 0%, #DCE6F4 60%, #B8CBE3 100%)', dot: 'linear-gradient(135deg, #FFFFFF, #94A3B8)' },
+        { id: 'ocean', name: 'Ocean', hex: '#040B14', isDark: true, swatch: 'linear-gradient(135deg, #38BDF8 0%, #0369A1 55%, #040B14 100%)', dot: 'linear-gradient(135deg, #7DD3FC, #0284C7)' },
+        { id: 'emerald', name: 'Emerald', hex: '#04100C', isDark: true, swatch: 'linear-gradient(135deg, #34D399 0%, #047857 55%, #04100C 100%)', dot: 'linear-gradient(135deg, #6EE7B7, #059669)' },
+        { id: 'aurora', name: 'Aurora', hex: '#090612', isDark: true, swatch: 'linear-gradient(135deg, #C084FC 0%, #DB2777 55%, #090612 100%)', dot: 'linear-gradient(135deg, #E9D5FF, #A855F7)' }
+      ];
+
+      const CUSTOM_EMOJIS = ['☕', '🏋️', '📱', '🏠', '🎮', '🐶', '💇', '✈️', '💡', '🧴', '🎁', '🔧', '🍕', '🎵', '💎', '🧾'];
+      const CUSTOM_COLORS = ['#38BDF8', '#10B981', '#F59E0B', '#F43F5E', '#A78BFA', '#EC4899', '#84CC16', '#94A3B8'];
+
+      function migrateThemeName(t) {
+        if (t === 'dark') return 'obsidian';
+        if (t === 'light') return 'frost';
+        return THEMES.some(th => th.id === t) ? t : 'obsidian';
       }
-      const CAT_MAP = allCatMap();
+
+      function getThemeInfo(id) {
+        const nid = migrateThemeName(id);
+        return THEMES.find(th => th.id === nid) || THEMES[0];
+      }
+
+      function sanitizeCustomCats(raw) {
+        const safe = { expense: [], income: [] };
+        if (!raw || typeof raw !== 'object') return safe;
+        ['expense', 'income'].forEach(type => {
+          const builtIns = (type === 'expense' ? EXPENSE_CATS : INCOME_CATS).map(c => c.id.toLowerCase());
+          const seen = new Set(builtIns);
+          const list = Array.isArray(raw[type]) ? raw[type] : [];
+          list.forEach(c => {
+            if (!c || !c.id) return;
+            const id = String(c.id).trim().slice(0, 20);
+            const key = id.toLowerCase();
+            if (!id || seen.has(key)) return;
+            seen.add(key);
+            safe[type].push({
+              id,
+              emoji: String(c.emoji || '🏷️').slice(0, 4),
+              color: /^#[0-9a-fA-F]{6}$/.test(String(c.color || '')) ? String(c.color) : '#38BDF8',
+              custom: true
+            });
+          });
+        });
+        return safe;
+      }
+
+      function getExpenseCats() {
+        return EXPENSE_CATS.concat((state && state.customCategories && state.customCategories.expense) || []);
+      }
+
+      function getIncomeCats() {
+        return INCOME_CATS.concat((state && state.customCategories && state.customCategories.income) || []);
+      }
+
+      function getCatInfo(catId) {
+        const all = getExpenseCats().concat(getIncomeCats());
+        return all.find(c => c.id === catId) || { id: catId, emoji: '🏷️', color: '#94A3B8' };
+      }
+
+      function isCustomCategory(type, catId) {
+        const list = (state.customCategories && state.customCategories[type]) || [];
+        return list.some(c => c.id === catId);
+      }
 
       function todayISO() {
         const d = new Date();
@@ -1779,12 +2225,13 @@
 
       function defaultState() {
         return {
-          theme: 'dark',
+          theme: 'obsidian',
           currency: 'INR',
           defaultWallet: 'Cash',
           hideBalance: false,
           monthlyBudget: 0,
           categoryBudgets: {},
+          customCategories: { expense: [], income: [] },
           transactions: []
         };
       }
@@ -1799,6 +2246,10 @@
       let formCategory = 'Food';
       let editingBudgetTarget = null; // null => overall, string => category
       let statsMonthOffset = 0; // 0 = current month
+      let catFormType = 'expense';
+      let catFormEmoji = CUSTOM_EMOJIS[0];
+      let catFormColor = CUSTOM_COLORS[0];
+      let returnToTxSheetAfterCat = false;
 
       function loadState() {
         try {
@@ -1819,10 +2270,12 @@
               }))
             : [];
           return Object.assign(defaultState(), parsed, {
+            theme: migrateThemeName(parsed.theme),
             defaultWallet: WALLETS.some(w => w.id === migrateWalletName(parsed.defaultWallet))
               ? migrateWalletName(parsed.defaultWallet)
               : 'Cash',
             categoryBudgets: migratedBudgets,
+            customCategories: sanitizeCustomCats(parsed.customCategories),
             transactions: migratedTx
           });
         } catch (e) {
@@ -1845,12 +2298,13 @@
       }
 
       function notifyThemeBridge(theme) {
-        const isDark = theme === 'dark';
-        const color = isDark ? '#050609' : '#EEF2F8';
-        document.getElementById('meta-theme-color').setAttribute('content', color);
+        const info = getThemeInfo(theme);
+        document.getElementById('meta-theme-color').setAttribute('content', info.hex);
         try {
-          if (window.AndroidBridge && window.AndroidBridge.setTheme) {
-            window.AndroidBridge.setTheme(isDark);
+          if (window.AndroidBridge && window.AndroidBridge.setThemeHex) {
+            window.AndroidBridge.setThemeHex(info.hex, info.isDark);
+          } else if (window.AndroidBridge && window.AndroidBridge.setTheme) {
+            window.AndroidBridge.setTheme(info.isDark);
           }
         } catch (e) {}
       }
@@ -1894,18 +2348,29 @@
       }
 
       function applyTheme() {
-        document.documentElement.setAttribute('data-theme', state.theme);
-        const isDark = state.theme === 'dark';
-        document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
-        document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
-        notifyThemeBridge(state.theme);
+        const info = getThemeInfo(state.theme);
+        state.theme = info.id;
+        document.documentElement.setAttribute('data-theme', info.id);
+        const dot = document.getElementById('theme-pill-dot');
+        if (dot) dot.style.background = info.dot;
+        const label = document.getElementById('theme-label');
+        if (label) label.textContent = info.name;
+        const grid = document.getElementById('theme-grid');
+        if (grid) {
+          grid.querySelectorAll('.theme-card').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.themeId === info.id);
+          });
+        }
+        notifyThemeBridge(info.id);
       }
 
-      function toggleTheme() {
+      function setTheme(themeId) {
+        const info = getThemeInfo(themeId);
+        if (state.theme === info.id) return;
         haptic();
         const root = document.documentElement;
         root.classList.add('theme-switching');
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        state.theme = info.id;
         applyTheme();
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -1913,6 +2378,13 @@
             saveState();
           });
         });
+      }
+
+      function toggleTheme() {
+        const idx = THEMES.findIndex(t => t.id === getThemeInfo(state.theme).id);
+        const next = THEMES[(idx + 1) % THEMES.length];
+        setTheme(next.id);
+        showToast(`${next.name} theme`);
       }
 
       function currentMonthKey(offset = 0) {
@@ -1993,10 +2465,15 @@
         fill.classList.toggle('over', cap > 0 && allMonthExp > cap);
 
         // Filter chips
-        const chips = ['All', 'Income', 'Expense', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
+        const customChipNames = ((state.customCategories && state.customCategories.expense) || [])
+          .concat((state.customCategories && state.customCategories.income) || [])
+          .map(c => c.id);
+        const chips = ['All', 'Income', 'Expense', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'].concat(
+          customChipNames.filter(n => !['Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'].includes(n))
+        );
         const chipsEl = document.getElementById('filter-chips');
         chipsEl.innerHTML = chips.map(c =>
-          `<button class="chip${activeFilter === c ? ' active' : ''}" data-filter="${c}" type="button">${c}</button>`
+          `<button class="chip${activeFilter === c ? ' active' : ''}" data-filter="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
         ).join('');
         chipsEl.querySelectorAll('.chip').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2044,7 +2521,7 @@
 
         txContainer.innerHTML = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(dateKey => {
           const rows = groups[dateKey].map(t => {
-            const cat = CAT_MAP[t.category] || { emoji: '📦' };
+            const cat = getCatInfo(t.category);
             const sign = t.type === 'income' ? '+' : '−';
             const cls = t.type === 'income' ? 'val-income' : 'val-expense';
             const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
@@ -2102,11 +2579,11 @@
             const dash = frac * c;
             const offset = -acc * c;
             acc += frac;
-            const color = (CAT_MAP[cat] && CAT_MAP[cat].color) || '#94A3B8';
+            const color = getCatInfo(cat).color;
             return `<circle cx="56" cy="56" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${offset}" stroke-linecap="butt" transform="rotate(-90 56 56)"/>`;
           }).join('');
           const legend = sortedCats.slice(0, 5).map(([cat, amt]) => {
-            const color = (CAT_MAP[cat] && CAT_MAP[cat].color) || '#94A3B8';
+            const color = getCatInfo(cat).color;
             const pct = Math.round((amt / exp) * 100);
             return `
               <div class="legend-item">
@@ -2163,7 +2640,7 @@
           topList.innerHTML = `<div class="tx-empty"><div class="tx-empty-sub">Expenses will appear here by category.</div></div>`;
         } else {
           topList.innerHTML = sortedCats.map(([cat, amt]) => {
-            const info = CAT_MAP[cat] || { emoji: '📦', color: '#94A3B8' };
+            const info = getCatInfo(cat);
             const pct = Math.round((amt / exp) * 100);
             return `
               <div class="cat-budget-item" style="cursor:default;">
@@ -2220,32 +2697,85 @@
           ? 'No overall limit set.'
           : rem >= 0 ? `${formatMoney(rem)} left this month.` : `${formatMoney(Math.abs(rem))} over limit.`;
 
-        // Category limits
+        // Category limits (built-in + custom expense categories)
         const catList = document.getElementById('cat-budget-list');
-        catList.innerHTML = EXPENSE_CATS.map(c => {
+        catList.innerHTML = getExpenseCats().map(c => {
           const spent = state.transactions
             .filter(t => t.type === 'expense' && t.category === c.id && (t.date || '').startsWith(nowKey))
             .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
           const limit = Number(state.categoryBudgets[c.id]) || 0;
           const p = limit > 0 ? Math.min(100, (spent / limit) * 100) : 0;
           const over = limit > 0 && spent > limit;
+          const delBtn = c.custom
+            ? `<button class="cat-del-btn" data-del-type="expense" data-del-id="${escapeHtml(c.id)}" type="button" aria-label="Delete ${escapeHtml(c.id)}">×</button>`
+            : '';
           return `
-            <div class="cat-budget-item" data-cat="${c.id}">
+            <div class="cat-budget-item" data-cat="${escapeHtml(c.id)}">
               <div class="cat-budget-top">
-                <span class="cat-budget-name">${c.emoji} ${c.id}</span>
-                <span class="cat-budget-vals tabular">${formatMoney(spent)}${limit > 0 ? ` / ${formatMoney(limit)}` : ' · No limit'}</span>
+                <span class="cat-budget-name">${c.emoji} ${escapeHtml(c.id)}${c.custom ? ' <span class="custom-cat-badge">Custom</span>' : ''}</span>
+                <span class="cat-budget-right">
+                  <span class="cat-budget-vals tabular">${formatMoney(spent)}${limit > 0 ? ` / ${formatMoney(limit)}` : ' · No limit'}</span>
+                  ${delBtn}
+                </span>
               </div>
               <div class="progress-track">
                 <div class="progress-fill${over ? ' over' : ''}" style="width:${p}%;"></div>
               </div>
             </div>`;
         }).join('');
+        catList.querySelectorAll('.cat-del-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            deleteCustomCategory(btn.dataset.delType, btn.dataset.delId);
+          });
+        });
         catList.querySelectorAll('.cat-budget-item').forEach(el => {
           el.addEventListener('click', () => openBudgetSheet(el.dataset.cat));
         });
       }
 
+      function renderThemeGrid() {
+        const grid = document.getElementById('theme-grid');
+        if (!grid) return;
+        const activeId = getThemeInfo(state.theme).id;
+        grid.innerHTML = THEMES.map(t => `
+          <button class="theme-card${activeId === t.id ? ' active' : ''}" data-theme-id="${t.id}" type="button">
+            <span class="theme-swatch" style="background:${t.swatch};"></span>
+            <span>${t.name}</span>
+          </button>`).join('');
+        grid.querySelectorAll('.theme-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTheme(btn.dataset.themeId);
+            showToast(`${getThemeInfo(btn.dataset.themeId).name} theme`);
+          });
+        });
+      }
+
+      function renderSettingsCustomCats() {
+        const wrap = document.getElementById('settings-custom-cats');
+        if (!wrap) return;
+        const all = []
+          .concat(((state.customCategories && state.customCategories.expense) || []).map(c => Object.assign({}, c, { type: 'expense' })))
+          .concat(((state.customCategories && state.customCategories.income) || []).map(c => Object.assign({}, c, { type: 'income' })));
+        if (!all.length) {
+          wrap.innerHTML = `<span style="font-size:12px; color:var(--text-muted);">No custom categories yet. Tap + Add to create one.</span>`;
+          return;
+        }
+        wrap.innerHTML = all.map(c => `
+          <span class="custom-cat-chip">
+            <span>${c.emoji}</span>
+            <span>${escapeHtml(c.id)}</span>
+            <span class="custom-cat-badge">${c.type === 'income' ? 'In' : 'Exp'}</span>
+            <button class="cat-del-btn" style="width:20px;height:20px;font-size:12px;" data-del-type="${c.type}" data-del-id="${escapeHtml(c.id)}" type="button" aria-label="Delete ${escapeHtml(c.id)}">×</button>
+          </span>`).join('');
+        wrap.querySelectorAll('.cat-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => deleteCustomCategory(btn.dataset.delType, btn.dataset.delId));
+        });
+      }
+
       function renderSettings() {
+        renderThemeGrid();
+        renderSettingsCustomCats();
         document.getElementById('currency-select').value = state.currency;
         document.getElementById('default-wallet-select').value = state.defaultWallet;
       }
@@ -2268,18 +2798,23 @@
 
       // Sheet Helpers
       function renderCategoryGrid() {
-        const list = formType === 'income' ? INCOME_CATS : EXPENSE_CATS;
+        const list = formType === 'income' ? getIncomeCats() : getExpenseCats();
         if (!list.some(c => c.id === formCategory)) formCategory = list[0].id;
         const grid = document.getElementById('tx-cat-grid');
-        grid.classList.toggle('cols-3', list.length > 8);
-        grid.innerHTML = list.map(c =>
-          `<button class="cat-pill${formCategory === c.id ? ' active' : ''}" data-cat="${c.id}" type="button"><span>${c.emoji}</span><span>${c.id}</span></button>`
+        grid.classList.toggle('cols-3', list.length + 1 > 8);
+        const pills = list.map(c =>
+          `<button class="cat-pill${formCategory === c.id ? ' active' : ''}" data-cat="${escapeHtml(c.id)}" type="button"><span>${c.emoji}</span><span>${escapeHtml(c.id)}</span></button>`
         ).join('');
-        grid.querySelectorAll('.cat-pill').forEach(btn => {
+        const addPill = `<button class="cat-pill add-pill" id="tx-add-cat-pill" type="button"><span>＋</span><span>New</span></button>`;
+        grid.innerHTML = pills + addPill;
+        grid.querySelectorAll('.cat-pill[data-cat]').forEach(btn => {
           btn.addEventListener('click', () => {
             formCategory = btn.dataset.cat;
             renderCategoryGrid();
           });
+        });
+        document.getElementById('tx-add-cat-pill').addEventListener('click', () => {
+          openCatSheet(formType, true);
         });
       }
 
@@ -2386,8 +2921,83 @@
         }
       }
 
+      // Custom Category Sheet Helpers
+      function updateCatPreview() {
+        const nameVal = document.getElementById('custom-cat-name').value.trim();
+        document.getElementById('preview-cat-emoji').textContent = catFormEmoji;
+        document.getElementById('preview-cat-name').textContent = nameVal || 'Category Name';
+        document.getElementById('custom-cat-preview').style.borderColor = catFormColor;
+      }
+
+      function renderCatSheetPickers() {
+        document.querySelectorAll('#cat-form .type-btn').forEach(b => b.classList.toggle('active', b.dataset.ctype === catFormType));
+        const eGrid = document.getElementById('emoji-grid');
+        eGrid.innerHTML = CUSTOM_EMOJIS.map(em =>
+          `<button class="emoji-opt${catFormEmoji === em ? ' active' : ''}" data-emoji="${em}" type="button">${em}</button>`
+        ).join('');
+        eGrid.querySelectorAll('.emoji-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            catFormEmoji = btn.dataset.emoji;
+            renderCatSheetPickers();
+            updateCatPreview();
+          });
+        });
+
+        const cRow = document.getElementById('cat-color-row');
+        cRow.innerHTML = CUSTOM_COLORS.map(col =>
+          `<button class="color-swatch${catFormColor === col ? ' active' : ''}" data-color="${col}" type="button" style="background:${col};" aria-label="Color ${col}"></button>`
+        ).join('');
+        cRow.querySelectorAll('.color-swatch').forEach(btn => {
+          btn.addEventListener('click', () => {
+            catFormColor = btn.dataset.color;
+            renderCatSheetPickers();
+            updateCatPreview();
+          });
+        });
+        updateCatPreview();
+      }
+
+      function openCatSheet(defaultType, fromTxSheet) {
+        haptic();
+        catFormType = defaultType === 'income' ? 'income' : 'expense';
+        catFormEmoji = CUSTOM_EMOJIS[0];
+        catFormColor = CUSTOM_COLORS[0];
+        returnToTxSheetAfterCat = Boolean(fromTxSheet);
+        document.getElementById('custom-cat-name').value = '';
+        renderCatSheetPickers();
+        const bd = document.getElementById('cat-sheet-backdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        setTimeout(() => document.getElementById('custom-cat-name').focus(), 200);
+      }
+
+      function closeCatSheet() {
+        const bd = document.getElementById('cat-sheet-backdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+        returnToTxSheetAfterCat = false;
+      }
+
+      function deleteCustomCategory(type, catId) {
+        if (!state.customCategories || !state.customCategories[type]) return;
+        state.customCategories[type] = state.customCategories[type].filter(c => c.id !== catId);
+        if (type === 'expense' && state.categoryBudgets && state.categoryBudgets[catId]) {
+          delete state.categoryBudgets[catId];
+        }
+        if (activeFilter === catId) activeFilter = 'All';
+        if (formCategory === catId) formCategory = type === 'income' ? 'Salary' : 'Food';
+        haptic();
+        saveState();
+        renderAll();
+        showToast(`Removed ${catId}`);
+      }
+
       // Android Hardware Back Button hook
       window.handleAndroidBack = function () {
+        if (document.getElementById('cat-sheet-backdrop').classList.contains('open')) {
+          closeCatSheet();
+          return true;
+        }
         if (document.getElementById('tx-sheet-backdrop').classList.contains('open')) {
           closeTxSheet();
           return true;
@@ -2469,7 +3079,45 @@
 
       // Wire events
       document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
-      document.getElementById('settings-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('add-cat-budget-btn').addEventListener('click', () => openCatSheet('expense', false));
+      document.getElementById('add-cat-settings-btn').addEventListener('click', () => openCatSheet('expense', false));
+      document.getElementById('cat-sheet-close').addEventListener('click', closeCatSheet);
+      document.getElementById('cat-cancel-btn').addEventListener('click', closeCatSheet);
+      document.getElementById('cat-sheet-backdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeCatSheet(); });
+      document.getElementById('custom-cat-name').addEventListener('input', updateCatPreview);
+      document.querySelectorAll('#cat-form .type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catFormType = btn.dataset.ctype;
+          renderCatSheetPickers();
+        });
+      });
+      document.getElementById('cat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('custom-cat-name').value.trim().slice(0, 20);
+        if (!name) return showToast('Enter a category name');
+        if (!state.customCategories) state.customCategories = { expense: [], income: [] };
+        const existingList = catFormType === 'income' ? getIncomeCats() : getExpenseCats();
+        if (existingList.some(c => c.id.toLowerCase() === name.toLowerCase())) {
+          return showToast('Category already exists');
+        }
+        state.customCategories[catFormType].push({
+          id: name,
+          emoji: catFormEmoji,
+          color: catFormColor,
+          custom: true
+        });
+        const shouldSelectInTx = returnToTxSheetAfterCat;
+        const addedType = catFormType;
+        haptic();
+        saveState();
+        closeCatSheet();
+        if (shouldSelectInTx && document.getElementById('tx-sheet-backdrop').classList.contains('open')) {
+          formCategory = name;
+          setFormType(addedType);
+        }
+        renderAll();
+        showToast(`Added ${name}`);
+      });
 
       document.getElementById('toggle-hide-btn').addEventListener('click', () => {
         haptic();
@@ -2630,12 +3278,13 @@
               }
               const mdw = migrateWalletName(parsed.defaultWallet);
               state = {
-                theme: parsed.theme === 'light' ? 'light' : 'dark',
+                theme: migrateThemeName(parsed.theme),
                 currency: CURRENCIES[parsed.currency] ? parsed.currency : 'INR',
                 defaultWallet: validWallets.includes(mdw) ? mdw : 'Cash',
                 hideBalance: Boolean(parsed.hideBalance),
                 monthlyBudget: Math.max(0, Number(parsed.monthlyBudget) || 0),
                 categoryBudgets: safeCatBudgets,
+                customCategories: sanitizeCustomCats(parsed.customCategories),
                 transactions: safeTx
               };
               saveState();
