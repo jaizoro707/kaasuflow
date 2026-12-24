@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#07080B" id="meta-theme-color" />
+  <meta name="theme-color" content="#050609" id="meta-theme-color" />
   <title>Kaasu Flow — Liquid Glass Money Tracker</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0E13'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='none' stroke='%23F8FAFC' stroke-width='4'/%3E%3Cpath d='M22 22l10-8 8 8' fill='none' stroke='%2310B981' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>
@@ -11,7 +11,7 @@
       var _kf = JSON.parse(localStorage.getItem('kaasuflow_state_v2') || '{}');
       if (_kf && (_kf.theme === 'light' || _kf.theme === 'dark')) {
         document.documentElement.setAttribute('data-theme', _kf.theme);
-        document.getElementById('meta-theme-color').setAttribute('content', _kf.theme === 'dark' ? '#07080B' : '#F2F4F8');
+        document.getElementById('meta-theme-color').setAttribute('content', _kf.theme === 'dark' ? '#050609' : '#EEF2F8');
       }
     } catch (e) {}
   </script>
@@ -30,77 +30,92 @@
 
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg-page: #07080B;
-      --bg-frame: #07080B;
+      --bg-page: #050609;
+      --bg-frame: #050609;
       --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
+      --text-secondary: #A3B1C6;
+      --text-muted: #6B7A90;
 
       /* Solid semi-opaque fallbacks first */
       --glass-bg-fallback: #141720;
-      --glass-card-fallback: #191D29;
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.10);
-      --glass-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.09) 100%);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --glass-border-subtle: rgba(255, 255, 255, 0.10);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(0, 0, 0, 0.36);
+      --glass-card-fallback: #1B202E;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.13);
+      --glass-card-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(15, 19, 28, 0.42) 68%, rgba(255, 255, 255, 0.13) 100%);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-border-subtle: rgba(255, 255, 255, 0.14);
+      --glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.42);
+
+      /* Glossy surface overlays (zero blur cost) */
+      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0.18) 100%);
+      --gloss-row-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.24);
+      --gloss-btn-primary: linear-gradient(180deg, #FFFFFF 0%, #EFF4FA 50%, #CBD5E1 100%);
+      --gloss-btn-primary-shadow: inset 0 1.5px 0 #FFFFFF, inset 0 -1.5px 0 rgba(15, 23, 42, 0.18), 0 10px 26px rgba(0, 0, 0, 0.36);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.10) 100%);
+      --gloss-sheen: linear-gradient(115deg, transparent 8%, rgba(255, 255, 255, 0.22) 26%, rgba(255, 255, 255, 0.05) 42%, transparent 56%);
 
       /* High-contrast semi-solid list surfaces for razor-sharp typography */
-      --surface-row: rgba(18, 21, 29, 0.86);
-      --surface-row-hover: rgba(28, 32, 44, 0.94);
-      --surface-input: rgba(255, 255, 255, 0.07);
-      --surface-sheet: rgba(14, 17, 23, 0.96);
-      --surface-nav: rgba(18, 21, 30, 0.86);
+      --surface-row: rgba(20, 24, 34, 0.88);
+      --surface-row-hover: rgba(30, 35, 48, 0.96);
+      --surface-input: rgba(255, 255, 255, 0.08);
+      --surface-sheet: linear-gradient(180deg, rgba(24, 29, 40, 0.98) 0%, rgba(12, 15, 21, 0.98) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(36, 42, 56, 0.86) 0%, rgba(16, 19, 28, 0.90) 100%);
 
       /* High-contrast monochrome primary buttons */
       --btn-solid-bg: #F8FAFC;
       --btn-solid-text: #07080B;
-      --btn-secondary-bg: rgba(255, 255, 255, 0.09);
+      --btn-secondary-bg: rgba(255, 255, 255, 0.11);
       --btn-secondary-text: #F8FAFC;
 
       /* Semantic money colors */
       --income: #10B981;
-      --income-soft: rgba(16, 185, 129, 0.14);
+      --income-soft: rgba(16, 185, 129, 0.16);
       --expense: #F43F5E;
-      --expense-soft: rgba(244, 63, 94, 0.14);
+      --expense-soft: rgba(244, 63, 94, 0.16);
 
       /* Floating ambient monochrome orbs */
-      --orb-1: radial-gradient(circle, rgba(226, 232, 240, 0.20) 0%, rgba(148, 163, 184, 0.04) 55%, transparent 72%);
-      --orb-2: radial-gradient(circle, rgba(148, 163, 184, 0.18) 0%, rgba(71, 85, 105, 0.05) 55%, transparent 72%);
-      --orb-3: radial-gradient(circle, rgba(203, 213, 225, 0.14) 0%, rgba(30, 41, 59, 0.02) 60%, transparent 75%);
-      --glare-color: rgba(255, 255, 255, 0.24);
-      --chip-bg: rgba(255, 255, 255, 0.10);
+      --orb-1: radial-gradient(circle, rgba(241, 245, 249, 0.28) 0%, rgba(148, 163, 184, 0.08) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(203, 213, 225, 0.22) 0%, rgba(71, 85, 105, 0.06) 54%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(226, 232, 240, 0.18) 0%, rgba(30, 41, 59, 0.03) 58%, transparent 75%);
+      --glare-color: rgba(255, 255, 255, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.12);
       --chip-active-bg: #F8FAFC;
       --chip-active-text: #07080B;
-      --divider: rgba(255, 255, 255, 0.08);
-      --backdrop-scrim: rgba(0, 0, 0, 0.62);
+      --divider: rgba(255, 255, 255, 0.10);
+      --backdrop-scrim: rgba(0, 0, 0, 0.66);
     }
 
     html[data-theme="light"] {
       color-scheme: light;
-      --bg-page: #E8ECF3;
-      --bg-frame: #F2F4F8;
+      --bg-page: #E2E8F2;
+      --bg-frame: #EEF2F8;
       --text-primary: #0B0F19;
       --text-secondary: #475569;
       --text-muted: #64748B;
 
       --glass-bg-fallback: #FFFFFF;
       --glass-card-fallback: #FFFFFF;
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.78);
-      --glass-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 52%, rgba(241, 245, 249, 0.78) 100%);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --glass-border-subtle: rgba(15, 23, 42, 0.08);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-      --glass-shadow: 0 20px 44px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.05);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.88);
+      --glass-card-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.68) 44%, rgba(226, 232, 240, 0.62) 72%, rgba(255, 255, 255, 0.90) 100%);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-border-subtle: rgba(15, 23, 42, 0.09);
+      --glass-highlight: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgba(15, 23, 42, 0.07);
+      --glass-shadow: 0 22px 48px rgba(15, 23, 42, 0.12), 0 6px 14px rgba(15, 23, 42, 0.06);
+
+      --gloss-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 52%, rgba(226, 232, 240, 0.52) 100%);
+      --gloss-row-highlight: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.06);
+      --gloss-btn-primary: linear-gradient(180deg, #334155 0%, #111827 50%, #05070B 100%);
+      --gloss-btn-primary-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), inset 0 -1.5px 0 rgba(0, 0, 0, 0.52), 0 10px 24px rgba(15, 23, 42, 0.24);
+      --gloss-btn-secondary: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.84) 55%, rgba(226, 232, 240, 0.72) 100%);
+      --gloss-sheen: linear-gradient(115deg, transparent 8%, rgba(255, 255, 255, 0.82) 26%, rgba(255, 255, 255, 0.22) 42%, transparent 56%);
 
       --surface-row: rgba(255, 255, 255, 0.90);
       --surface-row-hover: rgba(255, 255, 255, 1);
       --surface-input: rgba(15, 23, 42, 0.05);
-      --surface-sheet: rgba(248, 250, 252, 0.97);
-      --surface-nav: rgba(255, 255, 255, 0.88);
+      --surface-sheet: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+      --surface-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
 
       --btn-solid-bg: #0B0F19;
       --btn-solid-text: #FFFFFF;
@@ -108,14 +123,14 @@
       --btn-secondary-text: #0B0F19;
 
       --income: #059669;
-      --income-soft: rgba(5, 150, 105, 0.11);
+      --income-soft: rgba(5, 150, 105, 0.12);
       --expense: #E11D48;
-      --expense-soft: rgba(225, 29, 72, 0.11);
+      --expense-soft: rgba(225, 29, 72, 0.12);
 
-      --orb-1: radial-gradient(circle, rgba(148, 163, 184, 0.34) 0%, rgba(203, 213, 225, 0.12) 55%, transparent 72%);
-      --orb-2: radial-gradient(circle, rgba(186, 214, 245, 0.42) 0%, rgba(226, 232, 240, 0.14) 55%, transparent 72%);
-      --orb-3: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(203, 213, 225, 0.18) 60%, transparent 75%);
-      --glare-color: rgba(255, 255, 255, 0.72);
+      --orb-1: radial-gradient(circle, rgba(148, 163, 184, 0.40) 0%, rgba(203, 213, 225, 0.16) 52%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(186, 214, 245, 0.50) 0%, rgba(226, 232, 240, 0.18) 52%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(203, 213, 225, 0.24) 58%, transparent 75%);
+      --glare-color: rgba(255, 255, 255, 0.88);
       --chip-bg: rgba(15, 23, 42, 0.06);
       --chip-active-bg: #0B0F19;
       --chip-active-text: #FFFFFF;
@@ -366,19 +381,28 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.45), transparent 35%, transparent 65%, rgba(255,255,255,0.22));
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0.16) 24%, transparent 46%, transparent 72%, rgba(255,255,255,0.34));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
+    .cash-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--gloss-sheen);
+      pointer-events: none;
+      z-index: 0;
+    }
     .card-glare {
       position: absolute;
       inset: -40%;
       pointer-events: none;
-      background: radial-gradient(circle at var(--glare-x, 30%) var(--glare-y, 25%), var(--glare-color) 0%, transparent 44%);
+      background: radial-gradient(circle at var(--glare-x, 28%) var(--glare-y, 20%), var(--glare-color) 0%, transparent 42%);
       transition: opacity 0.25s ease;
-      opacity: 0.72;
+      opacity: 0.85;
     }
     .card-top {
       position: relative;
@@ -512,14 +536,15 @@
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary {
-      background: var(--btn-solid-bg);
+      background: var(--gloss-btn-primary);
       color: var(--btn-solid-text);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: var(--gloss-btn-primary-shadow);
     }
     .btn-secondary {
-      background: var(--btn-secondary-bg);
+      background: var(--gloss-btn-secondary);
       color: var(--btn-secondary-text);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--glass-highlight);
     }
     .btn-danger {
       background: var(--expense-soft);
@@ -536,12 +561,13 @@
       border-radius: var(--radius-surface);
       padding: 14px 16px;
       margin-bottom: 18px;
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
       cursor: pointer;
       transition: background-color 0.2s;
     }
-    .budget-strip:active { background: var(--surface-row-hover); }
+    .budget-strip:active { background: var(--gloss-surface), var(--surface-row-hover); }
     .budget-head {
       display: flex;
       justify-content: space-between;
@@ -562,12 +588,13 @@
       height: 6px;
       border-radius: var(--radius-pill);
       background: var(--chip-bg);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       border-radius: var(--radius-pill);
-      background: var(--text-primary);
+      background: var(--gloss-btn-primary);
       transition: width 0.5s var(--ease-spring);
     }
     .progress-fill.over {
@@ -651,9 +678,10 @@
       transition: all 0.2s var(--ease-spring);
     }
     .chip.active {
-      background: var(--chip-active-bg);
+      background: var(--gloss-btn-primary);
       color: var(--chip-active-text);
       border-color: transparent;
+      box-shadow: var(--gloss-btn-primary-shadow);
     }
 
     /* Transaction List (High-contrast semi-solid rows) */
@@ -676,18 +704,21 @@
       gap: 12px;
       padding: 12px 14px;
       border-radius: 18px;
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
       cursor: pointer;
       transition: transform 0.16s var(--ease-spring), background-color 0.2s;
     }
-    .tx-row:hover { background: var(--surface-row-hover); }
+    .tx-row:hover { background: var(--gloss-surface), var(--surface-row-hover); }
     .tx-row:active { transform: scale(0.985); }
     .tx-icon {
       width: 42px;
       height: 42px;
       border-radius: 14px;
-      background: var(--chip-bg);
+      background: var(--gloss-btn-secondary);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       display: grid;
       place-items: center;
       font-size: 19px;
@@ -768,8 +799,9 @@
       border-radius: var(--radius-surface);
       padding: 16px;
       margin-bottom: 14px;
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
     }
     .month-switcher {
       display: flex;
@@ -778,8 +810,9 @@
       padding: 8px 10px;
       margin-bottom: 14px;
       border-radius: var(--radius-pill);
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
     }
     .month-label {
       font-size: 14px;
@@ -795,8 +828,9 @@
     .stat-box {
       padding: 14px;
       border-radius: var(--radius-surface);
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
     }
     .stat-box-label {
       font-size: 11px;
@@ -910,8 +944,9 @@
     .wallet-card {
       padding: 12px 10px;
       border-radius: 16px;
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
       text-align: center;
       cursor: pointer;
       transition: border-color 0.2s, transform 0.15s;
@@ -927,8 +962,9 @@
     .cat-budget-item {
       padding: 12px 14px;
       border-radius: 16px;
-      background: var(--surface-row);
+      background: var(--gloss-surface), var(--surface-row);
       border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--gloss-row-highlight);
       margin-bottom: 8px;
       cursor: pointer;
     }
@@ -1060,12 +1096,12 @@
       margin: -2px auto;
       border-radius: 50%;
       border: none;
-      background: var(--btn-solid-bg);
+      background: var(--gloss-btn-primary);
       color: var(--btn-solid-text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--gloss-btn-primary-shadow);
       transition: transform 0.16s var(--ease-spring);
     }
     .nav-fab:active { transform: scale(0.9); }
@@ -1213,9 +1249,10 @@
     }
     .cat-pill span:first-child { font-size: 18px; }
     .cat-pill.active {
-      background: var(--chip-active-bg);
+      background: var(--gloss-btn-primary);
       color: var(--chip-active-text);
       border-color: transparent;
+      box-shadow: var(--gloss-btn-primary-shadow);
     }
     .form-row {
       display: grid;
@@ -1237,12 +1274,12 @@
       transform: translateX(-50%) translateY(18px);
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      background: var(--btn-solid-bg);
+      background: var(--gloss-btn-primary);
       color: var(--btn-solid-text);
       font-size: 12.5px;
       font-weight: 700;
       z-index: 90;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      box-shadow: var(--gloss-btn-primary-shadow);
       transition: transform 0.25s var(--ease-spring), opacity 0.2s ease;
       opacity: 0;
       pointer-events: none;
@@ -1530,7 +1567,7 @@
         </div>
 
         <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
-          <strong>Kaasu Flow</strong> v1.0.6 · 100% Offline &amp; Private<br/>
+          <strong>Kaasu Flow</strong> v1.0.7 · 100% Offline &amp; Private<br/>
           All data stays safely on your device.
         </div>
       </section>
@@ -1809,7 +1846,7 @@
 
       function notifyThemeBridge(theme) {
         const isDark = theme === 'dark';
-        const color = isDark ? '#07080B' : '#F2F4F8';
+        const color = isDark ? '#050609' : '#EEF2F8';
         document.getElementById('meta-theme-color').setAttribute('content', color);
         try {
           if (window.AndroidBridge && window.AndroidBridge.setTheme) {
