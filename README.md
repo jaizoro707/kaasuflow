@@ -57,6 +57,8 @@ needs to serve `index.html` from the repository root.
 
 ```text
 index.html      Complete web application
+styles.css      Liquid-glass themes and responsive layout
+app.js          Application state, validation, and interactions
 KaasuFlow.apk   Android application package
 README.md       Project documentation
 ```
@@ -65,5 +67,8 @@ README.md       Project documentation
 
 - The app is primarily a client-side prototype.
 - It does not synchronize data across devices or use a server/database.
+- Financial data is limited to 5,000 transactions and stored only in this
+  browser origin.
+- JSON and statement imports are size-limited and normalized before use.
 - Test JSON backups and CSV exports regularly before relying on the app for
   important financial records.
