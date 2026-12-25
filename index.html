@@ -1359,6 +1359,212 @@
       margin-bottom: 14px;
     }
 
+    /* Wallet-scoped Budget summary */
+    .wallet-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .wallet-sum-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .wallet-sum-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .wallet-sum-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .budget-reset-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .budget-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wallet-tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* Smart Statement Importer */
+    .stmt-drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 16px 12px;
+      border-radius: 18px;
+      border: 1.5px dashed var(--glass-border);
+      background: var(--surface-input);
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .stmt-drop:active { transform: scale(0.985); }
+    .stmt-drop-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .stmt-drop-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .stmt-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      outline: none;
+    }
+    .stmt-textarea:focus { border-color: var(--accent); }
+    .stmt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 12px 0 10px;
+    }
+    .stmt-sum-box {
+      padding: 9px 8px;
+      border-radius: 14px;
+      background: var(--surface-input);
+      border: 1px solid var(--glass-border-subtle);
+      text-align: center;
+    }
+    .stmt-sum-k {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .stmt-sum-v {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .stmt-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 10px;
+    }
+    .stmt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: var(--surface-row);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .stmt-row.dup {
+      opacity: 0.62;
+    }
+    .stmt-check {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .stmt-row-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .stmt-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .stmt-row-title {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stmt-row-amt {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .stmt-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stmt-date {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stmt-cat-select {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .stmt-cat-select option {
+      background: #141720;
+      color: #F8FAFC;
+    }
+    html[data-theme="frost"] .stmt-cat-select option,
+    html[data-theme="light"] .stmt-cat-select option {
+      background: #FFFFFF;
+      color: #0B0F19;
+    }
+    .stmt-dup-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
     /* ==========================================================================
        7. FLOATING LIQUID GLASS BOTTOM NAVIGATION
        ========================================================================== */
@@ -1799,13 +2005,16 @@
       <section class="view" id="view-budget">
         <div class="section-head">
           <h2 class="section-title">Wallets</h2>
-          <span style="font-size:11.5px; color:var(--text-muted);">Tap to filter Home</span>
+          <span class="budget-actions-inline">
+            <button class="budget-reset-link" id="budget-show-all-btn" type="button" style="display:none;">Show All</button>
+            <span style="font-size:11.5px; color:var(--text-muted);" id="budget-wallet-hint">Tap to view budget</span>
+          </span>
         </div>
         <div class="wallet-grid" id="wallet-cards-grid"></div>
 
         <div class="panel-card">
           <div class="section-head" style="margin:0 0 10px;">
-            <span class="section-title">Monthly Overall Limit</span>
+            <span class="section-title" id="budget-overall-title">Monthly Overall Limit</span>
             <button class="btn btn-secondary btn-sm" id="edit-overall-budget-btn" type="button">Edit</button>
           </div>
           <div class="budget-head">
@@ -1816,13 +2025,43 @@
             <div class="progress-fill" id="budget-tab-fill" style="width:0%"></div>
           </div>
           <div id="budget-tab-status" style="font-size:11.5px; color:var(--text-muted); margin-top:8px;"></div>
+          <div class="wallet-summary-row">
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month In</span>
+              <span class="wallet-sum-val tabular val-income" id="budget-sum-in">₹0</span>
+            </div>
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month Out</span>
+              <span class="wallet-sum-val tabular val-expense" id="budget-sum-out">₹0</span>
+            </div>
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month Net</span>
+              <span class="wallet-sum-val tabular" id="budget-sum-net">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px;">
+          <div>
+            <div class="setting-title" style="font-size:13.5px;">Import 1-Month Statement</div>
+            <div class="setting-desc">Auto-reads &amp; sorts CSV / SMS text</div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="budget-import-stmt-btn" type="button">Import</button>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Category Limits</h2>
+          <h2 class="section-title" id="budget-cat-heading">Category Limits</h2>
           <button class="btn btn-secondary btn-sm" id="add-cat-budget-btn" type="button">+ Add Category</button>
         </div>
         <div id="cat-budget-list"></div>
+
+        <div id="budget-wallet-tx-section" style="display:none; margin-top:16px;">
+          <div class="section-head">
+            <h2 class="section-title" id="budget-wallet-tx-title">Wallet Entries</h2>
+            <span style="font-size:11.5px; color:var(--text-muted);" id="budget-wallet-tx-count">0 items</span>
+          </div>
+          <div class="wallet-tx-list" id="budget-wallet-tx-list"></div>
+        </div>
       </section>
 
       <!-- ================================================================
@@ -1877,6 +2116,13 @@
         <div class="panel-card">
           <div class="setting-row">
             <div>
+              <div class="setting-title">Import Bank Statement</div>
+              <div class="setting-desc">Auto-sort 1-month CSV / TXT / SMS</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="settings-import-stmt-btn" type="button">Statement</button>
+          </div>
+          <div class="setting-row">
+            <div>
               <div class="setting-title">Export CSV</div>
               <div class="setting-desc">Share spreadsheet of all records</div>
             </div>
@@ -1912,7 +2158,7 @@
         </div>
 
         <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
-          <strong>Kaasu Flow</strong> v1.0.8 · 100% Offline &amp; Private<br/>
+          <strong>Kaasu Flow</strong> v1.0.9 · 100% Offline &amp; Private<br/>
           All data stays safely on your device.
         </div>
       </section>
@@ -2074,6 +2320,74 @@
     </div>
   </div>
 
+  <!-- Smart Statement Importer Sheet -->
+  <div class="sheet-backdrop" id="stmt-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stmt-sheet-title" style="max-height:92dvh;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="stmt-sheet-title">Import Statement</h3>
+        <button class="icon-btn" id="stmt-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div id="stmt-step-input">
+        <label class="stmt-drop" for="stmt-file-input">
+          <span style="font-size:24px;">📄</span>
+          <span class="stmt-drop-title" id="stmt-file-label">Pick CSV / TXT / TSV Statement</span>
+          <span class="stmt-drop-sub">100% offline · HDFC, SBI, ICICI, Axis, Kotak, UPI &amp; generic CSVs.<br/>PDF? Export as CSV or paste text below.</span>
+          <input type="file" id="stmt-file-input" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values" hidden />
+        </label>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" for="stmt-paste-input">Or paste 1-month statement / bank SMS lines</label>
+          <textarea class="stmt-textarea" id="stmt-paste-input" placeholder="Examples:&#10;20/12/2026, SWIGGY BANGALORE, 450, DR&#10;Debited Rs.1200 at HPCL PETROL on 18-12-2026&#10;Credited INR 45000 Salary on 01/12/2026"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="stmt-wallet-select">Target Wallet</label>
+            <select class="form-input" id="stmt-wallet-select" style="padding:10px 12px; font-size:13px;">
+              <option value="Bank">🏦 Bank</option>
+              <option value="Credit Card">💳 Credit Card</option>
+              <option value="Cash">💵 Cash</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" id="stmt-parse-btn" type="button" style="width:100%; padding:11px 14px; font-size:13px;">Read &amp; Sort</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stmt-step-preview" style="display:none;">
+        <div class="stmt-summary-grid">
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Entries</div>
+            <div class="stmt-sum-v tabular" id="stmt-sum-count">0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Total In</div>
+            <div class="stmt-sum-v tabular val-income" id="stmt-sum-in">₹0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Total Out</div>
+            <div class="stmt-sum-v tabular val-expense" id="stmt-sum-out">₹0</div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin:2px 2px 6px;">
+          <span style="font-size:11.5px; color:var(--text-muted);" id="stmt-dup-note">Sorted newest first · edit any category</span>
+          <button class="budget-reset-link" id="stmt-back-btn" type="button">Edit Input</button>
+        </div>
+
+        <div class="stmt-preview-list" id="stmt-preview-list"></div>
+
+        <div class="sheet-actions" style="margin-top:8px;">
+          <button class="btn btn-secondary" id="stmt-toggle-all-btn" type="button">Skip Dups</button>
+          <button class="btn btn-primary" id="stmt-confirm-import-btn" type="button">Import Entries</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Clear Sheet -->
   <div class="sheet-backdrop" id="confirm-sheet-backdrop" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true">
@@ -2230,6 +2544,7 @@
           defaultWallet: 'Cash',
           hideBalance: false,
           monthlyBudget: 0,
+          walletBudgets: {},
           categoryBudgets: {},
           customCategories: { expense: [], income: [] },
           transactions: []
@@ -2240,16 +2555,18 @@
       let activeTab = 'home';
       let activeFilter = 'All';
       let activeWalletFilter = 'All';
+      let budgetSelectedWallet = 'All';
       let searchQuery = '';
       let editingTxId = null;
       let formType = 'expense';
       let formCategory = 'Food';
-      let editingBudgetTarget = null; // null => overall, string => category
+      let editingBudgetTarget = null; // null => overall, 'wallet:Cash' => wallet, string => category
       let statsMonthOffset = 0; // 0 = current month
       let catFormType = 'expense';
       let catFormEmoji = CUSTOM_EMOJIS[0];
       let catFormColor = CUSTOM_COLORS[0];
       let returnToTxSheetAfterCat = false;
+      let stmtParsedItems = [];
 
       function loadState() {
         try {
@@ -2263,6 +2580,14 @@
             migratedBudgets[nk] = (Number(migratedBudgets[nk]) || 0) + (Number(rawBudgets[k]) || 0);
             if (migratedBudgets[nk] <= 0) delete migratedBudgets[nk];
           });
+          const rawWB = parsed.walletBudgets && typeof parsed.walletBudgets === 'object' ? parsed.walletBudgets : {};
+          const migratedWB = {};
+          Object.keys(rawWB).forEach(k => {
+            const nw = migrateWalletName(k);
+            if (WALLETS.some(w => w.id === nw) && Number(rawWB[k]) > 0) {
+              migratedWB[nw] = (Number(migratedWB[nw]) || 0) + Number(rawWB[k]);
+            }
+          });
           const migratedTx = Array.isArray(parsed.transactions)
             ? parsed.transactions.map(t => Object.assign({}, t, {
                 category: migrateCategoryName(t.category),
@@ -2274,6 +2599,7 @@
             defaultWallet: WALLETS.some(w => w.id === migrateWalletName(parsed.defaultWallet))
               ? migrateWalletName(parsed.defaultWallet)
               : 'Cash',
+            walletBudgets: migratedWB,
             categoryBudgets: migratedBudgets,
             customCategories: sanitizeCustomCats(parsed.customCategories),
             transactions: migratedTx
@@ -2658,8 +2984,9 @@
 
       function renderBudget() {
         const nowKey = currentMonthKey(0).key;
+        const isScoped = budgetSelectedWallet !== 'All';
 
-        // Wallets grid
+        // Wallets grid — tapping selects wallet right here on Budget tab (never jumps to Home!)
         const wGrid = document.getElementById('wallet-cards-grid');
         wGrid.innerHTML = WALLETS.map(w => {
           const bal = state.transactions.reduce((acc, t) => {
@@ -2667,7 +2994,7 @@
             return acc + (t.type === 'income' ? Number(t.amount) : -Number(t.amount));
           }, 0);
           return `
-            <div class="wallet-card${activeWalletFilter === w.id ? ' active' : ''}" data-wallet="${w.id}">
+            <div class="wallet-card${budgetSelectedWallet === w.id ? ' active' : ''}" data-wallet="${w.id}">
               <span class="wallet-card-emoji">${w.emoji}</span>
               <div class="wallet-card-name">${w.id}</div>
               <div class="wallet-card-bal tabular">${state.hideBalance ? '•••' : compactMoney(bal)}</div>
@@ -2675,33 +3002,62 @@
         }).join('');
         wGrid.querySelectorAll('.wallet-card').forEach(el => {
           el.addEventListener('click', () => {
+            haptic();
             const w = el.dataset.wallet;
-            activeWalletFilter = activeWalletFilter === w ? 'All' : w;
-            switchTab('home');
-            showToast(activeWalletFilter === 'All' ? 'Showing all wallets' : `Filtered: ${w}`);
+            budgetSelectedWallet = budgetSelectedWallet === w ? 'All' : w;
+            renderBudget();
           });
         });
 
-        // Overall monthly limit
-        const monthExp = state.transactions
-          .filter(t => t.type === 'expense' && (t.date || '').startsWith(nowKey))
-          .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-        const cap = Number(state.monthlyBudget) || 0;
+        document.getElementById('budget-show-all-btn').style.display = isScoped ? 'inline-block' : 'none';
+        document.getElementById('budget-wallet-hint').textContent = isScoped ? `${budgetSelectedWallet} selected` : 'Tap to view budget';
+
+        // Scope transactions to current month (+ selected wallet if any)
+        const monthTx = state.transactions.filter(t =>
+          (t.date || '').startsWith(nowKey) && (!isScoped || t.wallet === budgetSelectedWallet)
+        );
+        const monthInc = monthTx.filter(t => t.type === 'income').reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+        const monthExp = monthTx.filter(t => t.type === 'expense').reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+        const monthNet = monthInc - monthExp;
+
+        const cap = isScoped
+          ? (Number((state.walletBudgets || {})[budgetSelectedWallet]) || 0)
+          : (Number(state.monthlyBudget) || 0);
         const pct = cap > 0 ? Math.min(100, (monthExp / cap) * 100) : 0;
+
+        document.getElementById('budget-overall-title').textContent = isScoped
+          ? `${budgetSelectedWallet} Budget`
+          : 'Monthly Overall Limit';
+        document.getElementById('budget-tab-spent').textContent = isScoped
+          ? `${budgetSelectedWallet} spent this month`
+          : 'Spent this month';
         document.getElementById('budget-tab-nums').textContent = `${formatMoney(monthExp)} / ${formatMoney(cap)}`;
+
         const fill = document.getElementById('budget-tab-fill');
         fill.style.width = `${pct}%`;
         fill.classList.toggle('over', cap > 0 && monthExp > cap);
+
         const rem = cap - monthExp;
         document.getElementById('budget-tab-status').textContent = cap <= 0
-          ? 'No overall limit set.'
+          ? (isScoped ? `No limit set for ${budgetSelectedWallet}. Tap Edit to set one.` : 'No overall limit set.')
           : rem >= 0 ? `${formatMoney(rem)} left this month.` : `${formatMoney(Math.abs(rem))} over limit.`;
 
-        // Category limits (built-in + custom expense categories)
+        document.getElementById('budget-sum-in').textContent = state.hideBalance ? '•••' : compactMoney(monthInc);
+        document.getElementById('budget-sum-out').textContent = state.hideBalance ? '•••' : compactMoney(monthExp);
+        const netEl = document.getElementById('budget-sum-net');
+        netEl.textContent = state.hideBalance ? '•••' : (monthNet === 0 ? formatMoney(0) : (monthNet > 0 ? '+' : '−') + compactMoney(Math.abs(monthNet)));
+        netEl.className = 'wallet-sum-val tabular ' + (monthNet > 0 ? 'val-income' : monthNet < 0 ? 'val-expense' : '');
+
+        // Category limits heading
+        document.getElementById('budget-cat-heading').textContent = isScoped
+          ? `${budgetSelectedWallet} Categories`
+          : 'Category Limits';
+
+        // Category limits (built-in + custom expense categories, spent scoped to selected wallet!)
         const catList = document.getElementById('cat-budget-list');
         catList.innerHTML = getExpenseCats().map(c => {
-          const spent = state.transactions
-            .filter(t => t.type === 'expense' && t.category === c.id && (t.date || '').startsWith(nowKey))
+          const spent = monthTx
+            .filter(t => t.type === 'expense' && t.category === c.id)
             .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
           const limit = Number(state.categoryBudgets[c.id]) || 0;
           const p = limit > 0 ? Math.min(100, (spent / limit) * 100) : 0;
@@ -2732,6 +3088,40 @@
         catList.querySelectorAll('.cat-budget-item').forEach(el => {
           el.addEventListener('click', () => openBudgetSheet(el.dataset.cat));
         });
+
+        // Show this month's wallet entries right below when a wallet is selected
+        const wTxSection = document.getElementById('budget-wallet-tx-section');
+        if (!isScoped) {
+          wTxSection.style.display = 'none';
+        } else {
+          wTxSection.style.display = 'block';
+          const sorted = monthTx.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+          document.getElementById('budget-wallet-tx-title').textContent = `${budgetSelectedWallet} This Month`;
+          document.getElementById('budget-wallet-tx-count').textContent = `${sorted.length} ${sorted.length === 1 ? 'item' : 'items'}`;
+          const listEl = document.getElementById('budget-wallet-tx-list');
+          if (!sorted.length) {
+            listEl.innerHTML = `<div class="tx-empty" style="padding:20px 16px;"><div class="tx-empty-sub">No ${escapeHtml(budgetSelectedWallet)} transactions this month yet.</div></div>`;
+          } else {
+            listEl.innerHTML = sorted.map(t => {
+              const cat = getCatInfo(t.category);
+              const sign = t.type === 'income' ? '+' : '−';
+              const cls = t.type === 'income' ? 'val-income' : 'val-expense';
+              const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
+              return `
+                <div class="tx-row" data-id="${escapeHtml(t.id)}">
+                  <div class="tx-icon ${t.type}">${cat.emoji}</div>
+                  <div class="tx-meta">
+                    <div class="tx-title">${title}</div>
+                    <div class="tx-sub">${escapeHtml(t.category)} · ${formatDateGroup(t.date || todayISO())}</div>
+                  </div>
+                  <div class="tx-amount tabular ${cls}">${sign}${formatMoney(t.amount)}</div>
+                </div>`;
+            }).join('');
+            listEl.querySelectorAll('.tx-row').forEach(row => {
+              row.addEventListener('click', () => openTxSheet(null, row.dataset.id));
+            });
+          }
+        }
       }
 
       function renderThemeGrid() {
@@ -2867,12 +3257,24 @@
         editingTxId = null;
       }
 
-      function openBudgetSheet(category) {
-        editingBudgetTarget = category || null;
-        const isCat = Boolean(editingBudgetTarget);
-        document.getElementById('budget-sheet-title').textContent = isCat ? `${editingBudgetTarget} Limit` : 'Monthly Budget Limit';
-        document.getElementById('budget-input-label').textContent = isCat ? `Monthly limit for ${editingBudgetTarget} (0 to remove)` : 'Overall monthly expense limit';
-        document.getElementById('budget-amount-input').value = isCat ? (state.categoryBudgets[editingBudgetTarget] || 0) : (state.monthlyBudget || 0);
+      function openBudgetSheet(target) {
+        editingBudgetTarget = target || null;
+        const isWallet = typeof editingBudgetTarget === 'string' && editingBudgetTarget.startsWith('wallet:');
+        const walletName = isWallet ? editingBudgetTarget.slice(7) : '';
+        const isCat = Boolean(editingBudgetTarget) && !isWallet;
+        if (isWallet) {
+          document.getElementById('budget-sheet-title').textContent = `${walletName} Budget`;
+          document.getElementById('budget-input-label').textContent = `Monthly limit for ${walletName} (0 to remove)`;
+          document.getElementById('budget-amount-input').value = (state.walletBudgets && state.walletBudgets[walletName]) || 0;
+        } else if (isCat) {
+          document.getElementById('budget-sheet-title').textContent = `${editingBudgetTarget} Limit`;
+          document.getElementById('budget-input-label').textContent = `Monthly limit for ${editingBudgetTarget} (0 to remove)`;
+          document.getElementById('budget-amount-input').value = state.categoryBudgets[editingBudgetTarget] || 0;
+        } else {
+          document.getElementById('budget-sheet-title').textContent = 'Monthly Budget Limit';
+          document.getElementById('budget-input-label').textContent = 'Overall monthly expense limit';
+          document.getElementById('budget-amount-input').value = state.monthlyBudget || 0;
+        }
         const bd = document.getElementById('budget-sheet-backdrop');
         bd.classList.add('open');
         bd.setAttribute('aria-hidden', 'false');
@@ -2992,8 +3394,380 @@
         showToast(`Removed ${catId}`);
       }
 
+      // ================================================================
+      // SMART STATEMENT PARSER & AUTO-SORTER (100% OFFLINE)
+      // ================================================================
+      const CAT_KEYWORDS = {
+        expense: [
+          { cat: 'Petrol', words: ['petrol', 'diesel', 'fuel', 'hpcl', 'iocl', 'bpcl', 'indian oil', 'bharat petroleum', 'shell ', 'petrol pump', 'bunk', 'ev charge'] },
+          { cat: 'Grocery', words: ['blinkit', 'zepto', 'instamart', 'bigbasket', 'dmart', 'd-mart', 'reliance smart', 'supermarket', 'grocery', 'groceries', 'vegetable', 'vegetables', 'fruits', 'milk', 'dairy', 'kirana', 'provision', 'more retail', 'nilgiris', 'jiomart', 'spencer'] },
+          { cat: 'Food', words: ['swiggy', 'zomato', 'domino', 'pizza', 'kfc', 'mcdonald', 'burger', 'starbucks', 'cafe', 'coffee', 'tea ', 'chai', 'restaurant', 'hotel', 'biryani', 'bakery', 'dining', 'canteen', 'mess', 'tiffin', 'snack', 'food', 'eatclub', 'subway'] },
+          { cat: 'Medicines', words: ['pharmacy', 'apollo', 'medplus', '1mg', 'pharmeasy', 'netmeds', 'hospital', 'clinic', 'doctor', 'medical', 'medicine', 'medicines', 'tablet', 'lab ', 'diagnostic', 'health', 'dental', 'optical', 'scan'] },
+          { cat: 'Travel', words: ['uber', 'ola ', 'olacabs', 'rapido', 'namma yatri', 'metro', 'irctc', 'railway', 'train', 'redbus', 'bus ', 'flight', 'indigo', 'air india', 'vistara', 'akasa', 'makemytrip', 'goibibo', 'cleartrip', 'toll', 'fastag', 'parking', 'auto ', 'cab ', 'ticket'] },
+          { cat: 'Bills', words: ['electricity', 'eb bill', 'tneb', 'bescom', 'msedcl', 'recharge', 'airtel', 'jio ', 'jiofiber', 'vodafone', 'vi ', 'broadband', 'act fibernet', 'wifi', 'internet', 'dth', 'tataplay', 'gas bill', 'lpg', 'indane', 'hp gas', 'bharatgas', 'water bill', 'rent', 'maintenance', 'insurance', 'lic ', 'emi', 'loan', 'credit card bill', 'utility', 'bill'] },
+          { cat: 'Entertainment', words: ['netflix', 'prime video', 'hotstar', 'jiohotstar', 'spotify', 'youtube', 'bookmyshow', 'pvr', 'inox', 'cinema', 'movie', 'theatre', 'concert', 'playstation', 'xbox', 'steam', 'game', 'gaming', 'disney', 'sony liv', 'zee5', 'outing', 'club'] },
+          { cat: 'Education', words: ['school', 'college', 'university', 'tuition', 'fees', 'course', 'udemy', 'coursera', 'book', 'books', 'stationery', 'exam', 'library', 'coaching', 'byju', 'unacademy'] },
+          { cat: 'Shopping', words: ['amazon', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zudio', 'westside', 'trends', 'pantaloons', 'shoppers stop', 'mall', 'store', 'cloth', 'clothes', 'apparel', 'shoe', 'shoes', 'croma', 'reliance digital', 'apple', 'samsung', 'decathlon', 'ikea'] }
+        ],
+        income: [
+          { cat: 'Salary', words: ['salary', 'payroll', 'stipend', 'wages', 'neft sal', 'monthly sal', 'sal cr'] },
+          { cat: 'Freelance', words: ['freelance', 'consulting', 'invoice', 'upwork', 'fiverr', 'client', 'design gig', 'project pay'] },
+          { cat: 'Refund', words: ['refund', 'cashback', 'reversal', 'chargeback', 'returned', 'reward credit'] },
+          { cat: 'Interest', words: ['interest', 'int.pd', 'sb int', 'dividend', 'fd int', 'rd int'] },
+          { cat: 'Rental', words: ['rent received', 'rental', 'tenant', 'lease'] },
+          { cat: 'Gift', words: ['gift', 'bonus', 'festival'] },
+          { cat: 'Business', words: ['sales', 'settlement', 'merchant', 'revenue', 'business'] }
+        ]
+      };
+
+      const MONTH_MAP = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+        may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+      };
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function validYMD(y, m, d) {
+        if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+        return `${y}-${pad2(m)}-${pad2(d)}`;
+      }
+
+      function parseFlexibleDate(raw) {
+        if (!raw) return null;
+        const s = String(raw).trim();
+        // YYYY-MM-DD or YYYY/MM/DD
+        let m = s.match(/(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})/);
+        if (m) return validYMD(Number(m[1]), Number(m[2]), Number(m[3]));
+        // DD-Mon-YYYY or DD Mon YY
+        m = s.match(/(\d{1,2})[\s\-\/]([A-Za-z]{3,9})[\s\-\/,]*(\d{2,4})/);
+        if (m && MONTH_MAP[m[2].toLowerCase()]) {
+          const yr = Number(m[3]) < 100 ? 2000 + Number(m[3]) : Number(m[3]);
+          return validYMD(yr, MONTH_MAP[m[2].toLowerCase()], Number(m[1]));
+        }
+        // Mon DD, YYYY
+        m = s.match(/([A-Za-z]{3,9})[\s\-\/]+(\d{1,2})[\s,\/\-]+(\d{2,4})/);
+        if (m && MONTH_MAP[m[1].toLowerCase()]) {
+          const yr = Number(m[3]) < 100 ? 2000 + Number(m[3]) : Number(m[3]);
+          return validYMD(yr, MONTH_MAP[m[1].toLowerCase()], Number(m[2]));
+        }
+        // DD/MM/YYYY or DD-MM-YYYY or DD/MM/YY (Indian default!)
+        m = s.match(/(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})/);
+        if (m) {
+          let a = Number(m[1]), b = Number(m[2]);
+          const yr = Number(m[3]) < 100 ? 2000 + Number(m[3]) : Number(m[3]);
+          if (a <= 12 && b > 12) return validYMD(yr, a, b); // MM/DD/YYYY fallback
+          return validYMD(yr, b, a); // DD/MM/YYYY default
+        }
+        return null;
+      }
+
+      function parseCleanAmount(raw) {
+        if (raw === null || raw === undefined) return NaN;
+        let s = String(raw).trim();
+        if (!s || s === '-' || s === '--') return NaN;
+        let neg = false;
+        if (/^\(.*\)$/.test(s)) {
+          neg = true;
+          s = s.slice(1, -1);
+        }
+        s = s.replace(/[₹$€£,\s]/g, '').replace(/(rs\.?|inr|usd|eur|gbp|cr\.?|dr\.?)/gi, '');
+        if (!s) return NaN;
+        const val = parseFloat(s);
+        if (!Number.isFinite(val)) return NaN;
+        return neg ? -Math.abs(val) : val;
+      }
+
+      function autoCategorize(desc, type) {
+        const lower = ` ${String(desc || '').toLowerCase()} `;
+        // 1. Check user custom categories first so personal tags win!
+        const customList = ((state.customCategories && state.customCategories[type]) || []);
+        for (let i = 0; i < customList.length; i++) {
+          const name = customList[i].id.toLowerCase();
+          if (name.length >= 2 && lower.includes(name)) return customList[i].id;
+        }
+        // 2. Match curated Indian & global merchant keywords
+        const rules = CAT_KEYWORDS[type] || [];
+        for (let i = 0; i < rules.length; i++) {
+          const rule = rules[i];
+          for (let j = 0; j < rule.words.length; j++) {
+            if (lower.includes(rule.words[j])) return rule.cat;
+          }
+        }
+        return type === 'income' ? 'Other' : 'Other';
+      }
+
+      function splitDelimitedLine(line, delim) {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === delim && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function isDuplicateTx(date, type, amount) {
+        const rounded = Math.round(Number(amount) * 100) / 100;
+        return state.transactions.some(t =>
+          t.date === date && t.type === type && Math.abs((Number(t.amount) || 0) - rounded) < 0.01
+        );
+      }
+
+      function parseStatementText(rawText) {
+        const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+        if (!text) return [];
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        const results = [];
+
+        // Detect delimiter across lines
+        const sample = lines.slice(0, 15).join('\n');
+        const tabCnt = (sample.match(/\t/g) || []).length;
+        const semiCnt = (sample.match(/;/g) || []).length;
+        const commaCnt = (sample.match(/,/g) || []).length;
+        const delim = tabCnt >= commaCnt && tabCnt >= semiCnt && tabCnt > 2 ? '\t'
+          : (semiCnt > commaCnt && semiCnt > 2 ? ';' : ',');
+
+        // Look for a CSV header row in the first 15 lines
+        let headerIdx = -1;
+        let cols = null;
+        for (let i = 0; i < Math.min(lines.length, 15); i++) {
+          const cells = splitDelimitedLine(lines[i], delim).map(c => c.toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').trim());
+          if (cells.length < 3) continue;
+          const dateCol = cells.findIndex(c => c.includes('date') || c === 'dt');
+          const descCol = cells.findIndex(c => /desc|narration|particular|detail|remark|merchant|note|payee|title/.test(c));
+          const debitCol = cells.findIndex(c => /debit|withdrawal|dr\b|spent|paid|out\b/.test(c));
+          const creditCol = cells.findIndex(c => /credit|deposit|cr\b|received|in\b/.test(c));
+          const amtCol = cells.findIndex(c => /amount|amt|value|txn amt/.test(c));
+          const typeCol = cells.findIndex(c => /^type$|dr\s*\/?\s*cr|cr\s*\/?\s*dr|txn type|mode/.test(c));
+          if (dateCol >= 0 && (debitCol >= 0 || creditCol >= 0 || amtCol >= 0)) {
+            headerIdx = i;
+            cols = { dateCol, descCol, debitCol, creditCol, amtCol, typeCol };
+            break;
+          }
+        }
+
+        if (headerIdx >= 0 && cols) {
+          for (let i = headerIdx + 1; i < lines.length; i++) {
+            const cells = splitDelimitedLine(lines[i], delim);
+            if (cells.length < 2) continue;
+            const date = parseFlexibleDate(cells[cols.dateCol]);
+            if (!date) continue;
+
+            let type = 'expense';
+            let amount = NaN;
+            if (cols.debitCol >= 0 || cols.creditCol >= 0) {
+              const dr = cols.debitCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.debitCol])) : NaN;
+              const cr = cols.creditCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.creditCol])) : NaN;
+              if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
+                type = 'income';
+                amount = cr;
+              } else if (Number.isFinite(dr) && dr > 0) {
+                type = 'expense';
+                amount = dr;
+              } else if (Number.isFinite(cr) && cr > 0) {
+                type = 'income';
+                amount = cr;
+              }
+            }
+            if (!Number.isFinite(amount) && cols.amtCol >= 0) {
+              const rawCell = String(cells[cols.amtCol] || '');
+              const parsedAmt = parseCleanAmount(rawCell);
+              if (Number.isFinite(parsedAmt) && parsedAmt !== 0) {
+                amount = Math.abs(parsedAmt);
+                const tStr = cols.typeCol >= 0 ? String(cells[cols.typeCol] || '').toLowerCase() : '';
+                if (parsedAmt < 0 || /\b(dr|debit|expense|paid|out|sent)\b/i.test(tStr) || /\bdr\b/i.test(rawCell)) {
+                  type = 'expense';
+                } else if (/\b(cr|credit|income|deposit|received|in)\b/i.test(tStr) || /\bcr\b/i.test(rawCell)) {
+                  type = 'income';
+                } else {
+                  type = 'expense';
+                }
+              }
+            }
+            if (!Number.isFinite(amount) || amount <= 0) continue;
+
+            let note = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
+            if (!note) note = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && c.length > 2) || 'Statement Entry';
+            note = note.replace(/\s+/g, ' ').slice(0, 60);
+            const rounded = Math.round(amount * 100) / 100;
+            const cat = autoCategorize(note, type);
+            const dup = isDuplicateTx(date, type, rounded);
+            results.push({ date, type, amount: rounded, category: cat, note, dup, selected: !dup });
+          }
+        }
+
+        // Fallback: headerless CSV rows or pasted SMS / text statement lines
+        if (!results.length) {
+          lines.forEach(line => {
+            const lower = line.toLowerCase();
+            if (/opening balance|closing balance|statement period|account no|branch/i.test(line)) return;
+
+            // Try simple delimited row (Date, Note, Amount[, Dr/Cr])
+            const cells = splitDelimitedLine(line, delim);
+            if (cells.length >= 3) {
+              const d = parseFlexibleDate(cells[0]);
+              if (d) {
+                const rawAmtStr = cells[2];
+                let a = parseCleanAmount(rawAmtStr);
+                if (Number.isFinite(a) && a !== 0) {
+                  const flag = `${cells[3] || ''} ${rawAmtStr}`.toLowerCase();
+                  let type = a < 0 ? 'expense' : 'expense';
+                  if (/\b(cr|credit|income|deposit|received)\b/.test(flag)) type = 'income';
+                  else if (/\b(dr|debit|expense|paid|spent)\b/.test(flag)) type = 'expense';
+                  else if (a > 0 && /salary|refund|cashback|interest|credited/i.test(cells[1])) type = 'income';
+                  const rounded = Math.round(Math.abs(a) * 100) / 100;
+                  const note = String(cells[1] || 'Statement Entry').replace(/\s+/g, ' ').slice(0, 60);
+                  const dup = isDuplicateTx(d, type, rounded);
+                  results.push({ date: d, type, amount: rounded, category: autoCategorize(note, type), note, dup, selected: !dup });
+                  return;
+                }
+              }
+            }
+
+            // Free-form SMS / text parsing
+            const date = parseFlexibleDate(line) || todayISO();
+            const isCredit = /\b(credited|credit|received|deposited|refund|cashback|salary|\bcr\b)/i.test(line);
+            const isDebit = /\b(debited|debit|spent|paid|withdrawn|purchase|sent|\bdr\b)/i.test(line);
+            if (!isCredit && !isDebit) {
+              // Require an explicit date if no debit/credit keyword is found
+              if (!parseFlexibleDate(line)) return;
+            }
+            const type = isCredit && !isDebit ? 'income' : 'expense';
+
+            // Extract currency amount
+            let amtMatch = line.match(/(?:rs\.?|inr|₹|\$|€|£)\s*([\d,]+(?:\.\d{1,2})?)/i);
+            if (!amtMatch) {
+              // Remove date substrings before picking standalone number
+              const noDate = line
+                .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, ' ')
+                .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, ' ')
+                .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, ' ');
+              const nums = noDate.match(/\d[\d,]*(?:\.\d{1,2})?/g);
+              if (!nums) return;
+              const lastNum = nums[nums.length - 1];
+              amtMatch = [lastNum, lastNum];
+            }
+            const amount = parseCleanAmount(amtMatch[1]);
+            if (!Number.isFinite(amount) || amount <= 0) return;
+
+            let note = line
+              .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, ' ')
+              .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, ' ')
+              .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, ' ')
+              .replace(/(?:rs\.?|inr|₹|\$|€|£)\s*[\d,]+(?:\.\d{1,2})?/gi, ' ')
+              .replace(/\b(your a\/?c|account|xx+\d+|is debited|is credited|debited by|credited by|debited|credited|spent|paid|withdrawn|on|at|to|info:|ref no\.?\s*\S*|avl bal.*|balance.*|\bdr\b|\bcr\b)\b/gi, ' ')
+              .replace(/[^\w\s&'\-\/\.]/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!note || note.length < 2) note = autoCategorize(line, type);
+            note = note.slice(0, 60);
+            const rounded = Math.round(amount * 100) / 100;
+            const dup = isDuplicateTx(date, type, rounded);
+            results.push({ date, type, amount: rounded, category: autoCategorize(line, type), note, dup, selected: !dup });
+          });
+        }
+
+        // Sort newest date first
+        results.sort((a, b) => b.date.localeCompare(a.date));
+        return results;
+      }
+
+      function openStmtSheet(preferredWallet) {
+        haptic();
+        stmtParsedItems = [];
+        document.getElementById('stmt-step-input').style.display = 'block';
+        document.getElementById('stmt-step-preview').style.display = 'none';
+        document.getElementById('stmt-file-label').textContent = 'Pick CSV / TXT / TSV Statement';
+        document.getElementById('stmt-paste-input').value = '';
+        document.getElementById('stmt-file-input').value = '';
+        const targetW = preferredWallet && WALLETS.some(w => w.id === preferredWallet)
+          ? preferredWallet
+          : (budgetSelectedWallet !== 'All' ? budgetSelectedWallet : 'Bank');
+        document.getElementById('stmt-wallet-select').value = targetW;
+        const bd = document.getElementById('stmt-sheet-backdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeStmtSheet() {
+        const bd = document.getElementById('stmt-sheet-backdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+
+      function updateStmtTotals() {
+        const chosen = stmtParsedItems.filter(it => it.selected);
+        const totIn = chosen.filter(it => it.type === 'income').reduce((a, b) => a + b.amount, 0);
+        const totOut = chosen.filter(it => it.type === 'expense').reduce((a, b) => a + b.amount, 0);
+        const dupCount = stmtParsedItems.filter(it => it.dup).length;
+        document.getElementById('stmt-sum-count').textContent = `${chosen.length}/${stmtParsedItems.length}`;
+        document.getElementById('stmt-sum-in').textContent = compactMoney(totIn);
+        document.getElementById('stmt-sum-out').textContent = compactMoney(totOut);
+        document.getElementById('stmt-dup-note').textContent = dupCount > 0
+          ? `${dupCount} duplicate${dupCount > 1 ? 's' : ''} unchecked · sorted newest first`
+          : 'Sorted newest first · edit any category';
+        const btn = document.getElementById('stmt-confirm-import-btn');
+        btn.textContent = chosen.length > 0 ? `Import ${chosen.length} Entr${chosen.length === 1 ? 'y' : 'ies'}` : 'Select Entries';
+        btn.disabled = chosen.length === 0;
+      }
+
+      function renderStmtPreview() {
+        const listEl = document.getElementById('stmt-preview-list');
+        listEl.innerHTML = stmtParsedItems.map((it, idx) => {
+          const cats = it.type === 'income' ? getIncomeCats() : getExpenseCats();
+          const opts = cats.map(c =>
+            `<option value="${escapeHtml(c.id)}"${c.id === it.category ? ' selected' : ''}>${c.emoji} ${escapeHtml(c.id)}</option>`
+          ).join('');
+          const sign = it.type === 'income' ? '+' : '−';
+          const cls = it.type === 'income' ? 'val-income' : 'val-expense';
+          return `
+            <div class="stmt-row${it.dup ? ' dup' : ''}">
+              <input class="stmt-check" type="checkbox" data-idx="${idx}" ${it.selected ? 'checked' : ''} />
+              <div class="stmt-row-body">
+                <div class="stmt-row-top">
+                  <span class="stmt-row-title">${escapeHtml(it.note)}</span>
+                  <span class="stmt-row-amt tabular ${cls}">${sign}${formatMoney(it.amount)}</span>
+                </div>
+                <div class="stmt-row-meta">
+                  <span class="stmt-date">${escapeHtml(it.date)}</span>
+                  <select class="stmt-cat-select" data-idx="${idx}">${opts}</select>
+                  ${it.dup ? '<span class="stmt-dup-badge">Duplicate</span>' : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.stmt-check').forEach(chk => {
+          chk.addEventListener('change', () => {
+            stmtParsedItems[Number(chk.dataset.idx)].selected = chk.checked;
+            updateStmtTotals();
+          });
+        });
+        listEl.querySelectorAll('.stmt-cat-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            stmtParsedItems[Number(sel.dataset.idx)].category = sel.value;
+          });
+        });
+        updateStmtTotals();
+      }
+
       // Android Hardware Back Button hook
       window.handleAndroidBack = function () {
+        if (document.getElementById('stmt-sheet-backdrop').classList.contains('open')) {
+          closeStmtSheet();
+          return true;
+        }
         if (document.getElementById('cat-sheet-backdrop').classList.contains('open')) {
           closeCatSheet();
           return true;
@@ -3149,7 +3923,84 @@
       document.getElementById('stats-prev-month').addEventListener('click', () => { statsMonthOffset -= 1; renderStats(); });
       document.getElementById('stats-next-month').addEventListener('click', () => { statsMonthOffset += 1; renderStats(); });
 
-      document.getElementById('edit-overall-budget-btn').addEventListener('click', () => openBudgetSheet(null));
+      document.getElementById('budget-show-all-btn').addEventListener('click', () => {
+        budgetSelectedWallet = 'All';
+        renderBudget();
+      });
+      document.getElementById('edit-overall-budget-btn').addEventListener('click', () => {
+        openBudgetSheet(budgetSelectedWallet !== 'All' ? `wallet:${budgetSelectedWallet}` : null);
+      });
+      document.getElementById('budget-import-stmt-btn').addEventListener('click', () => {
+        openStmtSheet(budgetSelectedWallet !== 'All' ? budgetSelectedWallet : 'Bank');
+      });
+      document.getElementById('settings-import-stmt-btn').addEventListener('click', () => openStmtSheet('Bank'));
+      document.getElementById('stmt-sheet-close').addEventListener('click', closeStmtSheet);
+      document.getElementById('stmt-sheet-backdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeStmtSheet(); });
+      document.getElementById('stmt-back-btn').addEventListener('click', () => {
+        document.getElementById('stmt-step-input').style.display = 'block';
+        document.getElementById('stmt-step-preview').style.display = 'none';
+      });
+      function runStatementParse() {
+        const raw = document.getElementById('stmt-paste-input').value.trim();
+        if (!raw) return showToast('Pick a file or paste statement text');
+        stmtParsedItems = parseStatementText(raw);
+        if (!stmtParsedItems.length) {
+          return showToast('Could not detect transactions');
+        }
+        document.getElementById('stmt-step-input').style.display = 'none';
+        document.getElementById('stmt-step-preview').style.display = 'block';
+        renderStmtPreview();
+        showToast(`Found ${stmtParsedItems.length} entries`);
+      }
+      document.getElementById('stmt-parse-btn').addEventListener('click', runStatementParse);
+      document.getElementById('stmt-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        document.getElementById('stmt-file-label').textContent = file.name;
+        if (/credit|card|\bcc\b/i.test(file.name)) {
+          document.getElementById('stmt-wallet-select').value = 'Credit Card';
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('stmt-paste-input').value = String(reader.result || '');
+          runStatementParse();
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById('stmt-toggle-all-btn').addEventListener('click', () => {
+        const anyDupSelected = stmtParsedItems.some(it => it.dup && it.selected);
+        if (anyDupSelected) {
+          stmtParsedItems.forEach(it => { if (it.dup) it.selected = false; });
+          showToast('Duplicates unchecked');
+        } else {
+          const allSelected = stmtParsedItems.every(it => it.selected);
+          stmtParsedItems.forEach(it => { it.selected = !allSelected; });
+        }
+        renderStmtPreview();
+      });
+      document.getElementById('stmt-confirm-import-btn').addEventListener('click', () => {
+        const chosen = stmtParsedItems.filter(it => it.selected);
+        if (!chosen.length) return showToast('Select at least 1 entry');
+        const targetWallet = document.getElementById('stmt-wallet-select').value || 'Bank';
+        const stamp = Date.now();
+        chosen.forEach((it, i) => {
+          state.transactions.push({
+            id: `stmt_${stamp}_${i}`,
+            type: it.type,
+            amount: it.amount,
+            category: it.category,
+            wallet: targetWallet,
+            date: it.date,
+            note: it.note
+          });
+        });
+        haptic();
+        saveState();
+        closeStmtSheet();
+        if (activeTab === 'budget') budgetSelectedWallet = targetWallet;
+        renderAll();
+        showToast(`Imported ${chosen.length} into ${targetWallet}!`);
+      });
 
       // Sheet closes
       document.getElementById('tx-sheet-close').addEventListener('click', closeTxSheet);
@@ -3206,7 +4057,12 @@
       document.getElementById('budget-form').addEventListener('submit', e => {
         e.preventDefault();
         const val = Math.max(0, parseFloat(document.getElementById('budget-amount-input').value) || 0);
-        if (editingBudgetTarget) {
+        if (typeof editingBudgetTarget === 'string' && editingBudgetTarget.startsWith('wallet:')) {
+          const wName = editingBudgetTarget.slice(7);
+          if (!state.walletBudgets) state.walletBudgets = {};
+          if (val <= 0) delete state.walletBudgets[wName];
+          else state.walletBudgets[wName] = val;
+        } else if (editingBudgetTarget) {
           if (val <= 0) delete state.categoryBudgets[editingBudgetTarget];
           else state.categoryBudgets[editingBudgetTarget] = val;
         } else {
@@ -3276,6 +4132,14 @@
                   if (v > 0) safeCatBudgets[nk] = (Number(safeCatBudgets[nk]) || 0) + v;
                 });
               }
+              const safeWB = {};
+              if (parsed.walletBudgets && typeof parsed.walletBudgets === 'object') {
+                Object.keys(parsed.walletBudgets).forEach(k => {
+                  const nw = migrateWalletName(k);
+                  const v = Number(parsed.walletBudgets[k]);
+                  if (validWallets.includes(nw) && v > 0) safeWB[nw] = (Number(safeWB[nw]) || 0) + v;
+                });
+              }
               const mdw = migrateWalletName(parsed.defaultWallet);
               state = {
                 theme: migrateThemeName(parsed.theme),
@@ -3283,6 +4147,7 @@
                 defaultWallet: validWallets.includes(mdw) ? mdw : 'Cash',
                 hideBalance: Boolean(parsed.hideBalance),
                 monthlyBudget: Math.max(0, Number(parsed.monthlyBudget) || 0),
+                walletBudgets: safeWB,
                 categoryBudgets: safeCatBudgets,
                 customCategories: sanitizeCustomCats(parsed.customCategories),
                 transactions: safeTx
@@ -3306,9 +4171,11 @@
       document.getElementById('confirm-ok-btn').addEventListener('click', () => {
         state.transactions = [];
         state.monthlyBudget = 0;
+        state.walletBudgets = {};
         state.categoryBudgets = {};
         activeFilter = 'All';
         activeWalletFilter = 'All';
+        budgetSelectedWallet = 'All';
         searchQuery = '';
         document.getElementById('search-input').value = '';
         saveState();
