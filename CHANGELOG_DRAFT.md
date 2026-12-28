@@ -15,3 +15,21 @@
   - **Home filter chips & logic:** `Must` and `Extra` chips (still filtering on internal `spendingType` values `'need'` / `'want'`).
   - **Transaction row badges:** `Must` / `Extra` badges in `renderHome` and `renderBudget` (keeping CSS classes `.nw-badge.need` / `.nw-badge.want`).
 - **Backwards compatibility preserved:** All internal storage keys, `spendingType` values (`'need'`, `'want'`), `streakMode` values (`'want'`, `'strict'`), JSON backup keys, CSV raw values, CSS class names, element IDs, JS identifiers, and `data-spending` / `<option value>` attributes remain unchanged. Unrelated prose (e.g., `"You may want to export a JSON backup first."`) was left untouched.
+
+## Offline Bank Statement Importer & Auto-Categorizer Upgrade
+- **PDF column extraction & full narration preservation (`parsePdfBankRows`, `parseStatementText`):**
+  - Replaced mixed left-edge/center-X logic with clean horizontal midpoint column intervals (`detectPdfHeader` / `assignPdfCol`), recognizing `Txn Date`, `Value Date`, `Chq./Ref.No.`, `Narration`, `Particulars`, `Withdrawal Amt.`, `Deposit Amt.`, and `Closing Balance`.
+  - Handles repeated table headers across multi-page PDFs (refreshing column intervals when X positions shift).
+  - Preserves continuation narration up to `220` characters and separates `rawDesc` (full narration used for matching/rules) from `note` (clean display name, max `60` chars) across PDF, headered CSV, headerless delimited rows, and free-form SMS lines.
+- **Indian Bank Narration Cleaner (`cleanBankNarration`):**
+  - Extracts clean merchant/payee names across `UPI/DR/...`, `UPI-...`, `POS <card> ...`, `IMPS/...`, `NEFT-...`, `ACH D-...`, `ECS-...`, and `ATM WDL` patterns while keeping full `rawDesc` (including VPAs and remarks) for categorization.
+- **Boundary-safe, priority-ordered, scored `autoCategorize(desc, type)`:**
+  - Replaced substring `.includes()` with `hasBoundaryMatch()` (`(^|[^a-z0-9])<term>([^a-z0-9]|$)`), also applied in `applyRulesToExisting()`.
+  - Returns `{ category, source, spendingType }` using priority: `catRules` (`rule`) → `merchantIndex` (`history`) → `customCategories` (`custom`) → scored `CAT_KEYWORDS` (`auto`) → `'Other'` (`none`).
+  - Expanded and cleaned `CAT_KEYWORDS` for Indian & Tamil Nadu merchants (removed trap words like bare `book`, `store`, `scan`, `apple`).
+- **Transfer hints & inferred `spendingType`:**
+  - Flags ATM cash withdrawals (`Transfer? → Cash`), CC bill payments (`Transfer? → Credit Card`), and self/own-account transfers (`Transfer? → Self`) with inline `Expense / Income / Transfer` + destination wallet selectors on preview.
+  - Infers `'want'` (`Extra`) vs `'need'` (`Must`) per entry instead of hardcoding `'need'`, honoring `merchantIndex` history and keeping `Swiggy Instamart` as `Grocery` (`'need'`).
+- **Interactive Preview UI & `Save Rule`:**
+  - Added preview filter chips (`All`, `Needs Review`, `Duplicates`), expandable raw narration (`rawDesc`) on tap, match-source badges (`Rule`, `History`, `Custom`, `Auto`, `Check`), tappable `Must`/`Extra` badge, and a **`Save Rule`** button after manual category edits that persists to `kaasuflow_cat_rules` and immediately updates all matching rows in the preview.
+- **Backwards compatibility:** Kept 100% offline with existing `localStorage` keys, `spendingType` values (`'need'` / `'want'`), `catRules`, `customCategories`, `merchantIndex`, and JSON backups unchanged. Release version intentionally unchanged (`v1.0.19` / `versionCode: 20`).
