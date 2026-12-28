@@ -3761,10 +3761,10 @@
                 <div class="streak-flame active" id="streak-flame">🔥</div>
                 <div>
                   <div class="streak-count tabular" id="streak-count">0 Days</div>
-                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Want Days)</div>
+                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Extra Days)</div>
                 </div>
               </div>
-              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Want</button>
+              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Extra</button>
             </div>
             <div class="streak-meta-row">
               <span class="streak-state-tag" id="streak-state-tag">Active today</span>
@@ -3774,7 +3774,7 @@
 
           <div class="nw-ratio-card" id="home-nw-card">
             <div class="nw-ratio-head">
-              <span class="nw-ratio-title">Need vs. Want (This Month)</span>
+              <span class="nw-ratio-title">Must vs. Extra (This Month)</span>
               <span class="nw-ratio-nums tabular" id="home-nw-pcts">0% / 0%</span>
             </div>
             <div class="nw-bar">
@@ -3782,8 +3782,8 @@
               <div class="nw-bar-want" id="home-nw-bar-want" style="width:0%;"></div>
             </div>
             <div class="nw-legend">
-              <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
-              <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
             </div>
           </div>
 
@@ -3876,7 +3876,7 @@
 
         <div class="nw-ratio-card" id="stats-nw-card" style="margin-bottom:14px;">
           <div class="nw-ratio-head">
-            <span class="nw-ratio-title">Need vs. Want Ratio</span>
+            <span class="nw-ratio-title">Must vs. Extra Ratio</span>
             <span class="nw-ratio-nums tabular" id="stats-nw-pcts">0% / 0%</span>
           </div>
           <div class="nw-bar">
@@ -3884,8 +3884,8 @@
             <div class="nw-bar-want" id="stats-nw-bar-want" style="width:0%;"></div>
           </div>
           <div class="nw-legend">
-            <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
-            <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
           </div>
         </div>
 
@@ -4214,7 +4214,7 @@
               <div class="setting-desc">No-spend day qualification rule</div>
             </div>
             <select class="select-pill" id="streak-mode-select" aria-label="Streak Mode">
-              <option value="want">₹0 Want Days</option>
+              <option value="want">₹0 Extra Days</option>
               <option value="strict">Strict ₹0 Total</option>
             </select>
           </div>
@@ -4390,8 +4390,8 @@
         <div class="form-group" id="tx-spending-type-group">
           <span class="form-label">Spending Type</span>
           <div class="nw-toggle">
-            <button class="nw-btn active" data-spending="need" type="button">Need · Essential</button>
-            <button class="nw-btn" data-spending="want" type="button">Want · Impulse</button>
+            <button class="nw-btn active" data-spending="need" type="button">Must · Required</button>
+            <button class="nw-btn" data-spending="want" type="button">Extra · Optional</button>
           </div>
         </div>
 
@@ -5902,8 +5902,8 @@
 
         if (!countEl) return;
         countEl.textContent = `${res.count} ${res.count === 1 ? 'Day' : 'Days'}`;
-        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Want Days)';
-        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Want';
+        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Extra Days)';
+        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Extra';
 
         if (!res.hasHistory) {
           stateTag.textContent = 'Ready · log expenses to track';
@@ -5934,7 +5934,7 @@
         haptic();
         saveStreakMode(streakMode === 'want' ? 'strict' : 'want');
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       }
 
       // ================================================================
@@ -6055,7 +6055,7 @@
         }
         box.innerHTML = top.map((m, i) => {
           const modeLabel = m.wallet === 'Credit Card' ? 'Card' : m.wallet;
-          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Want' : 'Need'}` : '';
+          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Extra' : 'Must'}` : '';
           return `<button class="merchant-chip" type="button" data-midx="${i}" role="option">
             <span>${escapeHtml(m.title)}</span>
             <span class="merchant-chip-meta">${escapeHtml(m.category)} · ${escapeHtml(modeLabel)}${tag}</span>
@@ -6434,7 +6434,7 @@
               const modeTxt = t.type === 'transfer'
                 ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} → ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                 : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
               const amtTxt = t.type === 'transfer'
                 ? formatMoney(t.amount)
                 : `${t.type === 'income' ? '+' : '−'}${formatMoney(t.amount)}`;
@@ -6462,7 +6462,7 @@
             <div class="ps-kpi"><div class="ps-kpi-label">Cash Spent</div><div class="ps-kpi-val">${formatMoney(data.cashSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Card Spent</div><div class="ps-kpi-val">${formatMoney(data.cardSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Bank Spent</div><div class="ps-kpi-val">${formatMoney(data.bankSpent)}</div></div>
-            <div class="ps-kpi"><div class="ps-kpi-label">Need vs Want</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
+            <div class="ps-kpi"><div class="ps-kpi-label">Must vs Extra</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Budget Used</div><div class="ps-kpi-val">${data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set'}</div></div>
           </div>
           <div class="ps-section-title">Top 5 Categories</div>
@@ -6522,7 +6522,7 @@
             ['Cash Spent', pdfMoney(data.cashSpent)],
             ['Card Spent', pdfMoney(data.cardSpent)],
             ['Bank Spent', pdfMoney(data.bankSpent)],
-            ['Need / Want', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
+            ['Must / Extra', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
             ['Budget Used', data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set']
           ];
           const cols = 3, gap = 4, boxW = (pageW - 28 - gap * (cols - 1)) / cols, boxH = 14;
@@ -6574,7 +6574,7 @@
                 const modeTxt = t.type === 'transfer'
                   ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} -> ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                   : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
                 const amtTxt = t.type === 'transfer'
                   ? pdfMoney(t.amount)
                   : `${t.type === 'income' ? '+' : '-'}${pdfMoney(t.amount)}`;
@@ -7237,13 +7237,13 @@
         if (curSpent === 0) {
           insight = 'Zero expenses logged in the last 15 days. Keep tracking daily for accurate pacing!';
         } else if (target > 0 && curSpent > target) {
-          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Want spend is ${wantPct}% (${formatMoney(curWant)}) — trim Wants to recover this month's budget.`;
+          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Extra spend is ${wantPct}% (${formatMoney(curWant)}) — trim Extra spending to recover this month's budget.`;
         } else if (target > 0) {
           insight = `On track! ${formatMoney(target - curSpent)} buffer left under your 15-day target (${Math.round((curSpent / target) * 100)}% used).`;
         } else if (wantPct >= 35) {
-          insight = `Want spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
+          insight = `Extra spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
         } else {
-          insight = `Healthy split! ${100 - wantPct}% went to Needs and ${wantPct}% to Wants over the last 15 days.`;
+          insight = `Healthy split! ${100 - wantPct}% went to Must and ${wantPct}% to Extra over the last 15 days.`;
         }
 
         return { startCur, endCur, curSpent, curIncome, curNeed, curWant, prevSpent, target, diffPct, wantPct, topCats, daysSince, daysUntilNext, insight };
@@ -7264,7 +7264,7 @@
           const good = r.diffPct <= 0;
           pillHtml = `<span class="bw-trend-pill ${good ? 'good' : 'warn'}">${good ? '↓' : '↑'} ${Math.abs(r.diffPct)}% vs prev 15d</span>`;
         } else {
-          pillHtml = `<span class="bw-trend-pill">Need ${100 - r.wantPct}% · Want ${r.wantPct}%</span>`;
+          pillHtml = `<span class="bw-trend-pill">Must ${100 - r.wantPct}% · Extra ${r.wantPct}%</span>`;
         }
         tw.innerHTML = pillHtml;
       }
@@ -7292,8 +7292,8 @@
             <div class="bw-kpi"><div class="bw-kpi-k">15d Income</div><div class="bw-kpi-v tabular val-income">${formatMoney(r.curIncome)}</div></div>
           </div>
           <div class="bw-grid" style="grid-template-columns:1fr 1fr;">
-            <div class="bw-kpi"><div class="bw-kpi-k">Needs (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
-            <div class="bw-kpi"><div class="bw-kpi-k">Wants (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Must (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Extra (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
           </div>
           <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin:10px 0 4px;">Top 3 Categories</div>
           <div>${catHtml}</div>
@@ -8767,7 +8767,7 @@
         const customChipNames = ((state.customCategories && state.customCategories.expense) || [])
           .concat((state.customCategories && state.customCategories.income) || [])
           .map(c => c.id);
-        const baseChips = ['All', 'Expense', 'Income', 'Need', 'Want', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
+        const baseChips = ['All', 'Expense', 'Income', 'Must', 'Extra', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
         const chips = baseChips.concat(customChipNames.filter(n => !baseChips.includes(n)));
         const chipsEl = document.getElementById('filter-chips');
         chipsEl.innerHTML = chips.map(c =>
@@ -8786,8 +8786,8 @@
           .filter(t => {
             if (activeFilter === 'Income') return t.type === 'income';
             if (activeFilter === 'Expense') return t.type === 'expense';
-            if (activeFilter === 'Need') return t.type === 'expense' && getSpendingType(t) === 'need';
-            if (activeFilter === 'Want') return t.type === 'expense' && getSpendingType(t) === 'want';
+            if (activeFilter === 'Must') return t.type === 'expense' && getSpendingType(t) === 'need';
+            if (activeFilter === 'Extra') return t.type === 'expense' && getSpendingType(t) === 'want';
             if (activeFilter === 'Transfer') return t.type === 'transfer';
             if (activeFilter !== 'All') return t.category === activeFilter;
             return true;
@@ -8846,7 +8846,7 @@
           const cls = t.type === 'income' ? 'val-income' : 'val-expense';
           const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
           const nwBadge = t.type === 'expense'
-            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
             : '';
           return `
             <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -9167,7 +9167,7 @@
               const cls = t.type === 'income' ? 'val-income' : 'val-expense';
               const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
               const nwBadge = t.type === 'expense'
-                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
                 : '';
               return `
                 <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -11015,7 +11015,7 @@
       document.getElementById('streak-mode-select').addEventListener('change', e => {
         saveStreakMode(e.target.value);
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       });
 
       // Settings inline Monthly Budget (₹) synced to kaasuflow_monthly_budget
