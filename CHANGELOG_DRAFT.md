@@ -86,5 +86,6 @@
   - Extended `loadAppLockCfg()` / `saveAppLockCfg()` with `biometricEnabled` (default `false`; disabling App Lock PIN also resets `biometricEnabled = false`; changing PIN preserves it).
   - Added **Settings → Fingerprint Unlock** row (`#lock-bio-row`) with dynamic hardware/enrollment status; toggling ON triggers a live fingerprint confirmation prompt before persisting.
   - Added sleek `"or"` divider + glossy **`Use Fingerprint`** pill button (`#lock-bio-btn`) below `.lock-pad` on `#app-lock-overlay`, dynamic `#lock-sub-msg` (`Use fingerprint or enter your 4-digit PIN`), single auto-prompt (~220 ms) on lock open (`autoBioTriggered` guard), and a `1200ms` post-prompt cooldown (`bioCooldownUntil`) preventing pause/resume re-lock loops.
+  - Removed the `"Lock App Now"` (`Test PIN screen immediately`) row from Settings (`#lock-now-row` / `#lock-now-btn`).
   - Kept `<head>` early lock check intact and 100% offline with zero WebAuthn dependency.
 

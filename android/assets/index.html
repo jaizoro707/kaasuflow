@@ -4508,13 +4508,6 @@
               <span class="mini-switch-slider"></span>
             </label>
           </div>
-          <div class="setting-row" id="lock-now-row" style="display:none;">
-            <div>
-              <div class="setting-title">Lock App Now</div>
-              <div class="setting-desc">Test PIN screen immediately</div>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="lock-now-btn" type="button">Lock</button>
-          </div>
         </div>
 
         <div class="panel-card">
@@ -7203,7 +7196,6 @@
         const bioDesc = document.getElementById('lock-bio-desc');
         const bioChk = document.getElementById('lock-bio-toggle');
         const autoRow = document.getElementById('lock-autolock-row');
-        const nowRow = document.getElementById('lock-now-row');
         const autoChk = document.getElementById('lock-auto-toggle');
         if (!desc) return;
         const on = appLockCfg.enabled;
@@ -7228,7 +7220,6 @@
           bioChk.checked = Boolean(on && appLockCfg.biometricEnabled && bioReady);
         }
         autoRow.style.display = on ? 'flex' : 'none';
-        nowRow.style.display = on ? 'flex' : 'none';
         if (autoChk) autoChk.checked = appLockCfg.autoLock !== false;
       }
 
@@ -12980,10 +12971,6 @@
       document.getElementById('lock-setup-btn').addEventListener('click', () => openPinSheet('enable'));
       document.getElementById('lock-change-btn').addEventListener('click', () => openPinSheet('change'));
       document.getElementById('lock-disable-btn').addEventListener('click', () => openPinSheet('disable'));
-      document.getElementById('lock-now-btn').addEventListener('click', () => {
-        haptic();
-        lockApp();
-      });
       document.getElementById('lock-bio-toggle').addEventListener('change', e => {
         const wantOn = Boolean(e.target.checked);
         if (!appLockCfg.enabled) {
