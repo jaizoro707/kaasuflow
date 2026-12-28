@@ -52,3 +52,19 @@
   - Rows categorized as `Other` now display the muted extracted `rawDesc` line immediately by default (still collapsible/expandable on tap).
   - Added compact `console.log('[KaasuFlow Import]', { mode, total, otherCount, sampleOther })` diagnostics in PDF and CSV importers.
 
+## Negative / Minus / Debit Amount Parsing Upgrade
+- **Sign-aware `parseSignedAmount(raw)` (replacing `parseCleanAmount` logic with a thin wrapper):**
+  - Normalizes Unicode minus/dashes (`\u2212`, `\u2013`, `\u2014`, `\u2012`, `\u2015`, `\uFE63`, `\uFF0D`) and non-breaking/narrow spaces (`\u00A0`, `\u2007`, `\u202F`) before parsing.
+  - Detects `hasDr` / `hasCr` before stripping (handling glued forms like `500.00DR`, `DR500`, `500.00(DR)`, `(500.00)Dr`).
+  - Handles parenthesized `(1,200.00)`, leading `-500.00` / `₹ - 349.00` / `−₹1,250.50`, trailing `750.00-`, explicit leading `+`, Indian grouping (`1,23,456.78`), and European decimal commas cleanly; lone `-`/`--`/`NIL`/`NA` return `NaN`.
+- **CSV / TSV / TXT & header detection fixes (`parseStatementText`):**
+  - Combined `Dr/Cr`, `Cr/Dr`, `Debit/Credit`, and `Txn Type` headers now match `typeCol` exclusively and never collide with `debitCol` / `creditCol`; excludes `Paid Via`, `Order`, and `Value Date` traps.
+  - Added headerless 4–6 column separate Debit/Credit row parsing and ascending/descending running-balance delta inference (`resolveTypesWithRunningBalance`) for unsigned ambiguous rows.
+- **PDF split-token merging & debit rescue (`parsePdfBankRows`, `parsePdfLinesFallback`):**
+  - Checks `type` (`Dr/Cr`, `Debit/Credit`) before `debit`/`credit` in `detectPdfHeader()` and supports `Money Out`, `Money In`, `Withdraw`, and `Txn Amt`.
+  - Added `mergeAdjacentNumericTokens()` to glue split tokens like `["-", "500.00"]`, `["₹", "−", "120.00"]`, and `["(", "1,200.00", ")", "Dr"]` before column assignment.
+  - Continuation lines now fill missing amount columns whenever `!/\d/.test(...)` instead of checking empty array length, and `flushCur()` rescues trailing signed/DR amounts that landed inside `desc` due to tight PDF spacing.
+  - Structured non-SMS PDF fallback scans 1–4 trailing tokens for all debit/credit formats and uses running-balance delta detection.
+- **Preview & Import invariants:**
+  - Enforces positive sanitized `Math.abs` amounts inside `buildParsedStmtEntry()` and `stmt-confirm-import-btn`, logs skipped date-prefixed rows via `console.warn('[KaasuFlow Import Skipped]', ...)`, displays `X Debit · Y Credit` (and duplicate/skipped counts) in `#stmt-dup-note`, resets incompatible Home filters on import, and shows debit+credit totals in the import toast.
+  - Kept 100% offline with zero SMS code re-added, release version unchanged (`v1.0.19` / `versionCode: 20`).

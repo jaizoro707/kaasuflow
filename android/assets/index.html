@@ -5562,6 +5562,7 @@
       let returnToTxSheetAfterCat = false;
       let stmtParsedItems = [];
       let stmtPreviewFilter = 'all';
+      let stmtSkippedCount = 0;
       let pendingPdfBuffer = null;
       let pdfJsLoadPromise = null;
       let hiSelectedBroker = 'Auto';
@@ -9927,20 +9928,141 @@
         return null;
       }
 
-      function parseCleanAmount(raw) {
-        if (raw === null || raw === undefined) return NaN;
-        let s = String(raw).trim();
-        if (!s || s === '-' || s === '--') return NaN;
+      function normalizeAmountText(raw) {
+        return String(raw === null || raw === undefined ? '' : raw)
+          .replace(/[\u2212\u2013\u2014\u2012\u2015\uFE63\uFF0D]/g, '-')
+          .replace(/[\u00A0\u2007\u202F]/g, ' ')
+          .trim();
+      }
+
+      function parseSignedAmount(raw) {
+        const empty = { value: NaN, abs: NaN, sign: 0, hasDr: false, hasCr: false, hasPlus: false };
+        if (raw === null || raw === undefined) return empty;
+        let s = normalizeAmountText(raw);
+        if (!s || /^(-+|nil|n\/?a|null)$/i.test(s)) return empty;
+
+        // Detect DR / CR markers BEFORE stripping (handles 500.00DR, DR500, 500.00(DR), (500.00)Dr)
+        const hasDr = /(^|[^a-z])(dr|debit|debited|withdrawal|wdl)([^a-z]|$)/i.test(s);
+        const hasCr = /(^|[^a-z])(cr|credit|credited|deposit|dep)([^a-z]|$)/i.test(s);
+
+        // Strip DR/CR/debit/credit tokens (including parenthesized (DR)/(CR)) BEFORE checking accounting parens
+        s = s
+          .replace(/\(\s*(?:dr|cr|debit|debited|credit|credited|withdrawal|wdl|deposit|dep)\.?\s*\)/gi, '')
+          .replace(/(^|[^a-z])(dr|cr|debit|debited|credit|credited|withdrawal|wdl|deposit|dep)\.?([^a-z]|$)/gi, '$1$3');
+
+        // Strip currency symbols/codes and spaces
+        s = s
+          .replace(/(?:rs\.?|inr|usd|eur|gbp)/gi, '')
+          .replace(/[₹$€£]/g, '')
+          .replace(/\s+/g, '')
+          .trim();
+
+        if (!s || /^-+$/.test(s)) return empty;
+
         let neg = false;
-        if (/^\(.*\)$/.test(s)) {
+        let hasPlus = false;
+        // Parenthesized negative: (1,200.00)
+        if (/^\([^()]+\)$/.test(s)) {
           neg = true;
-          s = s.slice(1, -1);
+          s = s.slice(1, -1).trim();
         }
-        s = s.replace(/[₹$€£,\s]/g, '').replace(/(rs\.?|inr|usd|eur|gbp|cr\.?|dr\.?)/gi, '');
-        if (!s) return NaN;
-        const val = parseFloat(s);
-        if (!Number.isFinite(val)) return NaN;
-        return neg ? -Math.abs(val) : val;
+        // Leading sign: -500.00, +500.00
+        if (s.startsWith('-')) {
+          neg = true;
+          s = s.slice(1);
+        } else if (s.startsWith('+')) {
+          hasPlus = true;
+          s = s.slice(1);
+        }
+        // Trailing sign: 500.00-, 1,250.00-, 500.00+
+        if (s.endsWith('-')) {
+          neg = true;
+          s = s.slice(0, -1);
+        } else if (s.endsWith('+')) {
+          hasPlus = true;
+          s = s.slice(0, -1);
+        }
+
+        // Normalize Indian/US grouping vs European decimal comma
+        if (/,\d{1,2}$/.test(s) && !s.includes('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else if (/\.\d{3},\d{1,2}$/.test(s)) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+
+        if (!s || !/^\d+(?:\.\d+)?$/.test(s)) return empty;
+        const abs = parseFloat(s);
+        if (!Number.isFinite(abs)) return empty;
+        if (abs === 0) return { value: 0, abs: 0, sign: 0, hasDr, hasCr, hasPlus };
+        return {
+          value: neg ? -abs : abs,
+          abs,
+          sign: neg ? -1 : 1,
+          hasDr,
+          hasCr,
+          hasPlus
+        };
+      }
+
+      function parseCleanAmount(raw) {
+        return parseSignedAmount(raw).value;
+      }
+
+      function resolveTypesWithRunningBalance(rows) {
+        if (!Array.isArray(rows) || rows.length < 2) return rows;
+        const balRows = rows.filter(r => Number.isFinite(r.bal));
+        if (balRows.length < 2) return rows;
+
+        // Detect statement order (ascending oldest->newest vs descending newest->oldest)
+        let ascMatches = 0, descMatches = 0;
+        for (let i = 1; i < rows.length; i++) {
+          const prev = rows[i - 1], cur = rows[i];
+          if (!Number.isFinite(prev.bal) || !Number.isFinite(cur.bal)) continue;
+          const dFwd = cur.bal - prev.bal;
+          if (Math.abs(Math.abs(dFwd) - cur.amount) <= Math.max(2, cur.amount * 0.02)) ascMatches += 1;
+          const dRev = prev.bal - cur.bal;
+          if (Math.abs(Math.abs(dRev) - prev.amount) <= Math.max(2, prev.amount * 0.02)) descMatches += 1;
+        }
+        const firstDate = rows[0].date || '';
+        const lastDate = rows[rows.length - 1].date || '';
+        const isDesc = descMatches > ascMatches || (descMatches === ascMatches && firstDate > lastDate);
+
+        if (isDesc) {
+          let prevBal = NaN;
+          for (let i = rows.length - 1; i >= 0; i--) {
+            const r = rows[i];
+            if (!r.typeExplicit && Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
+              const delta = r.bal - prevBal;
+              if (Math.abs(Math.abs(delta) - r.amount) <= Math.max(2, r.amount * 0.02)) {
+                r.type = delta >= 0 ? 'income' : 'expense';
+                r.typeExplicit = true;
+              }
+            }
+            if (Number.isFinite(r.bal)) prevBal = r.bal;
+          }
+        } else {
+          let prevBal = NaN;
+          for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r.typeExplicit && Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
+              const delta = r.bal - prevBal;
+              if (Math.abs(Math.abs(delta) - r.amount) <= Math.max(2, r.amount * 0.02)) {
+                r.type = delta >= 0 ? 'income' : 'expense';
+                r.typeExplicit = true;
+              }
+            }
+            if (Number.isFinite(r.bal)) prevBal = r.bal;
+          }
+        }
+        return rows;
+      }
+
+      function logSkippedImportRow(reason, rawInfo) {
+        try {
+          console.warn('[KaasuFlow Import Skipped]', reason, rawInfo);
+        } catch (e) {}
       }
 
       function autoCategorize(desc, type) {
@@ -10075,21 +10197,26 @@
       }
 
       function buildParsedStmtEntry(date, type, amount, rawDescInput, fallbackNote) {
+        const safeAmt = sanitizeAmount(Math.abs(Number(amount)));
+        if (!safeAmt || safeAmt <= 0) {
+          logSkippedImportRow('non-positive-amount', { date, type, amount, rawDescInput });
+          return null;
+        }
+        const safeType = type === 'income' ? 'income' : (type === 'transfer' ? 'transfer' : 'expense');
         const rawDesc = String(rawDescInput || '').replace(/\s+/g, ' ').trim().slice(0, 240);
         const note = sanitizeText(cleanBankNarration(rawDesc || fallbackNote || 'Statement Entry'), 60);
-        const rounded = Math.round(amount * 100) / 100;
-        const autoRes = autoCategorize(rawDesc || note, type);
-        const transferHint = detectTransferHint(rawDesc || note, type);
-        const dup = isDuplicateTx(date, type, rounded);
+        const autoRes = autoCategorize(rawDesc || note, safeType);
+        const transferHint = detectTransferHint(rawDesc || note, safeType);
+        const dup = isDuplicateTx(date, safeType, safeAmt);
         return {
           date,
-          type,
-          origType: type,
-          amount: rounded,
+          type: safeType,
+          origType: safeType,
+          amount: safeAmt,
           category: autoRes.category,
           origCat: autoRes.category,
           source: autoRes.source,
-          spendingType: type === 'expense' ? autoRes.spendingType : 'need',
+          spendingType: safeType === 'expense' ? autoRes.spendingType : 'need',
           toWallet: transferHint ? transferHint.toWallet : (WALLETS.find(w => w.id === 'Cash') ? 'Cash' : 'Bank'),
           transferHint,
           rawDesc,
@@ -10145,7 +10272,8 @@
         const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
         if (!text) return [];
         const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-        const results = [];
+        const candidates = [];
+        let skipped = 0;
 
         // Detect delimiter across lines
         const sample = lines.slice(0, 15).join('\n');
@@ -10155,21 +10283,29 @@
         const delim = tabCnt >= commaCnt && tabCnt >= semiCnt && tabCnt > 2 ? '\t'
           : (semiCnt > commaCnt && semiCnt > 2 ? ';' : ',');
 
-        // Look for a CSV header row in the first 15 lines
+        const typeHdrRe = /^type$|txn\s*type|transaction\s*type|dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|\bmode\b/;
+        const debitExclRe = /credit|\bcr\b|debit\s*\/\s*credit|credit\s*\/\s*debit|dr\s*\/\s*cr|cr\s*\/\s*dr|paid\s*via|order/;
+        const creditExclRe = /debit|\bdr\b|debit\s*\/\s*credit|credit\s*\/\s*debit|dr\s*\/\s*cr|cr\s*\/\s*dr|paid\s*via|order/;
+        const drFlagRe = /(^|[^a-z])(dr|debit|debited|expense|paid|out|sent|withdrawal|wdl)([^a-z]|$)/i;
+        const crFlagRe = /(^|[^a-z])(cr|credit|credited|income|deposit|received|in)([^a-z]|$)/i;
+
+        // Look for a CSV header row in the first 25 lines
         let headerIdx = -1;
         let cols = null;
-        for (let i = 0; i < Math.min(lines.length, 15); i++) {
-          const cells = splitDelimitedLine(lines[i], delim).map(c => c.toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').trim());
+        for (let i = 0; i < Math.min(lines.length, 25); i++) {
+          const cells = splitDelimitedLine(lines[i], delim).map(c => c.toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').replace(/\s+/g, ' ').trim());
           if (cells.length < 3) continue;
-          const dateCol = cells.findIndex(c => c.includes('date') || c === 'dt');
-          const descCol = cells.findIndex(c => /desc|narration|particular|detail|remark|merchant|note|payee|title/.test(c));
-          const debitCol = cells.findIndex(c => /debit|withdrawal|dr\b|spent|paid|out\b/.test(c));
-          const creditCol = cells.findIndex(c => /credit|deposit|cr\b|received|in\b/.test(c));
-          const amtCol = cells.findIndex(c => /amount|amt|value|txn amt/.test(c));
-          const typeCol = cells.findIndex(c => /^type$|dr\s*\/?\s*cr|cr\s*\/?\s*dr|txn type|mode/.test(c));
-          if (dateCol >= 0 && (debitCol >= 0 || creditCol >= 0 || amtCol >= 0)) {
+          const dateCol = cells.findIndex(c => (c.includes('date') || c === 'dt') && !/value\s*date|val\s*date|print\s*date|due\s*date/.test(c));
+          const fallbackDateCol = dateCol >= 0 ? dateCol : cells.findIndex(c => c.includes('date') || c === 'dt');
+          const typeCol = cells.findIndex(c => typeHdrRe.test(c));
+          const descCol = cells.findIndex((c, idx) => idx !== typeCol && /desc|narration|particular|detail|remark|merchant|note|payee|title/.test(c));
+          const debitCol = cells.findIndex((c, idx) => idx !== typeCol && /debit|withdrawal|withdraw|money\s*out|\bdr\s*amt\b|^dr$|paid\s*out|spent\s*amt/.test(c) && !debitExclRe.test(c));
+          const creditCol = cells.findIndex((c, idx) => idx !== typeCol && /credit|deposit|money\s*in|\bcr\s*amt\b|^cr$|received\s*amt/.test(c) && !creditExclRe.test(c));
+          const balCol = cells.findIndex(c => /\b(balance|closing\s*bal|running\s*bal|avl\s*bal|bal)\b/.test(c));
+          const amtCol = cells.findIndex((c, idx) => idx !== debitCol && idx !== creditCol && idx !== typeCol && idx !== balCol && /amount|amt|txn\s*amt|^value$/.test(c) && !/date|\bdt\b/.test(c));
+          if (fallbackDateCol >= 0 && (debitCol >= 0 || creditCol >= 0 || amtCol >= 0)) {
             headerIdx = i;
-            cols = { dateCol, descCol, debitCol, creditCol, amtCol, typeCol };
+            cols = { dateCol: fallbackDateCol, descCol, debitCol, creditCol, amtCol, typeCol, balCol };
             break;
           }
         }
@@ -10181,69 +10317,134 @@
             const date = parseFlexibleDate(cells[cols.dateCol]);
             if (!date) continue;
 
+            const balParsed = cols.balCol >= 0 ? parseSignedAmount(cells[cols.balCol]) : null;
+            const balVal = balParsed && Number.isFinite(balParsed.value) ? balParsed.value : NaN;
             let type = 'expense';
+            let typeExplicit = false;
             let amount = NaN;
+
             if (cols.debitCol >= 0 || cols.creditCol >= 0) {
-              const dr = cols.debitCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.debitCol])) : NaN;
-              const cr = cols.creditCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.creditCol])) : NaN;
+              const drP = cols.debitCol >= 0 ? parseSignedAmount(cells[cols.debitCol]) : null;
+              const crP = cols.creditCol >= 0 ? parseSignedAmount(cells[cols.creditCol]) : null;
+              const dr = drP && Number.isFinite(drP.abs) ? drP.abs : NaN;
+              const cr = crP && Number.isFinite(crP.abs) ? crP.abs : NaN;
               if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
                 type = 'income';
                 amount = cr;
+                typeExplicit = true;
               } else if (Number.isFinite(dr) && dr > 0) {
                 type = 'expense';
                 amount = dr;
+                typeExplicit = true;
               } else if (Number.isFinite(cr) && cr > 0) {
                 type = 'income';
                 amount = cr;
+                typeExplicit = true;
               }
             }
             if (!Number.isFinite(amount) && cols.amtCol >= 0) {
               const rawCell = String(cells[cols.amtCol] || '');
-              const parsedAmt = parseCleanAmount(rawCell);
-              if (Number.isFinite(parsedAmt) && parsedAmt !== 0) {
-                amount = Math.abs(parsedAmt);
-                const tStr = cols.typeCol >= 0 ? String(cells[cols.typeCol] || '').toLowerCase() : '';
-                if (parsedAmt < 0 || /\b(dr|debit|expense|paid|out|sent)\b/i.test(tStr) || /\bdr\b/i.test(rawCell)) {
+              const parsed = parseSignedAmount(rawCell);
+              if (Number.isFinite(parsed.abs) && parsed.abs > 0) {
+                amount = parsed.abs;
+                const tStr = cols.typeCol >= 0 ? String(cells[cols.typeCol] || '').trim() : '';
+                if (parsed.value < 0 || parsed.hasDr || drFlagRe.test(tStr)) {
                   type = 'expense';
-                } else if (/\b(cr|credit|income|deposit|received|in)\b/i.test(tStr) || /\bcr\b/i.test(rawCell)) {
+                  typeExplicit = true;
+                } else if (parsed.hasCr || crFlagRe.test(tStr) || parsed.hasPlus) {
                   type = 'income';
+                  typeExplicit = true;
                 } else {
                   type = 'expense';
+                  typeExplicit = false;
                 }
               }
             }
-            if (!Number.isFinite(amount) || amount <= 0) continue;
+            if (!Number.isFinite(amount) || amount <= 0) {
+              skipped += 1;
+              logSkippedImportRow('csv-no-amount', lines[i]);
+              continue;
+            }
 
             let rawDesc = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
-            if (!rawDesc) rawDesc = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && c.length > 2) || 'Statement Entry';
-            results.push(buildParsedStmtEntry(date, type, amount, rawDesc, 'Statement Entry'));
+            if (!rawDesc) rawDesc = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && idx !== cols.balCol && idx !== cols.typeCol && c.length > 2) || 'Statement Entry';
+            candidates.push({ date, type, typeExplicit, amount, bal: balVal, rawDesc });
           }
         }
 
         // Fallback: headerless delimited statement rows (CSV / TSV / semicolon files only)
-        if (!results.length) {
+        if (!candidates.length) {
           lines.forEach(line => {
             if (/opening balance|closing balance|statement period|account no|branch/i.test(line)) return;
             const cells = splitDelimitedLine(line, delim);
-            if (cells.length >= 3) {
-              const d = parseFlexibleDate(cells[0]);
-              if (d) {
-                const rawAmtStr = cells[2];
-                const a = parseCleanAmount(rawAmtStr);
-                if (Number.isFinite(a) && a !== 0) {
-                  const flag = `${cells[3] || ''} ${rawAmtStr}`.toLowerCase();
-                  let type = 'expense';
-                  if (/\b(cr|credit|income|deposit|received)\b/.test(flag)) type = 'income';
-                  else if (/\b(dr|debit|expense|paid|spent)\b/.test(flag)) type = 'expense';
-                  else if (a > 0 && /salary|refund|cashback|interest|credited/i.test(cells[1])) type = 'income';
-                  const rawDesc = String(cells[1] || 'Statement Entry');
-                  results.push(buildParsedStmtEntry(d, type, Math.abs(a), rawDesc, 'Statement Entry'));
+            if (cells.length < 3) return;
+            const d = parseFlexibleDate(cells[0]);
+            if (!d) return;
+
+            const rawDesc = String(cells[1] || 'Statement Entry').trim() || 'Statement Entry';
+            let matched = false;
+
+            // Case A: 4-6 columns with separate Debit & Credit columns (blank / - / 0.00 allowed)
+            if (cells.length >= 4) {
+              const p2 = parseSignedAmount(cells[2]);
+              const p3 = parseSignedAmount(cells[3]);
+              const cell3LooksLikeFlag = /^(dr|cr|debit|credit|expense|income)$/i.test(String(cells[3] || '').trim());
+              const hasDrCrCols = !cell3LooksLikeFlag && (Number.isFinite(p2.abs) || Number.isFinite(p3.abs));
+              if (hasDrCrCols && ((Number.isFinite(p2.abs) && p2.abs > 0) !== (Number.isFinite(p3.abs) && p3.abs > 0) || cells.length >= 5)) {
+                const balP = cells.length >= 5 ? parseSignedAmount(cells[4]) : null;
+                const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
+                if (Number.isFinite(p2.abs) && p2.abs > 0 && (!Number.isFinite(p3.abs) || p3.abs === 0)) {
+                  candidates.push({ date: d, type: 'expense', typeExplicit: true, amount: p2.abs, bal: balVal, rawDesc });
+                  matched = true;
+                } else if (Number.isFinite(p3.abs) && p3.abs > 0 && (!Number.isFinite(p2.abs) || p2.abs === 0)) {
+                  candidates.push({ date: d, type: 'income', typeExplicit: true, amount: p3.abs, bal: balVal, rawDesc });
+                  matched = true;
                 }
               }
+            }
+
+            // Case B: single signed amount row (Date, Note, -450.00[, Dr/Cr][, Balance])
+            if (!matched) {
+              const rawAmtStr = cells[2];
+              const p = parseSignedAmount(rawAmtStr);
+              if (Number.isFinite(p.abs) && p.abs > 0) {
+                const flag = String(cells[3] || '').trim();
+                const balP = cells.length >= 5 ? parseSignedAmount(cells[4]) : (cells.length === 4 && !/^(dr|cr|debit|credit|expense|income)$/i.test(flag) ? parseSignedAmount(cells[3]) : null);
+                const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
+                let type = 'expense';
+                let typeExplicit = false;
+                if (p.value < 0 || p.hasDr || drFlagRe.test(flag)) {
+                  type = 'expense'; typeExplicit = true;
+                } else if (p.hasCr || crFlagRe.test(flag) || p.hasPlus) {
+                  type = 'income'; typeExplicit = true;
+                } else if (/salary|refund|cashback|interest|credited|sal cr|neft cr|ach c/i.test(rawDesc)) {
+                  type = 'income';
+                }
+                candidates.push({ date: d, type, typeExplicit, amount: p.abs, bal: balVal, rawDesc });
+                matched = true;
+              }
+            }
+
+            if (!matched) {
+              skipped += 1;
+              logSkippedImportRow('csv-headerless-no-amount', line);
             }
           });
         }
 
+        // Resolve ambiguous unsigned rows using running balance delta
+        resolveTypesWithRunningBalance(candidates);
+        const results = [];
+        candidates.forEach(c => {
+          if (!c.typeExplicit && /salary|refund|cashback|interest|credited|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
+          }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else skipped += 1;
+        });
+
+        stmtSkippedCount = skipped;
         // Sort newest date first
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
@@ -10364,14 +10565,14 @@
             key = 'desc'; hasDesc = true;
           } else if (!seenKeys.has('ref') && /\b(chq|cheque|ref\s*\.?\s*no|utr|reference)\b/.test(txt)) {
             key = 'ref';
-          } else if (!seenKeys.has('debit') && /withdrawal|debit|\bdr\s*amt\b|\bdr\b/.test(txt) && !/credit|cr\b/.test(txt)) {
-            key = 'debit'; hasVal = true;
-          } else if (!seenKeys.has('credit') && /deposit|credit|\bcr\s*amt\b|\bcr\b/.test(txt) && !/debit|dr\b/.test(txt)) {
-            key = 'credit'; hasVal = true;
-          } else if (!seenKeys.has('bal') && /\b(balance|closing\s*bal|running\s*bal|avl\s*bal)\b/.test(txt)) {
-            key = 'bal';
-          } else if (!seenKeys.has('type') && /\b(dr\s*\/?\s*cr|cr\s*\/?\s*dr|type)\b/.test(txt)) {
+          } else if (!seenKeys.has('type') && /\b(dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\s*type|transaction\s*type|type)\b/.test(txt)) {
             key = 'type';
+          } else if (!seenKeys.has('debit') && /withdrawal|withdraw|debit|money\s*out|\bdr\s*amt\b|^dr$/.test(txt) && !/credit|\bcr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) {
+            key = 'debit'; hasVal = true;
+          } else if (!seenKeys.has('credit') && /deposit|credit|money\s*in|\bcr\s*amt\b|^cr$/.test(txt) && !/debit|\bdr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) {
+            key = 'credit'; hasVal = true;
+          } else if (!seenKeys.has('bal') && /\b(balance|closing\s*bal|running\s*bal|avl\s*bal|bal)\b/.test(txt)) {
+            key = 'bal';
           } else if (!seenKeys.has('amt') && /\b(amount|amt|txn\s*amt)\b/.test(txt)) {
             key = 'amt'; hasVal = true;
           }
@@ -10400,7 +10601,13 @@
           hasDebit: seenKeys.has('debit'),
           hasCredit: seenKeys.has('credit'),
           hasAmt: seenKeys.has('amt'),
+          hasBal: seenKeys.has('bal'),
           hasDesc,
+          typeX: seenKeys.has('type') ? found.find(c => c.key === 'type').left : -1,
+          debitX: seenKeys.has('debit') ? found.find(c => c.key === 'debit').left : -1,
+          creditX: seenKeys.has('credit') ? found.find(c => c.key === 'credit').left : -1,
+          amtX: seenKeys.has('amt') ? found.find(c => c.key === 'amt').left : -1,
+          balX: seenKeys.has('bal') ? found.find(c => c.key === 'bal').left : -1,
           dateRight: (found.find(c => c.key === 'date') || found[0]).right + 28,
           dateLeft: (found.find(c => c.key === 'date') || found[0]).left
         };
@@ -10483,43 +10690,113 @@
         return null;
       }
 
+      // Glue split PDF amount tokens (e.g. ["-", "500.00"], ["₹", "−", "120.00"], ["(", "1,200.00", ")", "Dr"])
+      function mergeAdjacentNumericTokens(items) {
+        if (!items || !items.length) return [];
+        const isPrefixTok = s => /^(?:[-+]|rs\.?|inr|usd|eur|gbp|₹|\$|€|£|\(|dr|cr|debit|credit)$/i.test(normalizeAmountText(s));
+        const isSuffixTok = s => /^(?:[-+]|\)|dr\.?|cr\.?|debit|credit|\(dr\)|\(cr\))$/i.test(normalizeAmountText(s));
+        const isNumLike = s => {
+          const n = normalizeAmountText(s);
+          return /\d/.test(n) && /^[\(\)\-+₹$€£\s.,0-9a-z]+$/i.test(n) && !/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(n);
+        };
+        const out = items.map(it => ({ str: String(it.str || ''), x: it.x, y: it.y || 0, w: Number(it.w) || 0 }));
+
+        // Pass 1: merge prefix tokens (right-to-left so ["₹", "−", "120.00"] folds cleanly into one token!)
+        for (let i = out.length - 2; i >= 0; i--) {
+          const a = out[i], b = out[i + 1];
+          const gap = b.x - (a.x + a.w);
+          if (gap <= 24 && isPrefixTok(a.str) && isNumLike(b.str)) {
+            const aNorm = normalizeAmountText(a.str);
+            // Don't accidentally attach a standalone word "Dr" if it's clearly part of text ("Dr Kumar")
+            if (/^(dr|cr|debit|credit)$/i.test(aNorm) && !/^[\(\-+₹$€£\d]/.test(normalizeAmountText(b.str))) continue;
+            const sep = /^[\(\-+₹$€£]$/.test(aNorm) ? '' : ' ';
+            b.str = `${a.str}${sep}${b.str}`.trim();
+            b.w = (b.x + b.w) - a.x;
+            b.x = a.x;
+            out.splice(i, 1);
+          }
+        }
+        // Pass 2: merge suffix tokens (left-to-right for ["500.00", "-"], ["(1,200.00", ")", "Dr"], ["500.00", "DR"])
+        for (let i = 0; i < out.length - 1; ) {
+          const a = out[i], b = out[i + 1];
+          const gap = b.x - (a.x + a.w);
+          if (gap <= 24 && isNumLike(a.str) && isSuffixTok(b.str)) {
+            const bNorm = normalizeAmountText(b.str);
+            // Avoid merging trailing '-' if followed by text word
+            if (bNorm === '-' && i + 2 < out.length && /[a-z]{2,}/i.test(out[i + 2].str)) {
+              i += 1;
+              continue;
+            }
+            const sep = /^[\)\-+]$/.test(bNorm) ? '' : ' ';
+            a.str = `${a.str}${sep}${b.str}`.trim();
+            a.w = (b.x + b.w) - a.x;
+            out.splice(i + 1, 1);
+          } else {
+            i += 1;
+          }
+        }
+        return out;
+      }
+
+      function extractTrailingSignedAmtFromDesc(descText) {
+        const norm = normalizeAmountText(descText);
+        if (!norm) return null;
+        const m = norm.match(/((?:\(\s*)?(?:[-+]\s*)?(?:(?:rs\.?|inr|₹|\$|€|£)\s*)?(?:[-+]\s*)?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d{1,2})?(?:\s*[-+])?(?:\s*\))?(?:\s*(?:dr|cr|debit|credit))?)\s*$/i);
+        if (!m) return null;
+        const tok = m[1].trim();
+        // Only rescue when explicitly signed or marked DR/CR, and skip long UTR numbers
+        const p = parseSignedAmount(tok);
+        const hasSignal = p.value < 0 || p.hasDr || p.hasCr || p.hasPlus;
+        const digitsOnly = tok.replace(/[^\d]/g, '');
+        if (!hasSignal || !Number.isFinite(p.abs) || p.abs <= 0 || (digitsOnly.length >= 10 && !tok.includes('.'))) return null;
+        return { parsed: p, cleanDesc: norm.slice(0, m.index).trim() };
+      }
+
       function parsePdfLinesFallback(allPageRows) {
-        const rawRows = [];
+        const candidates = [];
+        let skipped = 0;
         const dateStartRe = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4})(?:\s+|$)/i;
-        const trailingAmtRe = /((?:[-+]?\s*(?:rs\.?|inr|₹)?\s*[\d,]*\d\.\d{1,2}|[-+]?\s*(?:rs\.?|inr|₹)?\s*\d{1,3}(?:,\d{2,3})+|\d+)\s*(?:dr|cr|d|c)?\s*)$/i;
-        const amtTokenRe = /^[-+]?(?:rs\.?|inr|₹)?\s*(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d{1,2})?\s*(dr|cr)?$/i;
+        const trailingAmtRe = /((?:\(\s*)?(?:[-+]\s*)?(?:(?:rs\.?|inr|₹|\$|€|£)\s*)?(?:[-+]\s*)?(?:[\d,]*\d\.\d{1,2}|\d{1,3}(?:,\d{2,3})+|\d+)(?:\s*[-+])?(?:\s*\))?\s*(?:dr|cr|debit|credit|d|c)?\s*)$/i;
         let cur = null;
 
         function extractTrailingAmounts(rest) {
-          const tokens = rest.trim().split(/\s+/).filter(Boolean);
+          const normRest = normalizeAmountText(rest);
+          const tokens = normRest.split(/\s+/).filter(Boolean);
           const amts = [];
           let idx = tokens.length - 1;
           while (idx >= 0 && amts.length < 3) {
-            let tok = tokens[idx];
-            let marker = '';
-            if (/^(dr|cr|d|c)$/i.test(tok) && idx > 0) {
-              marker = tok.toLowerCase().startsWith('c') ? 'cr' : 'dr';
-              tok = tokens[idx - 1];
-              if (amtTokenRe.test(tok) && (/[\.,]/.test(tok) || Number(tok.replace(/[^\d]/g, '')) >= 1)) {
-                const val = parseCleanAmount(tok);
-                if (Number.isFinite(val) && val !== 0 && !/^\d{6,}$/.test(tok.replace(/[^\d]/g, ''))) {
-                  amts.unshift({ val, marker });
-                  idx -= 2;
-                  continue;
+            // Assemble candidate chunk of 1..4 trailing tokens to support "₹ - 349.00", "DR 450.00", "(1,200.00) Dr"
+            let matchedLen = 0;
+            let matchedParsed = null;
+            let matchedTok = '';
+            for (let span = 1; span <= Math.min(4, idx + 1); span++) {
+              const slice = tokens.slice(idx - span + 1, idx + 1);
+              const joined = slice.join(' ');
+              // Reject spans containing long text words unrelated to amount/currency/DR/CR
+              if (slice.some(t => /[a-z]{3,}/i.test(t) && !/^(?:rs\.?|inr|usd|eur|gbp|dr\.?|cr\.?|debit|debited|credit|credited|\(dr\)|\(cr\))$/i.test(t))) {
+                break;
+              }
+              const digitsOnly = joined.replace(/[^\d]/g, '');
+              if (!digitsOnly) continue;
+              if (digitsOnly.length >= 10 && !joined.includes('.')) continue; // skip UTR/ref numbers
+              // Require at least one digit token with decimal, comma, currency, sign, or >= 10 (or explicit Dr/Cr)
+              const p = parseSignedAmount(joined);
+              if (Number.isFinite(p.abs) && p.abs > 0) {
+                const looksMonetary = /[\.,₹$€£()\-+]|rs\.?|inr|dr|cr/i.test(joined) || Number(digitsOnly) >= 10;
+                if (looksMonetary) {
+                  matchedLen = span;
+                  matchedParsed = p;
+                  matchedTok = joined;
                 }
               }
-              break;
             }
-            const m = tok.match(amtTokenRe);
-            if (m && (/[\.,]/.test(tok) || Number(tok.replace(/[^\d]/g, '')) >= 10)) {
-              const digitsOnly = tok.replace(/[^\d]/g, '');
-              if (digitsOnly.length >= 10 && !tok.includes('.')) break; // skip UTR/ref numbers
-              const val = parseCleanAmount(tok);
-              if (Number.isFinite(val) && val !== 0) {
-                amts.unshift({ val, marker: m[1] ? m[1].toLowerCase() : (val < 0 ? 'dr' : '') });
-                idx -= 1;
-                continue;
-              }
+            if (matchedLen > 0 && matchedParsed) {
+              amts.unshift({
+                parsed: matchedParsed,
+                tok: matchedTok
+              });
+              idx -= matchedLen;
+              continue;
             }
             break;
           }
@@ -10533,21 +10810,33 @@
           if (combined && !isPdfNoiseRow(combined)) {
             const { desc, amts } = extractTrailingAmounts(combined);
             if (amts.length >= 1 && desc.length >= 2) {
-              rawRows.push({ date: cur.date, desc: desc.slice(0, 240), amts });
+              const useBal = amts.length >= 2;
+              const balVal = useBal ? amts[amts.length - 1].parsed.value : NaN;
+              const txnP = useBal ? amts[amts.length - 2].parsed : amts[0].parsed;
+              let type = 'expense';
+              let typeExplicit = false;
+              if (txnP.value < 0 || txnP.hasDr) { type = 'expense'; typeExplicit = true; }
+              else if (txnP.hasCr || txnP.hasPlus) { type = 'income'; typeExplicit = true; }
+              if (!/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/i.test(desc)) {
+                candidates.push({ date: cur.date, type, typeExplicit, amount: txnP.abs, bal: balVal, rawDesc: desc.slice(0, 240) });
+              }
+            } else {
+              skipped += 1;
+              logSkippedImportRow('pdf-fallback-no-amount', { date: cur.date, line: combined });
             }
           }
           cur = null;
         }
 
         for (let i = 0; i < allPageRows.length; i++) {
-          const lineTxt = rowItemsToText(allPageRows[i].items).replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
+          const mergedItems = mergeAdjacentNumericTokens(allPageRows[i].items);
+          const lineTxt = rowItemsToText(mergedItems).replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
           if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
           const dm = lineTxt.match(dateStartRe);
           const d = dm ? parseFlexibleDate(dm[1]) : null;
           if (d) {
             pushCur();
             let rest = lineTxt.slice(dm[0].length).trim();
-            // Strip optional second value date immediately following txn date
             const dm2 = rest.match(dateStartRe);
             if (dm2 && parseFlexibleDate(dm2[1])) rest = rest.slice(dm2[0].length).trim();
             cur = { date: d, lines: [rest] };
@@ -10559,44 +10848,17 @@
         }
         pushCur();
 
-        // Infer Debit/Credit using explicit Dr/Cr markers or running balance delta
-        const hasTwoPlus = rawRows.filter(r => r.amts.length >= 2).length;
-        const useBalDelta = hasTwoPlus >= 2;
+        resolveTypesWithRunningBalance(candidates);
         const results = [];
-        let prevBal = NaN;
-        for (let i = 0; i < rawRows.length; i++) {
-          const r = rawRows[i];
-          const amts = r.amts;
-          let type = 'expense';
-          let amount = NaN;
-          if (amts.length >= 2 && useBalDelta) {
-            const curBal = Math.abs(amts[amts.length - 1].val);
-            const txnObj = amts[amts.length - 2];
-            amount = Math.abs(txnObj.val);
-            if (txnObj.marker === 'cr') type = 'income';
-            else if (txnObj.marker === 'dr') type = 'expense';
-            else if (Number.isFinite(prevBal)) {
-              const delta = curBal - prevBal;
-              if (Math.abs(Math.abs(delta) - amount) <= Math.max(2, amount * 0.02)) {
-                type = delta >= 0 ? 'income' : 'expense';
-              } else if (/salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(r.desc)) {
-                type = 'income';
-              }
-            } else if (/salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(r.desc)) {
-              type = 'income';
-            }
-            prevBal = curBal;
-          } else {
-            const txnObj = amts[0];
-            amount = Math.abs(txnObj.val);
-            if (txnObj.marker === 'cr') type = 'income';
-            else if (txnObj.marker === 'dr' || txnObj.val < 0) type = 'expense';
-            else if (/salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(r.desc)) type = 'income';
+        candidates.forEach(c => {
+          if (!c.typeExplicit && /salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
           }
-          if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_AMOUNT) continue;
-          if (/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/i.test(r.desc)) continue;
-          results.push(buildParsedStmtEntry(r.date, type, amount, r.desc, 'Statement Entry'));
-        }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else skipped += 1;
+        });
+        stmtSkippedCount = skipped;
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
       }
@@ -10616,54 +10878,75 @@
           return parsePdfLinesFallback(allPageRows);
         }
 
-        const results = [];
+        const candidates = [];
+        let skipped = 0;
         let cur = null;
 
         function flushCur() {
           if (!cur) return;
           const d = cur.date;
-          const rawDesc = cur.desc.join(' ').replace(/\s+/g, ' ').trim().slice(0, 240);
+          let rawDesc = cur.desc.join(' ').replace(/\s+/g, ' ').trim().slice(0, 240);
           const lowerDesc = rawDesc.toLowerCase();
           if (d && !/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/.test(lowerDesc)) {
+            const balP = hdr.hasBal && cur.bal.length ? parseSignedAmount(cur.bal.join(' ')) : null;
+            const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
             let type = 'expense';
+            let typeExplicit = false;
             let amount = NaN;
+
             if (hdr.hasDebit || hdr.hasCredit) {
-              const drStr = cur.debit.join(' ').replace(/\s+/g, '');
-              const crStr = cur.credit.join(' ').replace(/\s+/g, '');
-              const dr = drStr ? Math.abs(parseCleanAmount(drStr)) : NaN;
-              const cr = crStr ? Math.abs(parseCleanAmount(crStr)) : NaN;
+              const drP = parseSignedAmount(cur.debit.join(' '));
+              const crP = parseSignedAmount(cur.credit.join(' '));
+              const dr = Number.isFinite(drP.abs) ? drP.abs : NaN;
+              const cr = Number.isFinite(crP.abs) ? crP.abs : NaN;
               if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
-                type = 'income';
-                amount = cr;
+                type = 'income'; amount = cr; typeExplicit = true;
               } else if (Number.isFinite(dr) && dr > 0) {
-                type = 'expense';
-                amount = dr;
+                type = 'expense'; amount = dr; typeExplicit = true;
               } else if (Number.isFinite(cr) && cr > 0) {
-                type = 'income';
-                amount = cr;
+                type = 'income'; amount = cr; typeExplicit = true;
               }
             }
             if (!Number.isFinite(amount) && hdr.hasAmt) {
               const aStr = cur.amt.join(' ').trim();
               const tStr = cur.type.join(' ').trim();
-              const parsed = parseCleanAmount(aStr);
-              if (Number.isFinite(parsed) && parsed !== 0) {
-                amount = Math.abs(parsed);
-                const flag = `${tStr} ${aStr}`.toLowerCase();
-                if (parsed < 0 || /\b(dr|debit)\b/.test(flag)) type = 'expense';
-                else if (/\b(cr|credit)\b/.test(flag)) type = 'income';
-                else if (/credited|salary|refund|cashback|interest|dividend/i.test(rawDesc)) type = 'income';
+              const parsed = parseSignedAmount(aStr);
+              if (Number.isFinite(parsed.abs) && parsed.abs > 0) {
+                amount = parsed.abs;
+                const drTypeRe = /(^|[^a-z])(dr|debit|debited|withdrawal|wdl|out)([^a-z]|$)/i;
+                const crTypeRe = /(^|[^a-z])(cr|credit|credited|deposit|dep|in)([^a-z]|$)/i;
+                if (parsed.value < 0 || parsed.hasDr || drTypeRe.test(tStr)) {
+                  type = 'expense'; typeExplicit = true;
+                } else if (parsed.hasCr || crTypeRe.test(tStr) || parsed.hasPlus) {
+                  type = 'income'; typeExplicit = true;
+                } else {
+                  type = 'expense'; typeExplicit = false;
+                }
+              }
+            }
+            // Rescue tight-spacing PDF debit/signed number that landed inside desc when amount columns are empty
+            if (!Number.isFinite(amount)) {
+              const rescued = extractTrailingSignedAmtFromDesc(rawDesc);
+              if (rescued) {
+                amount = rescued.parsed.abs;
+                if (rescued.parsed.value < 0 || rescued.parsed.hasDr) { type = 'expense'; typeExplicit = true; }
+                else if (rescued.parsed.hasCr || rescued.parsed.hasPlus) { type = 'income'; typeExplicit = true; }
+                if (rescued.cleanDesc.length >= 2) rawDesc = rescued.cleanDesc;
               }
             }
             if (Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT) {
-              results.push(buildParsedStmtEntry(d, type, amount, rawDesc, 'Statement Entry'));
+              candidates.push({ date: d, type, typeExplicit, amount, bal: balVal, rawDesc });
+            } else {
+              skipped += 1;
+              logSkippedImportRow('pdf-table-no-amount', { date: d, desc: rawDesc, debit: cur.debit, credit: cur.credit, amt: cur.amt });
             }
           }
           cur = null;
         }
 
         for (let i = hdrEndIdx + 1; i < allPageRows.length; i++) {
-          const items = allPageRows[i].items;
+          const rawItems = allPageRows[i].items;
+          const items = mergeAdjacentNumericTokens(rawItems);
           const lineTxt = rowItemsToText(items);
           if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
 
@@ -10682,7 +10965,7 @@
 
           if (rowDate && nearDateCol) {
             flushCur();
-            cur = { date: rowDate, desc: [], debit: [], credit: [], amt: [], type: [] };
+            cur = { date: rowDate, desc: [], debit: [], credit: [], amt: [], type: [], bal: [] };
             items.forEach(it => {
               const col = assignPdfCol(hdr, it);
               if (col === 'date') {
@@ -10702,15 +10985,19 @@
                 cur.amt.push(it.str);
               } else if (col === 'type') {
                 cur.type.push(it.str);
+              } else if (col === 'bal') {
+                cur.bal.push(it.str);
               }
             });
           } else if (cur) {
-            // Continuation line: preserve narration up to 240 chars & fill wrapped numeric cells
+            // Continuation line: preserve narration up to 240 chars & fill wrapped numeric/sign/currency cells
             items.forEach(it => {
               const col = assignPdfCol(hdr, it);
-              if (col === 'debit' && !cur.debit.length && /[\d,.]/.test(it.str)) cur.debit.push(it.str);
-              else if (col === 'credit' && !cur.credit.length && /[\d,.]/.test(it.str)) cur.credit.push(it.str);
-              else if (col === 'amt' && !cur.amt.length && /[\d,.]/.test(it.str)) cur.amt.push(it.str);
+              const isSignOrCurOrDigit = /[\d,.\-−–+₹$€£()]|dr|cr/i.test(it.str);
+              if (col === 'debit' && !/\d/.test(cur.debit.join('')) && isSignOrCurOrDigit) cur.debit.push(it.str);
+              else if (col === 'credit' && !/\d/.test(cur.credit.join('')) && isSignOrCurOrDigit) cur.credit.push(it.str);
+              else if (col === 'amt' && !/\d/.test(cur.amt.join('')) && isSignOrCurOrDigit) cur.amt.push(it.str);
+              else if (col === 'bal' && !/\d/.test(cur.bal.join('')) && isSignOrCurOrDigit) cur.bal.push(it.str);
               else if (col === 'type' && !cur.type.length) cur.type.push(it.str);
               else if (col === 'desc' || (col === 'date' && !/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(it.str))) {
                 if (cur.desc.join(' ').length < 240) cur.desc.push(it.str);
@@ -10719,7 +11006,19 @@
           }
         }
         flushCur();
-        if (!results.length) return parsePdfLinesFallback(allPageRows);
+        if (!candidates.length) return parsePdfLinesFallback(allPageRows);
+
+        resolveTypesWithRunningBalance(candidates);
+        const results = [];
+        candidates.forEach(c => {
+          if (!c.typeExplicit && /credited|salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
+          }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else skipped += 1;
+        });
+        stmtSkippedCount = skipped;
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
       }
@@ -11001,6 +11300,7 @@
         haptic();
         stmtParsedItems = [];
         stmtPreviewFilter = 'all';
+        stmtSkippedCount = 0;
         resetPdfState();
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
@@ -11081,6 +11381,8 @@
 
       function updateStmtTotals() {
         const chosen = stmtParsedItems.filter(it => it.selected);
+        const debitCount = chosen.filter(it => it.type === 'expense').length;
+        const creditCount = chosen.filter(it => it.type === 'income').length;
         const totIn = chosen.filter(it => it.type === 'income').reduce((a, b) => a + b.amount, 0);
         const totOut = chosen.filter(it => it.type === 'expense').reduce((a, b) => a + b.amount, 0);
         const dupCount = stmtParsedItems.filter(it => it.dup).length;
@@ -11088,9 +11390,10 @@
         document.getElementById('stmt-sum-count').textContent = `${chosen.length}/${stmtParsedItems.length}`;
         document.getElementById('stmt-sum-in').textContent = compactMoney(totIn);
         document.getElementById('stmt-sum-out').textContent = compactMoney(totOut);
-        document.getElementById('stmt-dup-note').textContent = dupCount > 0
-          ? `${dupCount} duplicate${dupCount > 1 ? 's' : ''} unchecked · tap title for raw narration`
-          : 'Sorted newest first · tap title for raw narration';
+        const noteParts = [`${debitCount} Debit`, `${creditCount} Credit`];
+        if (dupCount > 0) noteParts.push(`${dupCount} dup${dupCount > 1 ? 's' : ''} unchecked`);
+        if (stmtSkippedCount > 0) noteParts.push(`${stmtSkippedCount} skipped`);
+        document.getElementById('stmt-dup-note').textContent = noteParts.join(' · ');
 
         const chipRow = document.getElementById('stmt-filter-row');
         if (chipRow) {
@@ -11580,10 +11883,12 @@
           return showToast(`Transaction limit is ${MAX_TRANSACTIONS}`);
         }
         const stamp = Date.now();
+        let importedDebits = 0, importedCredits = 0, importedTransfers = 0;
         chosen.forEach((it, i) => {
-          const amount = sanitizeAmount(it.amount);
-          if (!amount) return;
-          if (it.type === 'transfer') {
+          const amount = sanitizeAmount(Math.abs(Number(it.amount)));
+          if (!amount || amount <= 0) return;
+          const safeType = it.type === 'income' ? 'income' : (it.type === 'transfer' ? 'transfer' : 'expense');
+          if (safeType === 'transfer') {
             const dest = WALLETS.some(w => w.id === it.toWallet) && it.toWallet !== targetWallet
               ? it.toWallet
               : (WALLETS.find(w => w.id !== targetWallet) || { id: 'Cash' }).id;
@@ -11597,18 +11902,24 @@
               date: sanitizeDate(it.date),
               note: sanitizeText(it.note)
             });
+            importedTransfers += 1;
             return;
           }
           const txEntry = {
             id: `stmt_${stamp}_${i}`,
-            type: it.type,
+            type: safeType,
             amount,
             category: sanitizeText(it.category, 20) || 'Other',
             wallet: targetWallet,
             date: sanitizeDate(it.date),
             note: sanitizeText(it.note)
           };
-          if (it.type === 'expense') txEntry.spendingType = it.spendingType === 'want' ? 'want' : 'need';
+          if (safeType === 'expense') {
+            txEntry.spendingType = it.spendingType === 'want' ? 'want' : 'need';
+            importedDebits += 1;
+          } else {
+            importedCredits += 1;
+          }
           state.transactions.push(txEntry);
         });
         let calRes = { added: 0, updated: 0 };
@@ -11616,7 +11927,7 @@
           const recCandidates = chosen
             .filter(it => it.type === 'expense' && it.recMatch && it.syncToCal)
             .map(it => Object.assign({}, it.recMatch, {
-              amount: Math.round((sanitizeAmount(it.amount) || it.recMatch.amount) * 100) / 100,
+              amount: Math.round((sanitizeAmount(Math.abs(Number(it.amount))) || it.recMatch.amount) * 100) / 100,
               category: sanitizeText(it.category, 20) || it.recMatch.category
             }));
           if (recCandidates.length) {
@@ -11628,12 +11939,19 @@
         rebuildMerchantIndex();
         closeStmtSheet();
         if (activeTab === 'budget') budgetSelectedWallet = targetWallet;
+        if (importedDebits > 0 && (activeFilter === 'Income' || activeFilter === 'Transfer')) activeFilter = 'All';
+        if (importedCredits > 0 && (activeFilter === 'Expense' || activeFilter === 'Transfer')) activeFilter = 'All';
         renderAll();
         const syncedCount = calRes.added + calRes.updated;
+        const summaryParts = [];
+        if (importedDebits > 0) summaryParts.push(`${importedDebits} debit`);
+        if (importedCredits > 0) summaryParts.push(`${importedCredits} credit`);
+        if (importedTransfers > 0) summaryParts.push(`${importedTransfers} transfer`);
+        const summaryTxt = summaryParts.length ? summaryParts.join(' + ') : `${chosen.length}`;
         if (syncedCount > 0) {
-          showToast(`Imported ${chosen.length} · ${syncedCount} synced to Calendar!`);
+          showToast(`Imported ${summaryTxt} into ${targetWallet} · ${syncedCount} synced!`);
         } else {
-          showToast(`Imported ${chosen.length} into ${targetWallet}!`);
+          showToast(`Imported ${summaryTxt} into ${targetWallet}!`);
         }
       });
 
