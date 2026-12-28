@@ -1443,6 +1443,21 @@
       color: var(--text-muted);
       line-height: 1.35;
     }
+    .stmt-pdf-box {
+      margin: 8px 0 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: var(--surface-row);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .stmt-pdf-status {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .stmt-pdf-status.err { color: var(--expense); }
+    .stmt-pdf-status.ok { color: var(--income); }
     .stmt-textarea {
       width: 100%;
       min-height: 92px;
@@ -1571,6 +1586,174 @@
       border-radius: var(--radius-pill);
       background: var(--expense-soft);
       color: var(--expense);
+    }
+    .stmt-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 2px 0 8px;
+    }
+    .stmt-filter-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s var(--ease-spring);
+    }
+    .stmt-filter-chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+    .stmt-src-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .stmt-src-badge.rule { background: rgba(16, 185, 129, 0.16); color: var(--income); }
+    .stmt-src-badge.history { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .stmt-src-badge.custom { background: rgba(167, 139, 250, 0.18); color: #A78BFA; }
+    .stmt-src-badge.auto { background: var(--chip-bg); color: var(--text-muted); }
+    .stmt-src-badge.check { background: rgba(245, 158, 11, 0.18); color: #F59E0B; }
+    .stmt-xfer-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.16);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      white-space: nowrap;
+    }
+    .stmt-save-rule-btn {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      background: var(--income-soft);
+      color: var(--income);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .stmt-save-rule-btn:active { transform: scale(0.95); }
+    .stmt-row-title.expandable { cursor: pointer; }
+    .stmt-row-raw {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin: -2px 0 5px;
+      word-break: break-word;
+      display: none;
+    }
+    .stmt-row-raw.open { display: block; }
+    .stmt-type-select,
+    .stmt-towallet-select {
+      padding: 3px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      outline: none;
+    }
+    .stmt-type-select option,
+    .stmt-towallet-select option {
+      background: #141720;
+      color: #F8FAFC;
+    }
+    html[data-theme="frost"] .stmt-type-select option,
+    html[data-theme="light"] .stmt-type-select option,
+    html[data-theme="frost"] .stmt-towallet-select option,
+    html[data-theme="light"] .stmt-towallet-select option {
+      background: #FFFFFF;
+      color: #0B0F19;
+    }
+    .stmt-sp-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .stmt-sp-badge.want {
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .stmt-sp-badge.need {
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .stmt-rec-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: var(--income-soft);
+      color: var(--income);
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .stmt-rec-badge.off {
+      border-color: var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .stmt-cal-sync-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      margin: 4px 0 8px;
+      border-radius: 14px;
+      background: var(--income-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .stmt-cal-sync-bar.show {
+      display: flex;
+    }
+    .stmt-cal-sync-text {
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--text-primary);
+      line-height: 1.3;
+      min-width: 0;
+    }
+    .stmt-cal-sync-sub {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .cal-legend-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
     /* ==========================================================================
@@ -3256,6 +3439,57 @@
     .wealth-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 3px; font-size: 10px; color: var(--text-muted); font-weight: 600; }
     .wealth-val { font-size: 13.5px; font-weight: 800; text-align: right; }
     .wealth-gain { font-size: 10.5px; font-weight: 700; text-align: right; margin-top: 1px; }
+    .wealth-head-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .broker-chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .broker-chip {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-spring);
+    }
+    .broker-chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+    .hi-broker-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin: 0 2px 9px;
+    }
+    .hi-update-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(56, 189, 248, 0.16);
+      color: #38BDF8;
+    }
+    .hi-detected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--income);
+    }
     .wealth-actions {
       display: flex;
       align-items: center;
@@ -3643,10 +3877,10 @@
                 <div class="streak-flame active" id="streak-flame">🔥</div>
                 <div>
                   <div class="streak-count tabular" id="streak-count">0 Days</div>
-                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Want Days)</div>
+                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Extra Days)</div>
                 </div>
               </div>
-              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Want</button>
+              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Extra</button>
             </div>
             <div class="streak-meta-row">
               <span class="streak-state-tag" id="streak-state-tag">Active today</span>
@@ -3656,7 +3890,7 @@
 
           <div class="nw-ratio-card" id="home-nw-card">
             <div class="nw-ratio-head">
-              <span class="nw-ratio-title">Need vs. Want (This Month)</span>
+              <span class="nw-ratio-title">Must vs. Extra (This Month)</span>
               <span class="nw-ratio-nums tabular" id="home-nw-pcts">0% / 0%</span>
             </div>
             <div class="nw-bar">
@@ -3664,8 +3898,8 @@
               <div class="nw-bar-want" id="home-nw-bar-want" style="width:0%;"></div>
             </div>
             <div class="nw-legend">
-              <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
-              <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
             </div>
           </div>
 
@@ -3758,7 +3992,7 @@
 
         <div class="nw-ratio-card" id="stats-nw-card" style="margin-bottom:14px;">
           <div class="nw-ratio-head">
-            <span class="nw-ratio-title">Need vs. Want Ratio</span>
+            <span class="nw-ratio-title">Must vs. Extra Ratio</span>
             <span class="nw-ratio-nums tabular" id="stats-nw-pcts">0% / 0%</span>
           </div>
           <div class="nw-bar">
@@ -3766,8 +4000,8 @@
             <div class="nw-bar-want" id="stats-nw-bar-want" style="width:0%;"></div>
           </div>
           <div class="nw-legend">
-            <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
-            <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
           </div>
         </div>
 
@@ -3884,7 +4118,10 @@
                 <span class="cal-legend-item"><span class="cal-dot due"></span>Due</span>
                 <span class="cal-legend-item"><span class="cal-dot mixed"></span>Mixed</span>
               </span>
-              <button class="btn btn-primary btn-sm" id="add-recurring-btn" type="button" style="padding:5px 11px;font-size:11px;">+ Add Recurring</button>
+              <div class="cal-legend-actions">
+                <button class="btn btn-secondary btn-sm" id="scan-recurring-btn" type="button" style="padding:5px 10px;font-size:11px;">Scan History</button>
+                <button class="btn btn-primary btn-sm" id="add-recurring-btn" type="button" style="padding:5px 11px;font-size:11px;">+ Add Recurring</button>
+              </div>
             </div>
 
             <div class="cal-detail-panel" id="cal-detail-panel">
@@ -3975,7 +4212,10 @@
 
           <div class="section-head">
             <h2 class="section-title">Holdings (Assets)</h2>
-            <button class="btn btn-primary btn-sm" id="add-holding-btn" type="button">+ Add Holding</button>
+            <div class="wealth-head-actions">
+              <button class="btn btn-secondary btn-sm" id="import-holdings-btn" type="button">Import</button>
+              <button class="btn btn-primary btn-sm" id="add-holding-btn" type="button">+ Add Holding</button>
+            </div>
           </div>
           <div class="wealth-list" id="wealth-holdings-list"></div>
 
@@ -4090,7 +4330,7 @@
               <div class="setting-desc">No-spend day qualification rule</div>
             </div>
             <select class="select-pill" id="streak-mode-select" aria-label="Streak Mode">
-              <option value="want">₹0 Want Days</option>
+              <option value="want">₹0 Extra Days</option>
               <option value="strict">Strict ₹0 Total</option>
             </select>
           </div>
@@ -4101,6 +4341,16 @@
             </div>
             <label class="mini-switch" aria-label="15-Day Check-In Popup">
               <input type="checkbox" id="bw-auto-toggle" checked />
+              <span class="mini-switch-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Auto-sync Bills to Calendar</div>
+              <div class="setting-desc">Detect EMIs, SIPs &amp; bills on import</div>
+            </div>
+            <label class="mini-switch" aria-label="Auto-sync Bills to Calendar">
+              <input type="checkbox" id="auto-sync-cal-toggle" checked />
               <span class="mini-switch-slider"></span>
             </label>
           </div>
@@ -4182,7 +4432,7 @@
         </div>
 
         <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
-          <strong>Kaasu Flow</strong> v1.0.16 · 100% Offline &amp; Private<br/>
+          <strong>Kaasu Flow</strong> v1.0.19 · 100% Offline &amp; Private<br/>
           All data stays safely on your device.
         </div>
       </section>
@@ -4256,8 +4506,8 @@
         <div class="form-group" id="tx-spending-type-group">
           <span class="form-label">Spending Type</span>
           <div class="nw-toggle">
-            <button class="nw-btn active" data-spending="need" type="button">Need · Essential</button>
-            <button class="nw-btn" data-spending="want" type="button">Want · Impulse</button>
+            <button class="nw-btn active" data-spending="need" type="button">Must · Required</button>
+            <button class="nw-btn" data-spending="want" type="button">Extra · Optional</button>
           </div>
         </div>
 
@@ -4375,10 +4625,23 @@
       <div id="stmt-step-input">
         <label class="stmt-drop" for="stmt-file-input">
           <span style="font-size:24px;">📄</span>
-          <span class="stmt-drop-title" id="stmt-file-label">Pick CSV / TXT / TSV Statement</span>
-          <span class="stmt-drop-sub">100% offline · HDFC, SBI, ICICI, Axis, Kotak, UPI &amp; generic CSVs.<br/>PDF? Export as CSV or paste text below.</span>
-          <input type="file" id="stmt-file-input" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values" hidden />
+          <span class="stmt-drop-title" id="stmt-file-label">Pick PDF / CSV / TXT Statement</span>
+          <span class="stmt-drop-sub">100% offline · Password-protected PDFs, CSV, TXT &amp; TSV.<br/>HDFC, SBI, ICICI, Axis, Kotak, UPI &amp; Credit Card statements.</span>
+          <input type="file" id="stmt-file-input" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain,text/tab-separated-values" hidden />
         </label>
+
+        <div class="stmt-pdf-box" id="stmt-pdf-box" style="display:none;">
+          <div class="stmt-pdf-status" id="stmt-pdf-status">PDF selected</div>
+          <div id="stmt-pdf-pw-row" style="display:none; margin-top:8px;">
+            <label class="form-label" for="stmt-pdf-password">PDF Password</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input class="form-input" id="stmt-pdf-password" type="password" autocomplete="off" placeholder="Enter statement password" style="flex:1; padding:10px 12px; font-size:13.5px;" />
+              <button class="icon-btn" id="stmt-pdf-pw-toggle" type="button" aria-label="Show password">👁</button>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">Common formats: Name+DOB, Customer ID, or PAN. Stays 100% offline.</div>
+            <button class="btn btn-primary btn-sm" id="stmt-pdf-unlock-btn" type="button" style="width:100%; margin-top:8px;">Unlock &amp; Read PDF</button>
+          </div>
+        </div>
 
         <div class="form-group" style="margin-bottom:10px;">
           <label class="form-label" for="stmt-paste-input">Or paste 1-month statement / bank SMS lines</label>
@@ -4416,9 +4679,26 @@
           </div>
         </div>
 
-        <div class="section-head" style="margin:2px 2px 6px;">
+        <div class="stmt-cal-sync-bar" id="stmt-cal-sync-bar">
+          <div class="stmt-cal-sync-text">
+            <span id="stmt-cal-sync-label">0 recurring detected</span>
+            <span class="stmt-cal-sync-sub">Tap any badge below to toggle individually</span>
+          </div>
+          <label class="mini-switch" aria-label="Auto-sync detected recurring items to Calendar">
+            <input type="checkbox" id="stmt-cal-sync-toggle" checked />
+            <span class="mini-switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-head" style="margin:2px 2px 4px;">
           <span style="font-size:11.5px; color:var(--text-muted);" id="stmt-dup-note">Sorted newest first · edit any category</span>
           <button class="budget-reset-link" id="stmt-back-btn" type="button">Edit Input</button>
+        </div>
+
+        <div class="stmt-filter-row" id="stmt-filter-row">
+          <button class="stmt-filter-chip active" data-sfilter="all" type="button">All</button>
+          <button class="stmt-filter-chip" data-sfilter="review" type="button">Needs Review</button>
+          <button class="stmt-filter-chip" data-sfilter="dup" type="button">Duplicates</button>
         </div>
 
         <div class="stmt-preview-list" id="stmt-preview-list"></div>
@@ -4705,6 +4985,84 @@
     </div>
   </div>
 
+  <!-- Broker Holdings Auto-Import Sheet (Zerodha, Groww, Upstox, Dhan) -->
+  <div class="sheet-backdrop" id="holdings-import-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hi-sheet-title" style="max-height:92dvh;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="hi-sheet-title">Import Broker Holdings</h3>
+        <button class="icon-btn" id="hi-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div id="hi-step-input">
+        <div class="broker-chip-row" id="hi-broker-chips" role="tablist" aria-label="Select broker">
+          <button class="broker-chip active" data-broker="Auto" type="button">Auto</button>
+          <button class="broker-chip" data-broker="Zerodha" type="button">Zerodha</button>
+          <button class="broker-chip" data-broker="Groww" type="button">Groww</button>
+          <button class="broker-chip" data-broker="Upstox" type="button">Upstox</button>
+          <button class="broker-chip" data-broker="Dhan" type="button">Dhan</button>
+        </div>
+        <div class="hi-broker-hint" id="hi-broker-hint">100% offline · Auto-detects Zerodha, Groww, Upstox &amp; Dhan holdings CSV/PDF. Zero broker login needed.</div>
+
+        <label class="stmt-drop" for="hi-file-input">
+          <span style="font-size:22px;">📈</span>
+          <span class="stmt-drop-title" id="hi-file-label">Pick Holdings CSV / PDF Report</span>
+          <span class="stmt-drop-sub">Supports Zerodha, Groww, Upstox &amp; Dhan CSV, TXT, TSV &amp; password-protected PDF.</span>
+          <input type="file" id="hi-file-input" accept=".csv,.txt,.tsv,.pdf,text/csv,text/plain,text/tab-separated-values,application/pdf" hidden />
+        </label>
+
+        <div class="stmt-pdf-box" id="hi-pdf-box" style="display:none;">
+          <div class="stmt-pdf-status" id="hi-pdf-status">PDF selected</div>
+          <div id="hi-pdf-pw-row" style="display:none; margin-top:8px;">
+            <label class="form-label" for="hi-pdf-password">PDF Password</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input class="form-input" id="hi-pdf-password" type="password" autocomplete="off" placeholder="Enter holdings PDF password" style="flex:1; padding:10px 12px; font-size:13.5px;" />
+              <button class="icon-btn" id="hi-pdf-pw-toggle" type="button" aria-label="Show password">👁</button>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">Common format: PAN in uppercase. Stays 100% offline.</div>
+            <button class="btn btn-primary btn-sm" id="hi-pdf-unlock-btn" type="button" style="width:100%; margin-top:8px;">Unlock &amp; Read PDF</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px; margin-top:10px;">
+          <label class="form-label" for="hi-paste-input">Or paste holdings CSV / table rows</label>
+          <textarea class="stmt-textarea" id="hi-paste-input" placeholder="Example (Zerodha):&#10;Symbol,ISIN,Quantity Available,Average Price,Previous Closing Price&#10;TCS,INE467B01029,5,3500,3950&#10;NIFTYBEES,INF204KB14I2,100,220,265"></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="hi-parse-btn" type="button" style="width:100%; padding:12px 14px; font-size:13.5px;">Read Holdings</button>
+      </div>
+
+      <div id="hi-step-preview" style="display:none;">
+        <div class="stmt-summary-grid">
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Holdings</div>
+            <div class="stmt-sum-v tabular" id="hi-sum-count">0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Invested</div>
+            <div class="stmt-sum-v tabular" id="hi-sum-inv">₹0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Current</div>
+            <div class="stmt-sum-v tabular val-income" id="hi-sum-cur">₹0</div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin:2px 2px 6px;">
+          <span class="hi-detected-pill" id="hi-detected-badge">Detected: Broker</span>
+          <button class="budget-reset-link" id="hi-back-btn" type="button">Edit Input</button>
+        </div>
+
+        <div class="stmt-preview-list" id="hi-preview-list"></div>
+
+        <div class="sheet-actions" style="margin-top:8px;">
+          <button class="btn btn-secondary" id="hi-toggle-all-btn" type="button">Toggle All</button>
+          <button class="btn btn-primary" id="hi-confirm-btn" type="button">Import Holdings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Add / Edit Loan (Liability) Sheet -->
   <div class="sheet-backdrop" id="loan-sheet-backdrop" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loan-sheet-title">
@@ -4874,6 +5232,7 @@
       const WEALTH_KEY = 'kaasuflow_wealth';
       const CAT_RULES_KEY = 'kaasuflow_cat_rules';
       const TEXT_SIZE_KEY = 'kaasuflow_text_size';
+      const AUTO_SYNC_CAL_KEY = 'kaasuflow_auto_sync_cal';
       const ASSET_CLASS_COLORS = {
         'Equity': '#38BDF8',
         'Mutual Fund': '#10B981',
@@ -4889,6 +5248,7 @@
       const MAX_TEXT_LENGTH = 60;
       const MAX_AMOUNT = 1000000000;
       const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
+      const MAX_STATEMENT_BYTES = 12 * 1024 * 1024;
 
       const CURRENCIES = {
         INR: { symbol: '₹', locale: 'en-IN' },
@@ -5211,6 +5571,14 @@
       let catFormColor = CUSTOM_COLORS[0];
       let returnToTxSheetAfterCat = false;
       let stmtParsedItems = [];
+      let stmtPreviewFilter = 'all';
+      let pendingPdfBuffer = null;
+      let pdfJsLoadPromise = null;
+      let hiSelectedBroker = 'Auto';
+      let hiParsedItems = [];
+      let hiDetectedBroker = 'Broker';
+      let hiPendingPdfBuffer = null;
+      let hiLastFileName = '';
       let formSpendingType = 'need';
       let streakMode = loadStreakMode();
       let recurringItems = loadRecurringItems();
@@ -5234,6 +5602,11 @@
       let suppressBudgetClick = false;
       let activeReorderCleanup = null;
       let lastTouchEndAt = 0;
+      let autoSyncCal = (() => {
+        try {
+          return localStorage.getItem(AUTO_SYNC_CAL_KEY) !== '0';
+        } catch (e) { return true; }
+      })();
       let textSizeMode = (() => {
         try {
           const v = localStorage.getItem(TEXT_SIZE_KEY) || 'auto';
@@ -5652,8 +6025,8 @@
 
         if (!countEl) return;
         countEl.textContent = `${res.count} ${res.count === 1 ? 'Day' : 'Days'}`;
-        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Want Days)';
-        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Want';
+        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Extra Days)';
+        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Extra';
 
         if (!res.hasHistory) {
           stateTag.textContent = 'Ready · log expenses to track';
@@ -5684,7 +6057,7 @@
         haptic();
         saveStreakMode(streakMode === 'want' ? 'strict' : 'want');
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       }
 
       // ================================================================
@@ -5805,7 +6178,7 @@
         }
         box.innerHTML = top.map((m, i) => {
           const modeLabel = m.wallet === 'Credit Card' ? 'Card' : m.wallet;
-          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Want' : 'Need'}` : '';
+          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Extra' : 'Must'}` : '';
           return `<button class="merchant-chip" type="button" data-midx="${i}" role="option">
             <span>${escapeHtml(m.title)}</span>
             <span class="merchant-chip-meta">${escapeHtml(m.category)} · ${escapeHtml(modeLabel)}${tag}</span>
@@ -6184,7 +6557,7 @@
               const modeTxt = t.type === 'transfer'
                 ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} → ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                 : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
               const amtTxt = t.type === 'transfer'
                 ? formatMoney(t.amount)
                 : `${t.type === 'income' ? '+' : '−'}${formatMoney(t.amount)}`;
@@ -6212,7 +6585,7 @@
             <div class="ps-kpi"><div class="ps-kpi-label">Cash Spent</div><div class="ps-kpi-val">${formatMoney(data.cashSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Card Spent</div><div class="ps-kpi-val">${formatMoney(data.cardSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Bank Spent</div><div class="ps-kpi-val">${formatMoney(data.bankSpent)}</div></div>
-            <div class="ps-kpi"><div class="ps-kpi-label">Need vs Want</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
+            <div class="ps-kpi"><div class="ps-kpi-label">Must vs Extra</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Budget Used</div><div class="ps-kpi-val">${data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set'}</div></div>
           </div>
           <div class="ps-section-title">Top 5 Categories</div>
@@ -6272,7 +6645,7 @@
             ['Cash Spent', pdfMoney(data.cashSpent)],
             ['Card Spent', pdfMoney(data.cardSpent)],
             ['Bank Spent', pdfMoney(data.bankSpent)],
-            ['Need / Want', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
+            ['Must / Extra', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
             ['Budget Used', data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set']
           ];
           const cols = 3, gap = 4, boxW = (pageW - 28 - gap * (cols - 1)) / cols, boxH = 14;
@@ -6324,7 +6697,7 @@
                 const modeTxt = t.type === 'transfer'
                   ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} -> ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                   : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
                 const amtTxt = t.type === 'transfer'
                   ? pdfMoney(t.amount)
                   : `${t.type === 'income' ? '+' : '-'}${pdfMoney(t.amount)}`;
@@ -6987,13 +7360,13 @@
         if (curSpent === 0) {
           insight = 'Zero expenses logged in the last 15 days. Keep tracking daily for accurate pacing!';
         } else if (target > 0 && curSpent > target) {
-          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Want spend is ${wantPct}% (${formatMoney(curWant)}) — trim Wants to recover this month's budget.`;
+          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Extra spend is ${wantPct}% (${formatMoney(curWant)}) — trim Extra spending to recover this month's budget.`;
         } else if (target > 0) {
           insight = `On track! ${formatMoney(target - curSpent)} buffer left under your 15-day target (${Math.round((curSpent / target) * 100)}% used).`;
         } else if (wantPct >= 35) {
-          insight = `Want spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
+          insight = `Extra spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
         } else {
-          insight = `Healthy split! ${100 - wantPct}% went to Needs and ${wantPct}% to Wants over the last 15 days.`;
+          insight = `Healthy split! ${100 - wantPct}% went to Must and ${wantPct}% to Extra over the last 15 days.`;
         }
 
         return { startCur, endCur, curSpent, curIncome, curNeed, curWant, prevSpent, target, diffPct, wantPct, topCats, daysSince, daysUntilNext, insight };
@@ -7014,7 +7387,7 @@
           const good = r.diffPct <= 0;
           pillHtml = `<span class="bw-trend-pill ${good ? 'good' : 'warn'}">${good ? '↓' : '↑'} ${Math.abs(r.diffPct)}% vs prev 15d</span>`;
         } else {
-          pillHtml = `<span class="bw-trend-pill">Need ${100 - r.wantPct}% · Want ${r.wantPct}%</span>`;
+          pillHtml = `<span class="bw-trend-pill">Must ${100 - r.wantPct}% · Extra ${r.wantPct}%</span>`;
         }
         tw.innerHTML = pillHtml;
       }
@@ -7042,8 +7415,8 @@
             <div class="bw-kpi"><div class="bw-kpi-k">15d Income</div><div class="bw-kpi-v tabular val-income">${formatMoney(r.curIncome)}</div></div>
           </div>
           <div class="bw-grid" style="grid-template-columns:1fr 1fr;">
-            <div class="bw-kpi"><div class="bw-kpi-k">Needs (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
-            <div class="bw-kpi"><div class="bw-kpi-k">Wants (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Must (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Extra (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
           </div>
           <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin:10px 0 4px;">Top 3 Categories</div>
           <div>${catHtml}</div>
@@ -7628,6 +8001,389 @@
         editingGoalId = null;
       }
 
+      // ================================================================
+      // 15. BROKER HOLDINGS AUTO-IMPORT (ZERODHA, GROWW, UPSTOX, DHAN)
+      // ================================================================
+      const BROKER_EXPORT_HINTS = {
+        Auto: '100% offline · Auto-detects Zerodha, Groww, Upstox & Dhan holdings CSV/PDF. Zero broker login needed.',
+        Zerodha: 'Zerodha: Console → Portfolio → Holdings → Download CSV (works with Stock & Coin reports).',
+        Groww: 'Groww: Profile → Reports → Holdings / Mutual Funds CSV or PDF statement.',
+        Upstox: 'Upstox: My Account → Reports → Holdings Report CSV or PDF.',
+        Dhan: 'Dhan: Portfolio → Holdings → Export CSV or PDF statement.'
+      };
+      const HOLDING_ASSET_CLASSES = ['Equity', 'Mutual Fund', 'Gold', 'FD/RD', 'PPF/EPF', 'Real Estate', 'Crypto', 'Other'];
+
+      function normalizeHoldingKey(name) {
+        return String(name || '')
+          .toLowerCase()
+          .replace(/\b(direct|regular|plan|growth|idcw|equity|ltd|limited|etf)\b/g, '')
+          .replace(/[^a-z0-9]/g, '')
+          .trim();
+      }
+
+      function detectBrokerName(rawText, fileName) {
+        const hay = `${String(fileName || '')}\n${String(rawText || '').slice(0, 2000)}`.toLowerCase();
+        if (/zerodha|kite|console\.zerodha|quantity available.*average price|unrealized p&l pct/i.test(hay)) return 'Zerodha';
+        if (/groww|average buy price.*closing value|scheme name.*folio no|folio no.*scheme name|groww\s+invest/i.test(hay)) return 'Groww';
+        if (/upstox|rksv|instrument.*avg.*ltp.*current value/i.test(hay)) return 'Upstox';
+        if (/dhan|moneylicious|scrip name.*holding qty|investment.*current value/i.test(hay)) return 'Dhan';
+        return 'Broker';
+      }
+
+      function detectHoldingAssetClass(name, extraText) {
+        const hay = `${String(name || '')} ${String(extraText || '')}`.toLowerCase();
+        if (/\b(sgb|sovereign gold|goldbees|gold\s*etf|gold\s*fund|silverbees|silver\s*etf|gold\b)\b/i.test(hay)) return 'Gold';
+        if (/\b(ppf|epf|vpf|nps)\b/i.test(hay)) return 'PPF/EPF';
+        if (/\b(fixed deposit|recurring deposit|\bfd\b|\brd\b)\b/i.test(hay)) return 'FD/RD';
+        if (/\b(mutual fund|direct\s*-?\s*growth|regular\s*-?\s*growth|idcw|flexi\s*cap|mid\s*cap|small\s*cap|large\s*cap|index\s*fund|elss|liquid\s*fund|debt\s*fund|hybrid\s*fund|folio|amc|scheme)\b/i.test(hay)) return 'Mutual Fund';
+        return 'Equity';
+      }
+
+      function findExistingHoldingMatch(name) {
+        const rawLow = String(name || '').toLowerCase().trim();
+        const norm = normalizeHoldingKey(name);
+        return wealthData.holdings.find(h => {
+          const hLow = String(h.name || '').toLowerCase().trim();
+          if (hLow === rawLow) return true;
+          const hNorm = normalizeHoldingKey(h.name);
+          return norm.length >= 3 && hNorm === norm;
+        }) || null;
+      }
+
+      function parseBrokerHoldingsText(rawText, selectedBroker, fileName) {
+        const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+        if (!text) return { broker: selectedBroker !== 'Auto' ? selectedBroker : 'Broker', items: [] };
+        const broker = selectedBroker && selectedBroker !== 'Auto'
+          ? selectedBroker
+          : detectBrokerName(text, fileName);
+
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        const sample = lines.slice(0, 20).join('\n');
+        const tabCnt = (sample.match(/\t/g) || []).length;
+        const semiCnt = (sample.match(/;/g) || []).length;
+        const commaCnt = (sample.match(/,/g) || []).length;
+        const delim = tabCnt >= commaCnt && tabCnt >= semiCnt && tabCnt > 2 ? '\t'
+          : (semiCnt > commaCnt && semiCnt > 2 ? ';' : ',');
+
+        let hdrIdx = -1;
+        let cols = null;
+        for (let i = 0; i < Math.min(lines.length, 30); i++) {
+          const cells = splitDelimitedLine(lines[i], delim)
+            .map(c => c.toLowerCase().replace(/[^a-z0-9\s&\/\.%]/g, ' ').replace(/\s+/g, ' ').trim());
+          if (cells.length < 3) continue;
+          const nameCol = cells.findIndex(c => /^(symbol|instrument|stock\s*name|scrip\s*name|scheme\s*name|company\s*name|security(\s*name)?|holding|fund\s*name|name|particulars)$/.test(c) || /symbol|scrip|scheme\s*name|stock\s*name|company\s*name/.test(c));
+          const qtyCol = cells.findIndex(c => /quantity\s*available|total\s*qty|holding\s*qty|\bqty\b|quantity|units/.test(c) && !/discrepant|pledge|t1|long\s*term|margin/.test(c));
+          const avgCol = cells.findIndex(c => /average\s*buy\s*price|average\s*price|avg\.?\s*price|avg\.?\s*cost|buy\s*price|purchase\s*price|cost\s*price/.test(c));
+          const ltpCol = cells.findIndex(c => /previous\s*closing\s*price|closing\s*price|close\s*price|\bltp\b|last\s*price|market\s*price|current\s*price|\bnav\b/.test(c));
+          const invCol = cells.findIndex(c => /invested\s*value|invested\s*amount|buy\s*value|investment\s*value|cost\s*value|total\s*cost|^invested$|^investment$/.test(c));
+          const curCol = cells.findIndex(c => /current\s*value|closing\s*value|market\s*value|cur\.?\s*val|present\s*value|holding\s*value/.test(c));
+          const pnlCol = cells.findIndex(c => /unrealized\s*p&l|unrealised\s*p&l|^p&l$|total\s*p&l|returns?/.test(c) && !/pct|%/.test(c));
+          const isinCol = cells.findIndex(c => /^isin/.test(c));
+          if (nameCol >= 0 && (invCol >= 0 || curCol >= 0 || (qtyCol >= 0 && (avgCol >= 0 || ltpCol >= 0)))) {
+            hdrIdx = i;
+            cols = { nameCol, qtyCol, avgCol, ltpCol, invCol, curCol, pnlCol, isinCol };
+            break;
+          }
+        }
+
+        const items = [];
+        const seenKeys = new Set();
+
+        if (hdrIdx >= 0 && cols) {
+          for (let i = hdrIdx + 1; i < lines.length; i++) {
+            const cells = splitDelimitedLine(lines[i], delim);
+            if (cells.length < 2) continue;
+            const rawName = String(cells[cols.nameCol] || '').replace(/^["']|["']$/g, '').trim();
+            if (!rawName || rawName.length < 2) continue;
+            if (/^(total|grand\s*total|summary|portfolio\s*total|disclaimer|note|page\s+\d)/i.test(rawName)) continue;
+
+            const qty = cols.qtyCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.qtyCol])) : NaN;
+            const avg = cols.avgCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.avgCol])) : NaN;
+            const ltp = cols.ltpCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.ltpCol])) : NaN;
+            const invCell = cols.invCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.invCol])) : NaN;
+            const curCell = cols.curCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.curCol])) : NaN;
+            const pnlCell = cols.pnlCol >= 0 ? parseCleanAmount(cells[cols.pnlCol]) : NaN;
+
+            let invested = Number.isFinite(invCell) && invCell > 0 ? invCell
+              : (Number.isFinite(qty) && qty > 0 && Number.isFinite(avg) && avg > 0 ? qty * avg : NaN);
+            let currentValue = Number.isFinite(curCell) && curCell > 0 ? curCell
+              : (Number.isFinite(qty) && qty > 0 && Number.isFinite(ltp) && ltp > 0 ? qty * ltp : NaN);
+
+            if (!Number.isFinite(currentValue) && Number.isFinite(invested) && Number.isFinite(pnlCell)) {
+              currentValue = Math.max(0, invested + pnlCell);
+            }
+            if (!Number.isFinite(invested) && Number.isFinite(currentValue) && Number.isFinite(pnlCell)) {
+              invested = Math.max(0, currentValue - pnlCell);
+            }
+            if (!Number.isFinite(invested)) invested = Number.isFinite(currentValue) ? currentValue : 0;
+            if (!Number.isFinite(currentValue)) currentValue = invested;
+
+            invested = Math.round(invested * 100) / 100;
+            currentValue = Math.round(currentValue * 100) / 100;
+            if ((invested <= 0 && currentValue <= 0) || invested > MAX_AMOUNT || currentValue > MAX_AMOUNT) continue;
+
+            const name = sanitizeText(rawName.replace(/\s+/g, ' '), 40);
+            const key = normalizeHoldingKey(name) || name.toLowerCase();
+            if (seenKeys.has(key)) continue;
+            seenKeys.add(key);
+
+            const assetClass = detectHoldingAssetClass(name, lines[i]);
+            const qtyLabel = Number.isFinite(qty) && qty > 0 ? `${Math.round(qty * 1000) / 1000} qty` : '';
+            const noteParts = [broker !== 'Broker' ? broker : '', qtyLabel].filter(Boolean);
+            const match = findExistingHoldingMatch(name);
+
+            items.push({
+              name,
+              assetClass,
+              invested,
+              currentValue,
+              qty: Number.isFinite(qty) && qty > 0 ? Math.round(qty * 1000) / 1000 : 0,
+              note: sanitizeText(noteParts.join(' · '), 60),
+              matchId: match ? match.id : null,
+              selected: true
+            });
+          }
+        }
+
+        // Fallback: simple 3+ column rows (Name, Invested, Current)
+        if (!items.length) {
+          lines.forEach(line => {
+            if (/^(total|grand\s*total|summary|symbol|stock|scheme|instrument|page\s+\d)/i.test(line)) return;
+            const cells = splitDelimitedLine(line, delim);
+            if (cells.length >= 3) {
+              const rawName = String(cells[0] || '').trim();
+              if (!rawName || rawName.length < 2 || /^\d+$/.test(rawName)) return;
+              const nums = cells.slice(1).map(c => parseCleanAmount(c)).filter(n => Number.isFinite(n) && n >= 0);
+              if (nums.length >= 2) {
+                const invested = Math.round(nums[nums.length - 2] * 100) / 100;
+                const currentValue = Math.round(nums[nums.length - 1] * 100) / 100;
+                if (invested <= 0 && currentValue <= 0) return;
+                const name = sanitizeText(rawName, 40);
+                const assetClass = detectHoldingAssetClass(name, line);
+                const match = findExistingHoldingMatch(name);
+                items.push({
+                  name,
+                  assetClass,
+                  invested,
+                  currentValue,
+                  qty: 0,
+                  note: broker !== 'Broker' ? broker : '',
+                  matchId: match ? match.id : null,
+                  selected: true
+                });
+              }
+            }
+          });
+        }
+
+        return { broker, items };
+      }
+
+      function setHiPdfStatus(msg, cls) {
+        const box = document.getElementById('hi-pdf-box');
+        const st = document.getElementById('hi-pdf-status');
+        if (!box || !st) return;
+        box.style.display = 'block';
+        st.textContent = msg;
+        st.className = 'stmt-pdf-status' + (cls ? ' ' + cls : '');
+      }
+
+      function resetHiPdfState() {
+        hiPendingPdfBuffer = null;
+        const box = document.getElementById('hi-pdf-box');
+        const pwRow = document.getElementById('hi-pdf-pw-row');
+        const pwInput = document.getElementById('hi-pdf-password');
+        const pwBtn = document.getElementById('hi-pdf-pw-toggle');
+        if (box) box.style.display = 'none';
+        if (pwRow) pwRow.style.display = 'none';
+        if (pwInput) { pwInput.value = ''; pwInput.type = 'password'; }
+        if (pwBtn) pwBtn.setAttribute('aria-label', 'Show password');
+      }
+
+      function setHiBrokerChip(broker) {
+        hiSelectedBroker = BROKER_EXPORT_HINTS[broker] ? broker : 'Auto';
+        document.querySelectorAll('#hi-broker-chips .broker-chip').forEach(b => {
+          b.classList.toggle('active', b.dataset.broker === hiSelectedBroker);
+        });
+        const hint = document.getElementById('hi-broker-hint');
+        if (hint) hint.textContent = BROKER_EXPORT_HINTS[hiSelectedBroker];
+      }
+
+      function openHoldingsImportSheet() {
+        haptic();
+        hiParsedItems = [];
+        hiLastFileName = '';
+        resetHiPdfState();
+        setHiBrokerChip('Auto');
+        document.getElementById('hi-step-input').style.display = 'block';
+        document.getElementById('hi-step-preview').style.display = 'none';
+        document.getElementById('hi-file-label').textContent = 'Pick Holdings CSV / PDF Report';
+        document.getElementById('hi-paste-input').value = '';
+        document.getElementById('hi-file-input').value = '';
+        const bd = document.getElementById('holdings-import-sheet-backdrop');
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeHoldingsImportSheet() {
+        resetHiPdfState();
+        const bd = document.getElementById('holdings-import-sheet-backdrop');
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+
+      function updateHoldingsImportTotals() {
+        const chosen = hiParsedItems.filter(it => it.selected);
+        const totInv = chosen.reduce((a, b) => a + (Number(b.invested) || 0), 0);
+        const totCur = chosen.reduce((a, b) => a + (Number(b.currentValue) || 0), 0);
+        const updCnt = chosen.filter(it => it.matchId).length;
+        document.getElementById('hi-sum-count').textContent = `${chosen.length}/${hiParsedItems.length}`;
+        document.getElementById('hi-sum-inv').textContent = compactMoney(totInv);
+        document.getElementById('hi-sum-cur').textContent = compactMoney(totCur);
+        const badge = document.getElementById('hi-detected-badge');
+        if (badge) {
+          const suffix = updCnt > 0 ? ` · ${updCnt} update${updCnt === 1 ? '' : 's'}` : '';
+          badge.textContent = `✓ ${hiDetectedBroker}${suffix}`;
+        }
+        const btn = document.getElementById('hi-confirm-btn');
+        btn.textContent = chosen.length > 0 ? `Import ${chosen.length} Holding${chosen.length === 1 ? '' : 's'}` : 'Select Holdings';
+        btn.disabled = chosen.length === 0;
+      }
+
+      function renderHoldingsImportPreview() {
+        const listEl = document.getElementById('hi-preview-list');
+        listEl.innerHTML = hiParsedItems.map((it, idx) => {
+          const opts = HOLDING_ASSET_CLASSES.map(cls =>
+            `<option value="${escapeHtml(cls)}"${cls === it.assetClass ? ' selected' : ''}>${escapeHtml(cls)}</option>`
+          ).join('');
+          const gain = it.currentValue - it.invested;
+          const gCls = gain > 0 ? 'val-income' : (gain < 0 ? 'val-expense' : '');
+          const gStr = gain === 0 ? '0' : `${gain > 0 ? '+' : '−'}${compactMoney(Math.abs(gain))}`;
+          return `
+            <div class="stmt-row">
+              <input class="stmt-check hi-check" type="checkbox" data-idx="${idx}" ${it.selected ? 'checked' : ''} />
+              <div class="stmt-row-body">
+                <div class="stmt-row-top">
+                  <span class="stmt-row-title">${escapeHtml(it.name)}</span>
+                  <span class="stmt-row-amt tabular">${formatMoney(it.currentValue)}</span>
+                </div>
+                <div class="stmt-row-meta">
+                  <select class="stmt-cat-select hi-class-sel" data-idx="${idx}">${opts}</select>
+                  <span class="stmt-date tabular">Inv ${compactMoney(it.invested)} · <span class="${gCls}">${gStr}</span></span>
+                  ${it.matchId ? '<span class="hi-update-badge">Update</span>' : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.hi-check').forEach(chk => {
+          chk.addEventListener('change', () => {
+            hiParsedItems[Number(chk.dataset.idx)].selected = chk.checked;
+            updateHoldingsImportTotals();
+          });
+        });
+        listEl.querySelectorAll('.hi-class-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            hiParsedItems[Number(sel.dataset.idx)].assetClass = sel.value;
+          });
+        });
+        updateHoldingsImportTotals();
+      }
+
+      function runHoldingsParse() {
+        const raw = document.getElementById('hi-paste-input').value.trim();
+        if (!raw && hiPendingPdfBuffer) {
+          handleHoldingsPdfUnlock(document.getElementById('hi-pdf-password').value);
+          return;
+        }
+        if (!raw) return showToast('Pick a file or paste holdings CSV');
+        const res = parseBrokerHoldingsText(raw, hiSelectedBroker, hiLastFileName);
+        if (!res.items.length) {
+          return showToast('Could not detect holdings rows');
+        }
+        hiDetectedBroker = res.broker;
+        hiParsedItems = res.items;
+        document.getElementById('hi-step-input').style.display = 'none';
+        document.getElementById('hi-step-preview').style.display = 'block';
+        renderHoldingsImportPreview();
+        showToast(`Found ${res.items.length} holding${res.items.length === 1 ? '' : 's'} (${res.broker})`);
+      }
+
+      async function handleHoldingsPdfUnlock(password) {
+        if (!hiPendingPdfBuffer) return showToast('Pick a holdings PDF first');
+        const pwRow = document.getElementById('hi-pdf-pw-row');
+        const pwInput = document.getElementById('hi-pdf-password');
+        const unlockBtn = document.getElementById('hi-pdf-unlock-btn');
+        if (unlockBtn) unlockBtn.disabled = true;
+        setHiPdfStatus(password ? 'Unlocking PDF...' : 'Checking PDF...');
+        try {
+          const pdfjsLib = await ensurePdfJsLoaded();
+          const loadingTask = pdfjsLib.getDocument({
+            data: new Uint8Array(hiPendingPdfBuffer.slice(0)),
+            password: password || '',
+            isEvalSupported: false,
+            useSystemFonts: true,
+            disableFontFace: true
+          });
+          const pdfDoc = await loadingTask.promise;
+          const totalPages = Math.min(pdfDoc.numPages || 0, 50);
+          const textLines = [];
+          for (let pageNo = 1; pageNo <= totalPages; pageNo++) {
+            setHiPdfStatus(`Reading PDF page ${pageNo} of ${totalPages}...`);
+            const page = await pdfDoc.getPage(pageNo);
+            const content = await page.getTextContent();
+            const rows = groupPdfItemsIntoRows(content.items);
+            rows.forEach(r => {
+              const txt = rowItemsToText(r.items);
+              if (txt) textLines.push(txt);
+            });
+          }
+          try { await pdfDoc.destroy(); } catch (e) {}
+          const rawText = textLines.join('\n').trim();
+          pwInput.value = '';
+          pwInput.type = 'password';
+          pwRow.style.display = 'none';
+          hiPendingPdfBuffer = null;
+          document.getElementById('hi-paste-input').value = rawText.slice(0, 60000);
+          const res = parseBrokerHoldingsText(rawText, hiSelectedBroker, hiLastFileName);
+          if (!res.items.length) {
+            setHiPdfStatus(`Unlocked (${totalPages} page${totalPages === 1 ? '' : 's'}), but no holdings rows detected. Try exporting CSV from your broker.`, 'err');
+            return showToast('No holdings found in PDF');
+          }
+          hiDetectedBroker = res.broker;
+          hiParsedItems = res.items;
+          setHiPdfStatus(`Read ${res.items.length} holdings from ${res.broker}`, 'ok');
+          document.getElementById('hi-step-input').style.display = 'none';
+          document.getElementById('hi-step-preview').style.display = 'block';
+          renderHoldingsImportPreview();
+          showToast(`Found ${res.items.length} holdings (${res.broker})`);
+        } catch (err) {
+          const isPwErr = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2);
+          if (isPwErr) {
+            pwRow.style.display = 'block';
+            if (err.code === 2) {
+              setHiPdfStatus('Wrong password. Please try again.', 'err');
+              pwInput.focus();
+              pwInput.select();
+              showToast('Incorrect PDF password');
+            } else {
+              setHiPdfStatus('🔒 This PDF is password-protected. Enter password below.');
+              setTimeout(() => pwInput.focus(), 120);
+            }
+          } else {
+            const msg = String((err && err.message) || '');
+            if (msg.includes('Failed to load')) {
+              setHiPdfStatus('PDF engine missing (./vendor/pdf.min.js). Use APK/PWA build or import CSV.', 'err');
+            } else {
+              setHiPdfStatus('Could not read this PDF file.', 'err');
+            }
+            showToast('Could not read PDF');
+          }
+        } finally {
+          if (unlockBtn) unlockBtn.disabled = false;
+        }
+      }
+
       function renderWealthPane() {
         const nw = computeNetWorth();
         document.getElementById('wealth-networth-val').textContent = state.hideBalance ? '••••••' : formatMoney(nw.netWorth);
@@ -7948,7 +8704,7 @@
           for (let i = 0; i < catRules.length; i++) {
             const rule = catRules[i];
             if (rule.type !== t.type) continue;
-            if (rule.keywords.some(kw => lower.includes(kw))) {
+            if (rule.keywords.some(kw => hasBoundaryMatch(lower, kw))) {
               if (t.category !== rule.category) {
                 t.category = rule.category;
                 changed += 1;
@@ -8134,7 +8890,7 @@
         const customChipNames = ((state.customCategories && state.customCategories.expense) || [])
           .concat((state.customCategories && state.customCategories.income) || [])
           .map(c => c.id);
-        const baseChips = ['All', 'Expense', 'Income', 'Need', 'Want', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
+        const baseChips = ['All', 'Expense', 'Income', 'Must', 'Extra', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
         const chips = baseChips.concat(customChipNames.filter(n => !baseChips.includes(n)));
         const chipsEl = document.getElementById('filter-chips');
         chipsEl.innerHTML = chips.map(c =>
@@ -8153,8 +8909,8 @@
           .filter(t => {
             if (activeFilter === 'Income') return t.type === 'income';
             if (activeFilter === 'Expense') return t.type === 'expense';
-            if (activeFilter === 'Need') return t.type === 'expense' && getSpendingType(t) === 'need';
-            if (activeFilter === 'Want') return t.type === 'expense' && getSpendingType(t) === 'want';
+            if (activeFilter === 'Must') return t.type === 'expense' && getSpendingType(t) === 'need';
+            if (activeFilter === 'Extra') return t.type === 'expense' && getSpendingType(t) === 'want';
             if (activeFilter === 'Transfer') return t.type === 'transfer';
             if (activeFilter !== 'All') return t.category === activeFilter;
             return true;
@@ -8213,7 +8969,7 @@
           const cls = t.type === 'income' ? 'val-income' : 'val-expense';
           const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
           const nwBadge = t.type === 'expense'
-            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
             : '';
           return `
             <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -8534,7 +9290,7 @@
               const cls = t.type === 'income' ? 'val-income' : 'val-expense';
               const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
               const nwBadge = t.type === 'expense'
-                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
                 : '';
               return `
                 <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -8610,6 +9366,8 @@
         if (smSel) smSel.value = streakMode;
         const bwChk = document.getElementById('bw-auto-toggle');
         if (bwChk) bwChk.checked = biweeklyMeta.autoPrompt !== false;
+        const asChk = document.getElementById('auto-sync-cal-toggle');
+        if (asChk) asChk.checked = autoSyncCal;
         renderLockSettings();
       }
 
@@ -8882,26 +9640,220 @@
       // ================================================================
       const CAT_KEYWORDS = {
         expense: [
-          { cat: 'Petrol', words: ['petrol', 'diesel', 'fuel', 'hpcl', 'iocl', 'bpcl', 'indian oil', 'bharat petroleum', 'shell ', 'petrol pump', 'bunk', 'ev charge'] },
-          { cat: 'Grocery', words: ['blinkit', 'zepto', 'instamart', 'bigbasket', 'dmart', 'd-mart', 'reliance smart', 'supermarket', 'grocery', 'groceries', 'vegetable', 'vegetables', 'fruits', 'milk', 'dairy', 'kirana', 'provision', 'more retail', 'nilgiris', 'jiomart', 'spencer'] },
-          { cat: 'Food', words: ['swiggy', 'zomato', 'domino', 'pizza', 'kfc', 'mcdonald', 'burger', 'starbucks', 'cafe', 'coffee', 'tea ', 'chai', 'restaurant', 'hotel', 'biryani', 'bakery', 'dining', 'canteen', 'mess', 'tiffin', 'snack', 'food', 'eatclub', 'subway'] },
-          { cat: 'Medicines', words: ['pharmacy', 'apollo', 'medplus', '1mg', 'pharmeasy', 'netmeds', 'hospital', 'clinic', 'doctor', 'medical', 'medicine', 'medicines', 'tablet', 'lab ', 'diagnostic', 'health', 'dental', 'optical', 'scan'] },
-          { cat: 'Travel', words: ['uber', 'ola ', 'olacabs', 'rapido', 'namma yatri', 'metro', 'irctc', 'railway', 'train', 'redbus', 'bus ', 'flight', 'indigo', 'air india', 'vistara', 'akasa', 'makemytrip', 'goibibo', 'cleartrip', 'toll', 'fastag', 'parking', 'auto ', 'cab ', 'ticket'] },
-          { cat: 'Bills', words: ['electricity', 'eb bill', 'tneb', 'bescom', 'msedcl', 'recharge', 'airtel', 'jio ', 'jiofiber', 'vodafone', 'vi ', 'broadband', 'act fibernet', 'wifi', 'internet', 'dth', 'tataplay', 'gas bill', 'lpg', 'indane', 'hp gas', 'bharatgas', 'water bill', 'rent', 'maintenance', 'insurance', 'lic ', 'emi', 'loan', 'credit card bill', 'utility', 'bill'] },
-          { cat: 'Entertainment', words: ['netflix', 'prime video', 'hotstar', 'jiohotstar', 'spotify', 'youtube', 'bookmyshow', 'pvr', 'inox', 'cinema', 'movie', 'theatre', 'concert', 'playstation', 'xbox', 'steam', 'game', 'gaming', 'disney', 'sony liv', 'zee5', 'outing', 'club'] },
-          { cat: 'Education', words: ['school', 'college', 'university', 'tuition', 'fees', 'course', 'udemy', 'coursera', 'book', 'books', 'stationery', 'exam', 'library', 'coaching', 'byju', 'unacademy'] },
-          { cat: 'Shopping', words: ['amazon', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zudio', 'westside', 'trends', 'pantaloons', 'shoppers stop', 'mall', 'store', 'cloth', 'clothes', 'apparel', 'shoe', 'shoes', 'croma', 'reliance digital', 'apple', 'samsung', 'decathlon', 'ikea'] }
+          { cat: 'Petrol', words: ['petrol', 'diesel', 'fuel', 'autofuel', 'cng', 'hpcl', 'iocl', 'bpcl', 'indian oil', 'indianoil', 'bharat petroleum', 'hindustan petro', 'nayara', 'essar', 'jio-bp', 'jiobp', 'shell', 'bunk', 'ev charge', 'ather', 'ola electric'] },
+          { cat: 'Grocery', words: ['blinkit', 'zepto', 'instamart', 'swiggy instamart', 'bigbasket', 'bbnow', 'bbdaily', 'dmart', 'd-mart', 'jiomart', 'reliance smart', 'smart bazaar', 'more retail', 'nilgiris', 'pazhamudir', 'grace supermarket', 'ratnadeep', 'star bazaar', 'country delight', 'aavin', 'hatsun', 'milky mist', 'licious', 'freshtohome', 'tendercuts', 'supermarket', 'grocery', 'groceries', 'vegetable', 'vegetables', 'fruits', 'kirana', 'provision', 'mandi', 'dairy', 'meat'] },
+          { cat: 'Food', words: ['swiggy', 'zomato', 'eatsure', 'dominos', 'domino', 'pizza hut', 'pizzahut', 'mcdonald', 'mcdonalds', 'kfc', 'burger king', 'subway', 'starbucks', 'third wave', 'ccd', 'cafe coffee', 'coffee', 'chai', 'tea', 'tiffin', 'bhavan', 'saravana bhavan', 'a2b', 'adyar ananda', 'murugan idli', 'sangeetha', 'geetham', 'biryani', 'briyani', 'bakery', 'bakers', 'sweets', 'mess', 'canteen', 'restaurant', 'dhaba', 'dining', 'kitchen', 'barbeque', 'food', 'snack', 'cafe'] },
+          { cat: 'Medicines', words: ['apollo', 'apollo pharmacy', 'medplus', '1mg', 'tata 1mg', 'pharmeasy', 'netmeds', 'truemeds', 'pharmacy', 'medical', 'medical store', 'medicine', 'medicines', 'tablet', 'hospital', 'clinic', 'doctor', 'diagnostic', 'thyrocare', 'metropolis', 'lal path', 'practo', 'dental', 'optical', 'lenskart', 'nursing', 'lab', 'health'] },
+          { cat: 'Travel', words: ['uber', 'ola', 'olacabs', 'rapido', 'namma yatri', 'redtaxi', 'fasttrack', 'metro', 'cmrl', 'cumta', 'bmrc', 'dmrc', 'irctc', 'railway', 'rail', 'train', 'redbus', 'abhibus', 'ksrtc', 'tnstc', 'setc', 'bus', 'indigo', 'air india', 'akasa', 'spicejet', 'makemytrip', 'goibibo', 'cleartrip', 'yatra', 'ixigo', 'fastag', 'paytm fastag', 'nhai', 'toll', 'parking', 'cab', 'taxi', 'auto', 'flight', 'airline', 'airport'] },
+          { cat: 'Bills', words: ['tangedco', 'tnpdcl', 'tneb', 'bescom', 'msedcl', 'tata power', 'adani electricity', 'cesc', 'kseb', 'electricity', 'eb bill', 'cmwssb', 'bwssb', 'water bill', 'water tax', 'property tax', 'airtel', 'jio', 'jiofiber', 'bsnl', 'vodafone', 'vi', 'broadband', 'act fibernet', 'hathway', 'wifi', 'internet', 'postpaid', 'prepaid', 'recharge', 'tataplay', 'sun direct', 'd2h', 'dish tv', 'dth', 'lpg', 'indane', 'hp gas', 'bharatgas', 'nobroker', 'mygate', 'rent', 'maintenance', 'lic', 'hdfc life', 'icici pru', 'star health', 'acko', 'policybazaar', 'insurance', 'bajaj finance', 'bajaj finserv', 'ach d', 'nach', 'ecs', 'emi', 'loan', 'bbps', 'billdesk', 'utility', 'amazon pay recharge', 'jio recharge', 'airtel recharge'] },
+          { cat: 'Entertainment', words: ['netflix', 'prime video', 'amazon prime', 'hotstar', 'jiohotstar', 'disney', 'spotify', 'youtube', 'yt premium', 'google play', 'apple.com/bill', 'bookmyshow', 'district', 'pvr', 'inox', 'ags', 'spi cinemas', 'sathyam', 'cinema', 'movie', 'theatre', 'concert', 'sony liv', 'zee5', 'aha', 'sunnxt', 'steam', 'playstation', 'psn', 'xbox', 'unipin', 'codashop', 'bgmi', 'roblox', 'gaming', 'game'] },
+          { cat: 'Education', words: ['school', 'college', 'university', 'tuition', 'exam', 'tnpsc', 'upsc', 'ssc', 'course', 'udemy', 'coursera', 'upgrad', 'scaler', 'unacademy', 'byju', 'allen', 'coaching', 'stationery', 'stationary', 'library', 'books', 'bookshop', 'crossword', 'higginbothams', 'fees'] },
+          { cat: 'Shopping', words: ['amazon', 'amzn', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zudio', 'westside', 'max fashion', 'lifestyle', 'trends', 'pantaloons', 'shoppers stop', 'decathlon', 'ikea', 'croma', 'reliance digital', 'poorvika', 'vijay sales', 'sangeetha mobiles', 'chennai silks', 'pothys', 'rmkv', 'saravana stores', 'lulu', 'bata', 'puma', 'nike', 'adidas', 'uniqlo', 'zara', 'apparel', 'clothes', 'footwear', 'shoes', 'mall'] }
         ],
         income: [
-          { cat: 'Salary', words: ['salary', 'payroll', 'stipend', 'wages', 'neft sal', 'monthly sal', 'sal cr'] },
-          { cat: 'Freelance', words: ['freelance', 'consulting', 'invoice', 'upwork', 'fiverr', 'client', 'design gig', 'project pay'] },
-          { cat: 'Refund', words: ['refund', 'cashback', 'reversal', 'chargeback', 'returned', 'reward credit'] },
-          { cat: 'Interest', words: ['interest', 'int.pd', 'sb int', 'dividend', 'fd int', 'rd int'] },
-          { cat: 'Rental', words: ['rent received', 'rental', 'tenant', 'lease'] },
-          { cat: 'Gift', words: ['gift', 'bonus', 'festival'] },
-          { cat: 'Business', words: ['sales', 'settlement', 'merchant', 'revenue', 'business'] }
+          { cat: 'Salary', words: ['salary', 'sal cr', 'neft sal', 'payroll', 'stipend', 'wages'] },
+          { cat: 'Freelance', words: ['freelance', 'consulting', 'invoice', 'upwork', 'fiverr'] },
+          { cat: 'Refund', words: ['refund', 'reversal', 'cashback', 'reward credit'] },
+          { cat: 'Interest', words: ['interest', 'int.pd', 'int cr', 'sbint', 'dividend', 'ach c', 'fd int', 'rd int'] },
+          { cat: 'Rental', words: ['rent received', 'rental', 'tenant'] },
+          { cat: 'Gift', words: ['bonus'] },
+          { cat: 'Business', words: ['settlement', 'payout'] }
         ]
       };
+
+      const GENERIC_KW_SET = new Set([
+        'food', 'snack', 'cafe', 'tea', 'chai', 'coffee', 'kitchen', 'fuel', 'bunk', 'cng',
+        'lab', 'health', 'medical', 'dairy', 'meat', 'bus', 'auto', 'cab', 'taxi', 'rail', 'toll',
+        'vi', 'jio', 'rent', 'lic', 'dth', 'lpg', 'emi', 'loan', 'utility', 'mall', 'game', 'fees',
+        'amazon', 'amzn', 'movie', 'cinema', 'books', 'school', 'college', 'course', 'exam', 'recharge',
+        'ach d', 'nach', 'ecs', 'bbps', 'billdesk'
+      ]);
+      const AGGREGATOR_KW_SET = new Set(['amazon', 'amzn', 'swiggy']);
+      const DISCRETIONARY_RE = /(^|[^a-z0-9])(swiggy|zomato|eatsure|dominos|domino|pizza\s*hut|pizzahut|mcdonald|mcdonalds|kfc|burger\s*king|subway|starbucks|third\s*wave|ccd|cafe\s*coffee|biryani|briyani|bakery|bakers|sweets|barbeque|netflix|prime\s*video|amazon\s*prime|hotstar|jiohotstar|disney|spotify|youtube|yt\s*premium|bookmyshow|pvr|inox|ags|cinema|movie|concert|steam|playstation|psn|xbox|unipin|codashop|bgmi|roblox|myntra|ajio|nykaa|zudio|westside|zara|uniqlo|puma|nike|adidas|mall)([^a-z0-9]|$)/i;
+
+      function escapeRegExp(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function hasBoundaryMatch(lowerText, term) {
+        const t = String(term || '').trim().toLowerCase();
+        if (!t) return false;
+        const re = new RegExp(`(^|[^a-z0-9])${escapeRegExp(t)}([^a-z0-9]|$)`, 'i');
+        return re.test(lowerText);
+      }
+
+      const BANK_CODE_SET = new Set([
+        'YESB', 'SBIN', 'ICIC', 'HDFC', 'UTIB', 'KKBK', 'CNRB', 'IDIB', 'BARB', 'PUNB',
+        'IOBA', 'INDB', 'MAHB', 'FDRL', 'KARB', 'SCBL', 'CITI', 'HSBC', 'PYTM', 'AIRP',
+        'JIOP', 'IPOS', 'UBIN', 'BKID', 'CBIN', 'UCBA', 'PSIB', 'YES', 'SBI', 'AXIS',
+        'ICICI', 'KOTAK', 'CANARA', 'INDIAN', 'IBKL', 'IDFC', 'IDFB'
+      ]);
+      const FILLER_TOKEN_SET = new Set([
+        'UPI', 'DR', 'CR', 'P2M', 'P2A', 'PYTM', 'RAZORPAY', 'RZP', 'BILLDESK', 'PAYU',
+        'CCAVENUE', 'CASHFREE', 'PHONEPE', 'GPAY', 'PAYTM', 'BHARATPE', 'NA', 'NULL',
+        'PAYMENT', 'PAY', 'ORDER', 'TXN', 'TRANSFER', 'SENT', 'USING', 'IMPS', 'NEFT',
+        'RTGS', 'POS', 'INB', 'MBK', 'MOB', 'REF', 'NO', 'REV', 'TO', 'BY', 'FROM', 'AT'
+      ]);
+      const ACRONYM_UPPER_SET = new Set([
+        'HPCL', 'IOCL', 'BPCL', 'TANGEDCO', 'TNPDCL', 'TNEB', 'BESCOM', 'MSEDCL', 'KSEB',
+        'CMWSSB', 'BWSSB', 'CMRL', 'CUMTA', 'BMRC', 'DMRC', 'IRCTC', 'KSRTC', 'TNSTC',
+        'SETC', 'NHAI', 'ATM', 'EB', 'EMI', 'SIP', 'LIC', 'DTH', 'LPG', 'CNG', 'EV', 'CC',
+        'CRED', 'BBPS', 'HDFC', 'SBI', 'ICICI', 'IDFC', 'BSNL', 'KFC', 'PVR', 'INOX', 'A2B',
+        'BGMI', 'PSN', 'CCD', 'RMKV', 'AGS', 'SPI', 'VI', 'ACT', 'HP', 'NPS', 'PPF', 'EPF', 'RD', 'FD'
+      ]);
+
+      function titleCaseBankText(str) {
+        return String(str || '')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(w => {
+            if (ACRONYM_UPPER_SET.has(w.toUpperCase())) return w.toUpperCase();
+            if (/^\d/.test(w)) return w;
+            return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          })
+          .join(' ');
+      }
+
+      function isNoiseMerchantToken(tok) {
+        const t = String(tok || '').trim();
+        if (!t || t.length < 2) return true;
+        const up = t.toUpperCase();
+        if (/^\d{4,}$/.test(t)) return true;
+        if (/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(t)) return true; // IFSC
+        if (/^[A-Z0-9]{12,}$/i.test(t) && /\d/.test(t)) return true; // Long txn ref
+        if (/^X{2,}\d+/i.test(t) || /^\*{2,}\d+/.test(t) || /^\d{4}X+\d{4}$/i.test(t)) return true; // Masked card/ac
+        if (BANK_CODE_SET.has(up)) return true;
+        if (FILLER_TOKEN_SET.has(up)) return true;
+        return false;
+      }
+
+      function cleanBankNarration(rawDesc) {
+        const raw = String(rawDesc || '').replace(/\s+/g, ' ').trim();
+        if (!raw) return 'Statement Entry';
+
+        // 1. ATM cash withdrawals
+        if (/\b(atm\s*wdl|atw\/|atm\s*cash|cash\s*wdl|atm\s*withdrawal|cash\s*withdrawal)\b/i.test(raw)) {
+          return 'ATM Cash Withdrawal';
+        }
+
+        // 2. UPI/DR/<ref>/<MERCHANT>/<BANK>/<vpa>/<remark>
+        if (/^UPI\s*\//i.test(raw)) {
+          const parts = raw.split('/').map(s => s.trim()).filter(Boolean);
+          let vpaFallback = '';
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i];
+            if (seg.includes('@')) {
+              if (!vpaFallback) vpaFallback = seg.split('@')[0].replace(/[\.\-_]+/g, ' ').trim();
+              continue;
+            }
+            if (isNoiseMerchantToken(seg)) continue;
+            // Clean trailing reference codes inside a segment
+            const cleanedSeg = seg.replace(/\b\d{6,}\b/g, ' ').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanedSeg.length >= 2) return titleCaseBankText(cleanedSeg).slice(0, 60);
+          }
+          if (vpaFallback.length >= 2) return titleCaseBankText(vpaFallback).slice(0, 60);
+        }
+
+        // 3. UPI-<MERCHANT>-<vpa>-<ref>... or UPI-<ref>-<MERCHANT>-<BANK>
+        if (/^UPI[\s\-]/i.test(raw)) {
+          const parts = raw.split(/[\-]+/).map(s => s.trim()).filter(Boolean);
+          let vpaFallback = '';
+          const good = [];
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i];
+            if (seg.includes('@')) {
+              if (!vpaFallback) vpaFallback = seg.split('@')[0].replace(/[\.\-_]+/g, ' ').trim();
+              continue;
+            }
+            if (isNoiseMerchantToken(seg)) continue;
+            const cleanedSeg = seg.replace(/\b\d{6,}\b/g, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanedSeg.length >= 2) good.push(cleanedSeg);
+          }
+          if (good.length) return titleCaseBankText(good[0]).slice(0, 60);
+          if (vpaFallback.length >= 2) return titleCaseBankText(vpaFallback).slice(0, 60);
+        }
+
+        // 4. POS <card> <MERCHANT> <CITY>
+        if (/^POS[\s\/\-]/i.test(raw)) {
+          const cleanedPos = raw
+            .replace(/^POS(?:\/DEBIT|\/PURCHASE)?[\s\/\-]+/i, '')
+            .replace(/\b(?:\d{4}[X*]{2,}\d{3,4}|[X*]{4,}\d{4})\b/gi, ' ')
+            .replace(/\b\d{6,}\b/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleanedPos.length >= 2) return titleCaseBankText(cleanedPos).slice(0, 60);
+        }
+
+        // 5. IMPS/<ref>/<NAME> or NEFT-<ref>-<NAME> or RTGS-...
+        if (/^(?:IMPS|NEFT|RTGS)[\s\/\-]/i.test(raw)) {
+          const parts = raw.split(/[\/\-]+/).map(s => s.trim()).filter(Boolean);
+          const good = [];
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i]
+              .replace(/^(?:CR|DR|INB|MOB|MBK)\s+/i, '')
+              .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, ' ')
+              .replace(/\b\d{6,}\b/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!seg || isNoiseMerchantToken(seg)) continue;
+            if (seg.length >= 2) good.push(seg);
+          }
+          if (good.length) return titleCaseBankText(good.slice(0, 2).join(' ')).slice(0, 60);
+        }
+
+        // 6. ACH D-<NAME> / ACH C-<NAME> / NACH-<NAME> / ECS-<NAME>
+        if (/^(?:ACH[\s\-]*[DC]?|NACH|ECS)[\s\-:\/]/i.test(raw)) {
+          const cleanedAch = raw
+            .replace(/^(?:ACH[\s\-]*[DC]?|NACH|ECS)(?:[\s\-:\/]+(?:DR|CR))?[\s\-:\/]*/i, '')
+            .replace(/[\-\s]+\d{5,}\b/g, ' ')
+            .replace(/\b\d{6,}\b/g, ' ')
+            .replace(/[\-_\/|]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleanedAch.length >= 2) return titleCaseBankText(cleanedAch).slice(0, 60);
+        }
+
+        // 7. Generic cleanup for all other narrations
+        const generic = raw
+          .replace(/\S+@\S+/g, ' ')
+          .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, ' ')
+          .replace(/\bref(?:\s*no\.?)?\s*\S+/gi, ' ')
+          .replace(/\b\d{6,}\b/g, ' ')
+          .replace(/\b(upi|dr|cr)\b/gi, ' ')
+          .replace(/[\-_\/|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return (generic ? titleCaseBankText(generic) : raw).slice(0, 60);
+      }
+
+      function detectTransferHint(rawDesc, type) {
+        if (type !== 'expense') return null;
+        const s = String(rawDesc || '').trim();
+        if (!s) return null;
+        if (/\b(atm\s*wdl|atw\/|atm\s*cash|cash\s*wdl|atm\s*withdrawal|cash\s*withdrawal)\b/i.test(s)) {
+          return { toWallet: 'Cash', label: 'Transfer? → Cash' };
+        }
+        if (/\b(cred\s*club|cred\.club|cc\s*payment|cc\s*bill|credit\s*card\s*bill|credit\s*card\s*payment|billpay\s*cc|card\s*bill\s*pay|sbi\s*card\s*pay|hdfc\s*cc|icici\s*cc|axis\s*cc)\b/i.test(s)) {
+          return { toWallet: 'Credit Card', label: 'Transfer? → Credit Card' };
+        }
+        if (/\b(self\s*transfer|own\s*account|own\s*a\/?c|transfer\s*to\s*self|to\s*own\s*ac|internal\s*transfer)\b/i.test(s)) {
+          return { toWallet: 'Bank', label: 'Transfer? → Self' };
+        }
+        return null;
+      }
+
+      function inferSpendingType(rawDesc, category, historySpendingType) {
+        if (historySpendingType === 'need' || historySpendingType === 'want') {
+          return historySpendingType;
+        }
+        if (category === 'Entertainment' || category === 'Shopping') return 'want';
+        if (category === 'Grocery' || category === 'Petrol' || category === 'Medicines' || category === 'Bills' || category === 'Education' || category === 'Travel') {
+          return 'need';
+        }
+        const s = String(rawDesc || '');
+        if (DISCRETIONARY_RE.test(s) && !/\binstamart\b/i.test(s)) return 'want';
+        return 'need';
+      }
 
       const MONTH_MAP = {
         jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
@@ -8964,29 +9916,151 @@
       }
 
       function autoCategorize(desc, type) {
-        const lower = ` ${String(desc || '').toLowerCase()} `;
-        // 0. Check user keyword categorisation rules first
-        const validIds = (type === 'income' ? getIncomeCats() : getExpenseCats()).map(c => c.id);
+        const raw = String(desc || '').trim();
+        const lower = raw.toLowerCase();
+        const txType = type === 'income' ? 'income' : 'expense';
+        const validIds = (txType === 'income' ? getIncomeCats() : getExpenseCats()).map(c => c.id);
+
+        // 1. User keyword categorisation rules (boundary-safe)
         for (let i = 0; i < catRules.length; i++) {
           const r = catRules[i];
-          if (r.type !== type || !validIds.includes(r.category)) continue;
-          if (r.keywords.some(kw => lower.includes(kw))) return r.category;
-        }
-        // 1. Check user custom categories next so personal tags win!
-        const customList = ((state.customCategories && state.customCategories[type]) || []);
-        for (let i = 0; i < customList.length; i++) {
-          const name = customList[i].id.toLowerCase();
-          if (name.length >= 2 && lower.includes(name)) return customList[i].id;
-        }
-        // 2. Match curated Indian & global merchant keywords
-        const rules = CAT_KEYWORDS[type] || [];
-        for (let i = 0; i < rules.length; i++) {
-          const rule = rules[i];
-          for (let j = 0; j < rule.words.length; j++) {
-            if (lower.includes(rule.words[j])) return rule.cat;
+          if (r.type !== txType || !validIds.includes(r.category)) continue;
+          if (r.keywords.some(kw => hasBoundaryMatch(lower, kw))) {
+            return {
+              category: r.category,
+              source: 'rule',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, r.category, null) : 'need'
+            };
           }
         }
-        return 'Other';
+
+        // 2. Past merchant history (exact cleaned merchant name, then strong token match)
+        if (merchantIndex && merchantIndex.size > 0 && raw.length >= 2) {
+          const cleanedKey = cleanBankNarration(raw).toLowerCase().trim();
+          const exactHit = cleanedKey ? merchantIndex.get(cleanedKey) : null;
+          if (exactHit && exactHit.type === txType && validIds.includes(exactHit.category)) {
+            return {
+              category: exactHit.category,
+              source: 'history',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, exactHit.category, exactHit.spendingType) : 'need'
+            };
+          }
+          let bestHist = null;
+          let bestHistScore = 0;
+          merchantIndex.forEach(m => {
+            if (m.type !== txType || !validIds.includes(m.category)) return;
+            if (!m.key || m.key.length < 4) return;
+            if (!hasBoundaryMatch(lower, m.key)) return;
+            const sc = m.key.length * 10 + Math.min(m.count || 1, 10);
+            if (sc > bestHistScore) {
+              bestHistScore = sc;
+              bestHist = m;
+            }
+          });
+          if (bestHist) {
+            return {
+              category: bestHist.category,
+              source: 'history',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, bestHist.category, bestHist.spendingType) : 'need'
+            };
+          }
+        }
+
+        // 3. User custom categories (boundary-safe, longest match wins)
+        const customList = ((state.customCategories && state.customCategories[txType]) || []);
+        let bestCustom = null;
+        for (let i = 0; i < customList.length; i++) {
+          const name = String(customList[i].id || '').trim();
+          if (name.length >= 2 && hasBoundaryMatch(lower, name)) {
+            if (!bestCustom || name.length > bestCustom.length) bestCustom = name;
+          }
+        }
+        if (bestCustom) {
+          return {
+            category: bestCustom,
+            source: 'custom',
+            spendingType: txType === 'expense' ? inferSpendingType(raw, bestCustom, null) : 'need'
+          };
+        }
+
+        // 4. Scored built-in CAT_KEYWORDS (specific multi-word/brand wins over generic words)
+        const rules = CAT_KEYWORDS[txType] || [];
+        let bestCat = null;
+        let bestScore = 0;
+        let bestLen = 0;
+        for (let i = 0; i < rules.length; i++) {
+          const rule = rules[i];
+          if (!validIds.includes(rule.cat)) continue;
+          let catScore = 0;
+          let hitCount = 0;
+          let maxTermLen = 0;
+          for (let j = 0; j < rule.words.length; j++) {
+            const term = rule.words[j].trim().toLowerCase();
+            if (!term || !hasBoundaryMatch(lower, term)) continue;
+            hitCount += 1;
+            const wordCount = term.split(/[\s\-]+/).filter(Boolean).length;
+            let weight;
+            if (wordCount >= 2) {
+              weight = wordCount * 22 + term.length * 2;
+            } else if (GENERIC_KW_SET.has(term)) {
+              weight = 8 + term.length;
+            } else if (AGGREGATOR_KW_SET.has(term)) {
+              weight = 20 + term.length;
+            } else {
+              weight = 26 + term.length * 2;
+            }
+            if (weight > catScore) catScore = weight;
+            if (term.length > maxTermLen) maxTermLen = term.length;
+          }
+          if (hitCount > 0) {
+            const totalScore = catScore + Math.min((hitCount - 1) * 5, 15);
+            if (totalScore > bestScore || (totalScore === bestScore && maxTermLen > bestLen)) {
+              bestScore = totalScore;
+              bestLen = maxTermLen;
+              bestCat = rule.cat;
+            }
+          }
+        }
+        if (bestCat) {
+          return {
+            category: bestCat,
+            source: 'auto',
+            spendingType: txType === 'expense' ? inferSpendingType(raw, bestCat, null) : 'need'
+          };
+        }
+
+        return {
+          category: 'Other',
+          source: 'none',
+          spendingType: txType === 'expense' ? inferSpendingType(raw, 'Other', null) : 'need'
+        };
+      }
+
+      function buildParsedStmtEntry(date, type, amount, rawDescInput, fallbackNote) {
+        const rawDesc = String(rawDescInput || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+        const note = sanitizeText(cleanBankNarration(rawDesc || fallbackNote || 'Statement Entry'), 60);
+        const rounded = Math.round(amount * 100) / 100;
+        const autoRes = autoCategorize(rawDesc || note, type);
+        const transferHint = detectTransferHint(rawDesc || note, type);
+        const dup = isDuplicateTx(date, type, rounded);
+        return {
+          date,
+          type,
+          origType: type,
+          amount: rounded,
+          category: autoRes.category,
+          origCat: autoRes.category,
+          source: autoRes.source,
+          spendingType: type === 'expense' ? autoRes.spendingType : 'need',
+          toWallet: transferHint ? transferHint.toWallet : (WALLETS.find(w => w.id === 'Cash') ? 'Cash' : 'Bank'),
+          transferHint,
+          rawDesc,
+          note,
+          catChanged: false,
+          showRaw: false,
+          dup,
+          selected: !dup
+        };
       }
 
       function splitDelimitedLine(line, delim) {
@@ -9089,13 +10163,9 @@
             }
             if (!Number.isFinite(amount) || amount <= 0) continue;
 
-            let note = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
-            if (!note) note = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && c.length > 2) || 'Statement Entry';
-            note = note.replace(/\s+/g, ' ').slice(0, 60);
-            const rounded = Math.round(amount * 100) / 100;
-            const cat = autoCategorize(note, type);
-            const dup = isDuplicateTx(date, type, rounded);
-            results.push({ date, type, amount: rounded, category: cat, note, dup, selected: !dup });
+            let rawDesc = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
+            if (!rawDesc) rawDesc = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && c.length > 2) || 'Statement Entry';
+            results.push(buildParsedStmtEntry(date, type, amount, rawDesc, 'Statement Entry'));
           }
         }
 
@@ -9118,10 +10188,8 @@
                   if (/\b(cr|credit|income|deposit|received)\b/.test(flag)) type = 'income';
                   else if (/\b(dr|debit|expense|paid|spent)\b/.test(flag)) type = 'expense';
                   else if (a > 0 && /salary|refund|cashback|interest|credited/i.test(cells[1])) type = 'income';
-                  const rounded = Math.round(Math.abs(a) * 100) / 100;
-                  const note = String(cells[1] || 'Statement Entry').replace(/\s+/g, ' ').slice(0, 60);
-                  const dup = isDuplicateTx(d, type, rounded);
-                  results.push({ date: d, type, amount: rounded, category: autoCategorize(note, type), note, dup, selected: !dup });
+                  const rawDesc = String(cells[1] || 'Statement Entry');
+                  results.push(buildParsedStmtEntry(d, type, Math.abs(a), rawDesc, 'Statement Entry'));
                   return;
                 }
               }
@@ -9153,20 +10221,22 @@
             const amount = parseCleanAmount(amtMatch[1]);
             if (!Number.isFinite(amount) || amount <= 0) return;
 
-            let note = line
+            const smsRaw = line.replace(/\s+/g, ' ').trim().slice(0, 220);
+            let smsClean = line
               .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, ' ')
               .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, ' ')
               .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, ' ')
               .replace(/(?:rs\.?|inr|₹|\$|€|£)\s*[\d,]+(?:\.\d{1,2})?/gi, ' ')
               .replace(/\b(your a\/?c|account|xx+\d+|is debited|is credited|debited by|credited by|debited|credited|spent|paid|withdrawn|on|at|to|info:|ref no\.?\s*\S*|avl bal.*|balance.*|\bdr\b|\bcr\b)\b/gi, ' ')
-              .replace(/[^\w\s&'\-\/\.]/g, ' ')
+              .replace(/[^\w\s&'\-\/\.@]/g, ' ')
               .replace(/\s+/g, ' ')
               .trim();
-            if (!note || note.length < 2) note = autoCategorize(line, type);
-            note = note.slice(0, 60);
-            const rounded = Math.round(amount * 100) / 100;
-            const dup = isDuplicateTx(date, type, rounded);
-            results.push({ date, type, amount: rounded, category: autoCategorize(line, type), note, dup, selected: !dup });
+            const entry = buildParsedStmtEntry(date, type, amount, smsRaw, smsClean || 'Bank SMS Entry');
+            if (smsClean.length >= 2 && !/^(UPI|POS|IMPS|NEFT|RTGS|ACH|NACH|ECS|ATM|ATW)/i.test(smsRaw)) {
+              entry.note = sanitizeText(cleanBankNarration(smsClean), 60);
+            }
+            if (entry.note === 'Statement Entry' && entry.category !== 'Other') entry.note = entry.category;
+            results.push(entry);
           });
         }
 
@@ -9175,12 +10245,589 @@
         return results;
       }
 
+      function setPdfStatus(msg, cls) {
+        const box = document.getElementById('stmt-pdf-box');
+        const st = document.getElementById('stmt-pdf-status');
+        if (!box || !st) return;
+        box.style.display = 'block';
+        st.textContent = msg;
+        st.className = 'stmt-pdf-status' + (cls ? ' ' + cls : '');
+      }
+
+      function resetPdfState() {
+        pendingPdfBuffer = null;
+        const box = document.getElementById('stmt-pdf-box');
+        const pwRow = document.getElementById('stmt-pdf-pw-row');
+        const pwInput = document.getElementById('stmt-pdf-password');
+        const pwBtn = document.getElementById('stmt-pdf-pw-toggle');
+        if (box) box.style.display = 'none';
+        if (pwRow) pwRow.style.display = 'none';
+        if (pwInput) { pwInput.value = ''; pwInput.type = 'password'; }
+        if (pwBtn) pwBtn.setAttribute('aria-label', 'Show password');
+      }
+
+      function loadClassicScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error(`Failed to load ${src}`));
+          document.head.appendChild(s);
+        });
+      }
+
+      function ensurePdfJsLoaded() {
+        if (window.pdfjsLib && window.pdfjsWorker) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsLoadPromise) return pdfJsLoadPromise;
+        pdfJsLoadPromise = (async () => {
+          await loadClassicScript('./vendor/pdf.min.js');
+          if (!window.pdfjsWorker) {
+            await loadClassicScript('./vendor/pdf.worker.min.js');
+          }
+          if (!window.pdfjsLib) throw new Error('PDF parser unavailable');
+          return window.pdfjsLib;
+        })().catch(err => {
+          pdfJsLoadPromise = null;
+          throw err;
+        });
+        return pdfJsLoadPromise;
+      }
+
+      function groupPdfItemsIntoRows(textItems) {
+        const cleaned = (textItems || [])
+          .filter(it => it && typeof it.str === 'string' && it.str.trim() !== '')
+          .map(it => {
+            const tr = it.transform || [1, 0, 0, 1, 0, 0];
+            return {
+              str: it.str.replace(/\u00a0/g, ' ').trim(),
+              x: Number(tr[4]) || 0,
+              y: Number(tr[5]) || 0,
+              w: Number(it.width) || 0
+            };
+          })
+          .filter(it => it.str.length > 0);
+        // Sort top-to-bottom (higher PDF Y first), then left-to-right
+        cleaned.sort((a, b) => (Math.abs(b.y - a.y) > 3.8 ? b.y - a.y : a.x - b.x));
+        const rows = [];
+        for (let i = 0; i < cleaned.length; i++) {
+          const item = cleaned[i];
+          const lastRow = rows[rows.length - 1];
+          if (!lastRow || Math.abs(lastRow.y - item.y) > 3.8) {
+            rows.push({ y: item.y, items: [item] });
+          } else {
+            lastRow.items.push(item);
+          }
+        }
+        rows.forEach(r => r.items.sort((a, b) => a.x - b.x));
+        return rows;
+      }
+
+      function rowItemsToText(items) {
+        let out = '';
+        for (let i = 0; i < items.length; i++) {
+          if (i > 0) {
+            const prev = items[i - 1];
+            const gap = items[i].x - (prev.x + prev.w);
+            out += gap >= 11 ? '\t' : ' ';
+          }
+          out += items[i].str;
+        }
+        return out.trim();
+      }
+
+      function isPdfNoiseRow(line) {
+        return /^(page\s+\d+\s*(of|\/)\s*\d+|opening\s+balance|closing\s+balance|statement\s+(summary|period|of\s+account)|account\s+(no|number|holder|summary)|generated\s+on|branch\s+code|ifsc|micr|ckyc|registered\s+office|this\s+is\s+a\s+computer|note\s*:|brought\s+forward|carried\s+forward|b\/f|c\/f)/i.test(line.trim());
+      }
+
+      function detectPdfHeader(items) {
+        if (!items || items.length < 3) return null;
+        const found = [];
+        let hasDate = false, hasVal = false, hasDesc = false;
+        const seenKeys = new Set();
+        for (let j = 0; j < items.length; j++) {
+          const it = items[j];
+          const txt = it.str.toLowerCase().replace(/[^a-z0-9\s\/\.]/g, ' ').replace(/\s+/g, ' ').trim();
+          const left = it.x;
+          const right = it.x + it.w;
+          const center = it.x + it.w / 2;
+          let key = null;
+          if (!seenKeys.has('date') && /\b(txn\s*date|transaction\s*date|tran\s*date|date|dt)\b/.test(txt) && !/statement\s*date|due\s*date|print\s*date|value\s*dt|value\s*date/.test(txt)) {
+            key = 'date'; hasDate = true;
+          } else if (!seenKeys.has('valDate') && /\b(value\s*date|value\s*dt|val\s*date)\b/.test(txt)) {
+            key = 'valDate';
+          } else if (!seenKeys.has('desc') && /narration|particular|description|details|remarks|merchant|transaction\s*desc/.test(txt)) {
+            key = 'desc'; hasDesc = true;
+          } else if (!seenKeys.has('ref') && /\b(chq|cheque|ref\s*\.?\s*no|utr|reference)\b/.test(txt)) {
+            key = 'ref';
+          } else if (!seenKeys.has('debit') && /withdrawal|debit|\bdr\s*amt\b|\bdr\b/.test(txt) && !/credit|cr\b/.test(txt)) {
+            key = 'debit'; hasVal = true;
+          } else if (!seenKeys.has('credit') && /deposit|credit|\bcr\s*amt\b|\bcr\b/.test(txt) && !/debit|dr\b/.test(txt)) {
+            key = 'credit'; hasVal = true;
+          } else if (!seenKeys.has('bal') && /\b(balance|closing\s*bal|running\s*bal|avl\s*bal)\b/.test(txt)) {
+            key = 'bal';
+          } else if (!seenKeys.has('type') && /\b(dr\s*\/?\s*cr|cr\s*\/?\s*dr|type)\b/.test(txt)) {
+            key = 'type';
+          } else if (!seenKeys.has('amt') && /\b(amount|amt|txn\s*amt)\b/.test(txt)) {
+            key = 'amt'; hasVal = true;
+          }
+          if (key) {
+            seenKeys.add(key);
+            found.push({ key, left, right, center });
+          }
+        }
+        if (!hasDate || !hasVal) return null;
+        found.sort((a, b) => a.left - b.left);
+        // Build clean horizontal column intervals using midpoints between adjacent sorted columns
+        const intervals = found.map((c, idx) => {
+          const prev = found[idx - 1];
+          const next = found[idx + 1];
+          const isNumeric = c.key === 'debit' || c.key === 'credit' || c.key === 'amt' || c.key === 'bal';
+          const lo = prev
+            ? (prev.right < c.left ? (prev.right + c.left) / 2 : (prev.center + c.center) / 2)
+            : -Infinity;
+          const hi = next
+            ? (c.right < next.left ? (c.right + next.left) / 2 : (c.center + next.center) / 2)
+            : Infinity;
+          return { key: c.key, left: c.left, right: c.right, center: c.center, lo, hi, isNumeric };
+        });
+        return {
+          intervals,
+          hasDebit: seenKeys.has('debit'),
+          hasCredit: seenKeys.has('credit'),
+          hasAmt: seenKeys.has('amt'),
+          hasDesc,
+          dateRight: (found.find(c => c.key === 'date') || found[0]).right + 28,
+          dateLeft: (found.find(c => c.key === 'date') || found[0]).left
+        };
+      }
+
+      function assignPdfCol(hdr, item) {
+        const ivs = hdr.intervals;
+        const left = item.x;
+        const right = item.x + item.w;
+        const center = item.x + item.w / 2;
+        // First match by horizontal interval (text uses left edge; numeric columns use right/center)
+        for (let k = 0; k < ivs.length; k++) {
+          const iv = ivs[k];
+          const probe = iv.isNumeric ? (right >= iv.lo && center <= iv.hi ? center : NaN) : left;
+          if (Number.isFinite(probe) && probe >= iv.lo && probe < iv.hi) {
+            return iv.key;
+          }
+        }
+        // Fallback: closest interval center
+        let best = ivs[0];
+        let bestDist = Infinity;
+        for (let k = 0; k < ivs.length; k++) {
+          const iv = ivs[k];
+          const pt = iv.isNumeric ? right : left;
+          const ref = iv.isNumeric ? iv.right : iv.left;
+          const d = Math.abs(pt - ref);
+          if (d < bestDist) { bestDist = d; best = iv; }
+        }
+        return best.key;
+      }
+
+      function parsePdfBankRows(allPageRows) {
+        let hdr = null;
+        let hdrIdx = -1;
+        for (let i = 0; i < Math.min(allPageRows.length, 60); i++) {
+          const candidate = detectPdfHeader(allPageRows[i].items);
+          if (candidate) {
+            hdr = candidate;
+            hdrIdx = i;
+            break;
+          }
+        }
+        if (!hdr || hdrIdx < 0) return [];
+
+        const results = [];
+        let cur = null;
+
+        function flushCur() {
+          if (!cur) return;
+          const d = cur.date;
+          const rawDesc = cur.desc.join(' ').replace(/\s+/g, ' ').trim().slice(0, 220);
+          const lowerDesc = rawDesc.toLowerCase();
+          if (d && !/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/.test(lowerDesc)) {
+            let type = 'expense';
+            let amount = NaN;
+            if (hdr.hasDebit || hdr.hasCredit) {
+              const drStr = cur.debit.join(' ').replace(/\s+/g, '');
+              const crStr = cur.credit.join(' ').replace(/\s+/g, '');
+              const dr = drStr ? Math.abs(parseCleanAmount(drStr)) : NaN;
+              const cr = crStr ? Math.abs(parseCleanAmount(crStr)) : NaN;
+              if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
+                type = 'income';
+                amount = cr;
+              } else if (Number.isFinite(dr) && dr > 0) {
+                type = 'expense';
+                amount = dr;
+              } else if (Number.isFinite(cr) && cr > 0) {
+                type = 'income';
+                amount = cr;
+              }
+            }
+            if (!Number.isFinite(amount) && hdr.hasAmt) {
+              const aStr = cur.amt.join(' ').trim();
+              const tStr = cur.type.join(' ').trim();
+              const parsed = parseCleanAmount(aStr);
+              if (Number.isFinite(parsed) && parsed !== 0) {
+                amount = Math.abs(parsed);
+                const flag = `${tStr} ${aStr}`.toLowerCase();
+                if (parsed < 0 || /\b(dr|debit)\b/.test(flag)) type = 'expense';
+                else if (/\b(cr|credit)\b/.test(flag)) type = 'income';
+                else if (/credited|salary|refund|cashback|interest|dividend/i.test(rawDesc)) type = 'income';
+              }
+            }
+            if (Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT) {
+              results.push(buildParsedStmtEntry(d, type, amount, rawDesc, 'Statement Entry'));
+            }
+          }
+          cur = null;
+        }
+
+        for (let i = hdrIdx + 1; i < allPageRows.length; i++) {
+          const items = allPageRows[i].items;
+          const lineTxt = rowItemsToText(items);
+          if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
+
+          // Detect & skip repeated headers on multi-page PDFs (also refresh column intervals!)
+          const repeatedHdr = detectPdfHeader(items);
+          if (repeatedHdr) {
+            hdr = repeatedHdr;
+            continue;
+          }
+
+          // Check if the leftmost cell starts with a date
+          const firstTwo = items.slice(0, 2).map(it => it.str).join(' ');
+          const rowDate = parseFlexibleDate(items[0].str) || parseFlexibleDate(firstTwo);
+          const nearDateCol = items[0].x <= hdr.dateRight;
+
+          if (rowDate && nearDateCol) {
+            flushCur();
+            cur = { date: rowDate, desc: [], debit: [], credit: [], amt: [], type: [] };
+            items.forEach(it => {
+              const col = assignPdfCol(hdr, it);
+              if (col === 'date') {
+                const stripped = it.str
+                  .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, '')
+                  .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, '')
+                  .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, '')
+                  .trim();
+                if (stripped && !/^\d{1,2}[\/\-\.]\d{1,2}/.test(stripped)) cur.desc.push(stripped);
+              } else if (col === 'desc') {
+                cur.desc.push(it.str);
+              } else if (col === 'debit') {
+                cur.debit.push(it.str);
+              } else if (col === 'credit') {
+                cur.credit.push(it.str);
+              } else if (col === 'amt') {
+                cur.amt.push(it.str);
+              } else if (col === 'type') {
+                cur.type.push(it.str);
+              }
+            });
+          } else if (cur) {
+            // Continuation line: preserve narration up to 220 chars & fill wrapped numeric cells
+            items.forEach(it => {
+              const col = assignPdfCol(hdr, it);
+              if (col === 'debit' && !cur.debit.length && /[\d,.]/.test(it.str)) cur.debit.push(it.str);
+              else if (col === 'credit' && !cur.credit.length && /[\d,.]/.test(it.str)) cur.credit.push(it.str);
+              else if (col === 'amt' && !cur.amt.length && /[\d,.]/.test(it.str)) cur.amt.push(it.str);
+              else if (col === 'type' && !cur.type.length) cur.type.push(it.str);
+              else if (col === 'desc' || (col === 'date' && !/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(it.str))) {
+                if (cur.desc.join(' ').length < 220) cur.desc.push(it.str);
+              }
+            });
+          }
+        }
+        flushCur();
+        results.sort((a, b) => b.date.localeCompare(a.date));
+        return results;
+      }
+
+      async function tryReadPdfBuffer(buffer, password) {
+        const pdfjsLib = await ensurePdfJsLoaded();
+        const loadingTask = pdfjsLib.getDocument({
+          data: new Uint8Array(buffer.slice(0)),
+          password: password || '',
+          isEvalSupported: false,
+          useSystemFonts: true,
+          disableFontFace: true
+        });
+        const pdfDoc = await loadingTask.promise;
+        const totalPages = Math.min(pdfDoc.numPages || 0, 50);
+        const allRows = [];
+        const textLines = [];
+        for (let pageNo = 1; pageNo <= totalPages; pageNo++) {
+          setPdfStatus(`Reading PDF page ${pageNo} of ${totalPages}...`);
+          const page = await pdfDoc.getPage(pageNo);
+          const content = await page.getTextContent();
+          const pageRows = groupPdfItemsIntoRows(content.items);
+          pageRows.forEach(r => {
+            allRows.push(r);
+            const txt = rowItemsToText(r.items);
+            if (txt) textLines.push(txt);
+          });
+        }
+        try { await pdfDoc.destroy(); } catch (e) {}
+
+        const rawText = textLines.join('\n').trim();
+        let parsed = parsePdfBankRows(allRows);
+        if (!parsed.length && rawText) {
+          parsed = parseStatementText(rawText);
+        }
+        return { parsed, rawText, totalPages };
+      }
+
+      // ================================================================
+      // 14. AUTO-DETECT RECURRING EMIs/SIPs/SUBS/BILLS -> CALENDAR SYNC
+      // ================================================================
+      const RECURRING_DETECT_RULES = [
+        {
+          type: 'EMI',
+          defaultCat: 'Bills',
+          re: /\b(emi|nach|ecs|auto[\s\-]?debit|ach[\s\-]?d(?:ebit)?|mandate|installment|instalment|home\s*loan|car\s*loan|personal\s*loan|edu(?:cation)?\s*loan|loan\s*repay|bajaj\s*fin(?:serv)?|hdb\s*fin|idfc\s*first|muthoot|manappuram|shriram\s*fin|chola(?:mandalam)?|tata\s*cap|l&t\s*fin|loan)\b/i
+        },
+        {
+          type: 'SIP',
+          defaultCat: 'Bills',
+          re: /\b(sip|mutual\s*fund|iccl|bse\s*starmf|cams|kfintech|zerodha\s*coin|groww|kuvera|paytm\s*money|et\s*money|indmoney|upstox|angel\s*one|nps|recurring\s*deposit|rd\s*installment|elss|nifty\s*index)\b/i
+        },
+        {
+          type: 'Subscription',
+          defaultCat: 'Entertainment',
+          re: /\b(netflix|spotify|hotstar|jiohotstar|disney\+?|amazon\s*prime|prime\s*video|youtube\s*prem(?:ium)?|yt\s*prem|apple\.com|icloud|google\s*one|google\s*play|chatgpt|openai|claude|anthropic|microsoft\s*365|adobe|canva|notion|dropbox|swiggy\s*one|zomato\s*gold|sony\s*liv|zee5|aha\s*video|sun\s*nxt|jiosaavn|gaana|audible|linkedin\s*prem|subscription|membership|autopay)\b/i
+        },
+        {
+          type: 'Bill',
+          defaultCat: 'Bills',
+          re: /\b(electricity|tneb|tangedco|bescom|mahavitran|msedcl|tata\s*power|adani\s*elec|gas\s*bill|indane|hp\s*gas|bharat\s*gas|water\s*bill|broadband|airtel|jiofiber|jio\s*fiber|act\s*fibernet|hathway|bsnl|vi\s*postpaid|postpaid|mobile\s*bill|internet\s*bill|wifi\s*bill|house\s*rent|hostel\s*rent|pg\s*rent|rent\b|maintenance\s*bill|insurance|lic\b|star\s*health|hdfc\s*ergo|icici\s*lombard|max\s*life|sbi\s*life|term\s*plan|dth|tata\s*play|sun\s*direct|dish\s*tv)\b/i
+        }
+      ];
+
+      function ordinalDay(day) {
+        const d = Number(day) || 1;
+        if (d % 100 >= 11 && d % 100 <= 13) return `${d}th`;
+        const mod = d % 10;
+        return mod === 1 ? `${d}st` : mod === 2 ? `${d}nd` : mod === 3 ? `${d}rd` : `${d}th`;
+      }
+
+      function cleanRecurringName(rawNote, fallbackType) {
+        let s = String(rawNote || '')
+          .replace(/^(?:upi|nach|ach|neft|imps|rtgs|pos|debit|dr|cr|autopay)[\s\-_\/:]*/gi, '')
+          .replace(/^(?:dr|debit|to|by)[\s\-_\/:]+/gi, '')
+          .replace(/\S+@\S+/g, ' ')
+          .replace(/\bref(?:\s*no\.?)?\s*\S+/gi, ' ')
+          .replace(/\b\d{6,}\b/g, ' ')
+          .replace(/[\-_\/|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (s.length < 2) s = fallbackType || 'Recurring Bill';
+        // Title case cleanly while keeping short acronyms (EMI, SIP, LIC, EB, DTH) uppercase
+        const titled = s.split(' ').slice(0, 5).map(w => {
+          if (/^(emi|sip|lic|eb|dth|hdfc|sbi|icici|idfc|tneb|bsnl|vi|act|hp|nps|ppf|rd)$/i.test(w)) return w.toUpperCase();
+          return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+        }).join(' ');
+        return sanitizeText(titled, 40) || fallbackType;
+      }
+
+      function detectRecurringFromEntry(entry) {
+        if (!entry || entry.type !== 'expense') return null;
+        const amount = sanitizeAmount(entry.amount);
+        const date = sanitizeDate(entry.date);
+        if (!amount || !date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+        const hay = `${entry.note || ''} ${entry.category || ''}`;
+        let matched = null;
+        for (let i = 0; i < RECURRING_DETECT_RULES.length; i++) {
+          if (RECURRING_DETECT_RULES[i].re.test(hay)) {
+            matched = RECURRING_DETECT_RULES[i];
+            break;
+          }
+        }
+        if (!matched) return null;
+        const dueDay = Math.max(1, Math.min(31, Number(date.slice(8, 10)) || 1));
+        const monthKey = date.slice(0, 7);
+        const name = cleanRecurringName(entry.note, matched.type);
+        const validCats = getExpenseCats().map(c => c.id);
+        const category = validCats.includes(entry.category) ? entry.category : (validCats.includes(matched.defaultCat) ? matched.defaultCat : 'Bills');
+        return {
+          name,
+          type: matched.type,
+          dueDay,
+          monthKey,
+          amount: Math.round(amount * 100) / 100,
+          category
+        };
+      }
+
+      function annotateRecurringOnItems(items) {
+        if (!Array.isArray(items)) return 0;
+        let count = 0;
+        items.forEach(it => {
+          const rec = detectRecurringFromEntry(it);
+          it.recMatch = rec;
+          it.syncToCal = Boolean(rec);
+          if (rec) count += 1;
+        });
+        return count;
+      }
+
+      function setAutoSyncCal(enabled) {
+        autoSyncCal = Boolean(enabled);
+        try { localStorage.setItem(AUTO_SYNC_CAL_KEY, autoSyncCal ? '1' : '0'); } catch (e) {}
+        const s1 = document.getElementById('auto-sync-cal-toggle');
+        const s2 = document.getElementById('stmt-cal-sync-toggle');
+        if (s1) s1.checked = autoSyncCal;
+        if (s2) s2.checked = autoSyncCal;
+      }
+
+      function syncRecurringEntriesToCalendar(candidates, walletName) {
+        if (!Array.isArray(candidates) || !candidates.length) return { added: 0, updated: 0 };
+        const wLower = String(walletName || 'Bank').toLowerCase();
+        const paymentMode = wLower.includes('card') ? 'card' : (wLower.includes('cash') ? 'cash' : 'bank');
+        let added = 0;
+        let updated = 0;
+
+        candidates.forEach(c => {
+          if (!c || !c.name || !c.amount) return;
+          const normC = c.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const existing = recurringItems.find(it => {
+            if (it.type !== c.type) return false;
+            const normE = it.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const nameMatch = normE === normC || (normE.length >= 5 && normC.length >= 5 && (normE.includes(normC) || normC.includes(normE)));
+            const dayNear = Math.abs((Number(it.dueDay) || 1) - c.dueDay) <= 3;
+            const amtNear = Math.abs((Number(it.amount) || 0) - c.amount) <= Math.max(2, c.amount * 0.02);
+            return nameMatch && (dayNear || amtNear);
+          });
+
+          if (existing) {
+            let changed = false;
+            if (c.monthKey && !existing.paidMonths.includes(c.monthKey)) {
+              existing.paidMonths.push(c.monthKey);
+              existing.paidMonths.sort();
+              changed = true;
+            }
+            if (changed) updated += 1;
+          } else if (recurringItems.length < 200) {
+            recurringItems.push({
+              id: `rec_auto_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              name: c.name,
+              amount: c.amount,
+              dueDay: c.dueDay,
+              category: c.category || 'Bills',
+              paymentMode,
+              type: c.type,
+              paidMonths: c.monthKey ? [c.monthKey] : []
+            });
+            added += 1;
+          }
+        });
+
+        if (added > 0 || updated > 0) {
+          saveRecurringItems();
+        }
+        return { added, updated };
+      }
+
+      function scanHistoryForRecurring() {
+        const candidates = [];
+        const txSorted = state.transactions.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        txSorted.forEach(t => {
+          const rec = detectRecurringFromEntry(t);
+          if (rec) candidates.push(Object.assign({}, rec, { wallet: t.wallet }));
+        });
+        if (!candidates.length) {
+          return showToast('No EMI, SIP, Subscription or Bill entries found yet');
+        }
+        let totalAdded = 0;
+        let totalUpdated = 0;
+        // Group by wallet mode cleanly
+        const byWallet = {};
+        candidates.forEach(c => {
+          const w = c.wallet || 'Bank';
+          if (!byWallet[w]) byWallet[w] = [];
+          byWallet[w].push(c);
+        });
+        Object.keys(byWallet).forEach(w => {
+          const res = syncRecurringEntriesToCalendar(byWallet[w], w);
+          totalAdded += res.added;
+          totalUpdated += res.updated;
+        });
+        renderRecurringCalendar();
+        haptic();
+        if (totalAdded > 0 || totalUpdated > 0) {
+          const parts = [];
+          if (totalAdded > 0) parts.push(`${totalAdded} added`);
+          if (totalUpdated > 0) parts.push(`${totalUpdated} updated`);
+          showToast(`Calendar synced (${parts.join(', ')})`);
+        } else {
+          showToast('Calendar is already up to date');
+        }
+      }
+
+      async function handlePdfUnlock(password) {
+        if (!pendingPdfBuffer) return showToast('Pick a PDF statement first');
+        const pwRow = document.getElementById('stmt-pdf-pw-row');
+        const pwInput = document.getElementById('stmt-pdf-password');
+        const unlockBtn = document.getElementById('stmt-pdf-unlock-btn');
+        if (unlockBtn) unlockBtn.disabled = true;
+        setPdfStatus(password ? 'Unlocking PDF...' : 'Checking PDF...');
+        try {
+          const { parsed, rawText, totalPages } = await tryReadPdfBuffer(pendingPdfBuffer, password);
+          // Clear password & buffer immediately after reading
+          pwInput.value = '';
+          pwInput.type = 'password';
+          pwRow.style.display = 'none';
+          pendingPdfBuffer = null;
+          document.getElementById('stmt-paste-input').value = rawText.slice(0, 60000);
+          if (!parsed.length) {
+            setPdfStatus(`Unlocked (${totalPages} page${totalPages === 1 ? '' : 's'}), but no transactions detected. Is it a scanned image PDF?`, 'err');
+            return showToast('No text transactions found in PDF');
+          }
+          annotateRecurringOnItems(parsed);
+          stmtParsedItems = parsed;
+          setPdfStatus(`Read ${parsed.length} entries from ${totalPages} page${totalPages === 1 ? '' : 's'}`, 'ok');
+          document.getElementById('stmt-step-input').style.display = 'none';
+          document.getElementById('stmt-step-preview').style.display = 'block';
+          renderStmtPreview();
+          showToast(`Found ${parsed.length} entries`);
+        } catch (err) {
+          const isPwErr = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2);
+          if (isPwErr) {
+            pwRow.style.display = 'block';
+            if (err.code === 2) {
+              setPdfStatus('Wrong password. Please try again.', 'err');
+              pwInput.focus();
+              pwInput.select();
+              showToast('Incorrect PDF password');
+            } else {
+              setPdfStatus('🔒 This PDF is password-protected. Enter password below.');
+              setTimeout(() => pwInput.focus(), 120);
+            }
+          } else {
+            const msg = String((err && err.message) || '');
+            if (msg.includes('Failed to load')) {
+              setPdfStatus('PDF engine missing (./vendor/pdf.min.js). Use the APK/PWA build or paste text below.', 'err');
+            } else {
+              setPdfStatus('Could not read this PDF file. Check if it is valid or corrupted.', 'err');
+            }
+            showToast('Could not read PDF');
+          }
+        } finally {
+          if (unlockBtn) unlockBtn.disabled = false;
+        }
+      }
+
       function openStmtSheet(preferredWallet) {
         haptic();
         stmtParsedItems = [];
+        stmtPreviewFilter = 'all';
+        resetPdfState();
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
-        document.getElementById('stmt-file-label').textContent = 'Pick CSV / TXT / TSV Statement';
+        document.getElementById('stmt-file-label').textContent = 'Pick PDF / CSV / TXT Statement';
         document.getElementById('stmt-paste-input').value = '';
         document.getElementById('stmt-file-input').value = '';
         const targetW = preferredWallet && WALLETS.some(w => w.id === preferredWallet)
@@ -9193,9 +10840,67 @@
       }
 
       function closeStmtSheet() {
+        resetPdfState();
         const bd = document.getElementById('stmt-sheet-backdrop');
         bd.classList.remove('open');
         bd.setAttribute('aria-hidden', 'true');
+      }
+
+      function extractRuleKeyword(item) {
+        const cleaned = cleanBankNarration((item && (item.note || item.rawDesc)) || '')
+          .replace(/[^\w\s&]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+        if (!cleaned || cleaned === 'statement entry' || cleaned === 'bank sms entry') return '';
+        return sanitizeText(cleaned, 30);
+      }
+
+      function saveRuleFromPreviewItem(idx) {
+        const it = stmtParsedItems[idx];
+        if (!it || it.type === 'transfer') return;
+        const kw = extractRuleKeyword(it);
+        if (!kw || kw.length < 2) return showToast('No clean keyword found');
+        const targetType = it.type === 'income' ? 'income' : 'expense';
+        const targetCat = it.category;
+
+        // Avoid duplicate rule; update category if same keyword+type already exists
+        let existingRule = catRules.find(r => r.type === targetType && r.keywords.includes(kw));
+        if (existingRule) {
+          existingRule.category = targetCat;
+        } else {
+          if (catRules.length >= 500) return showToast('Rule limit reached (500)');
+          catRules.unshift({
+            id: `rule_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            type: targetType,
+            keywords: [kw],
+            category: targetCat
+          });
+        }
+        saveCatRules();
+        if (activeTab === 'settings') renderSettingsRules();
+
+        // Re-apply to all matching rows in the current preview immediately
+        let updatedRows = 0;
+        stmtParsedItems.forEach(row => {
+          if (row.type !== targetType) return;
+          const hay = `${row.rawDesc || ''} ${row.note || ''}`.toLowerCase();
+          if (hasBoundaryMatch(hay, kw)) {
+            if (row.category !== targetCat || row.source !== 'rule' || row.catChanged) {
+              row.category = targetCat;
+              row.origCat = targetCat;
+              row.source = 'rule';
+              row.catChanged = false;
+              if (row.type === 'expense') {
+                row.spendingType = inferSpendingType(row.rawDesc || row.note, targetCat, null);
+              }
+              updatedRows += 1;
+            }
+          }
+        });
+        haptic();
+        renderStmtPreview();
+        showToast(`Rule saved: "${kw}" → ${targetCat} (${updatedRows} row${updatedRows === 1 ? '' : 's'})`);
       }
 
       function updateStmtTotals() {
@@ -9203,12 +10908,37 @@
         const totIn = chosen.filter(it => it.type === 'income').reduce((a, b) => a + b.amount, 0);
         const totOut = chosen.filter(it => it.type === 'expense').reduce((a, b) => a + b.amount, 0);
         const dupCount = stmtParsedItems.filter(it => it.dup).length;
+        const reviewCount = stmtParsedItems.filter(it => (it.type !== 'transfer' && (it.category === 'Other' || Boolean(it.catChanged))) || Boolean(it.transferHint)).length;
         document.getElementById('stmt-sum-count').textContent = `${chosen.length}/${stmtParsedItems.length}`;
         document.getElementById('stmt-sum-in').textContent = compactMoney(totIn);
         document.getElementById('stmt-sum-out').textContent = compactMoney(totOut);
         document.getElementById('stmt-dup-note').textContent = dupCount > 0
-          ? `${dupCount} duplicate${dupCount > 1 ? 's' : ''} unchecked · sorted newest first`
-          : 'Sorted newest first · edit any category';
+          ? `${dupCount} duplicate${dupCount > 1 ? 's' : ''} unchecked · tap title for raw narration`
+          : 'Sorted newest first · tap title for raw narration';
+
+        const chipRow = document.getElementById('stmt-filter-row');
+        if (chipRow) {
+          chipRow.querySelectorAll('.stmt-filter-chip').forEach(ch => {
+            const k = ch.dataset.sfilter;
+            ch.classList.toggle('active', k === stmtPreviewFilter);
+            if (k === 'all') ch.textContent = `All (${stmtParsedItems.length})`;
+            if (k === 'review') ch.textContent = `Needs Review (${reviewCount})`;
+            if (k === 'dup') ch.textContent = `Duplicates (${dupCount})`;
+          });
+        }
+
+        const recFound = stmtParsedItems.filter(it => it.recMatch && it.type === 'expense').length;
+        const recChosen = chosen.filter(it => it.recMatch && it.syncToCal && it.type === 'expense').length;
+        const syncBar = document.getElementById('stmt-cal-sync-bar');
+        const syncLabel = document.getElementById('stmt-cal-sync-label');
+        const syncChk = document.getElementById('stmt-cal-sync-toggle');
+        if (syncBar && syncLabel && syncChk) {
+          syncBar.classList.toggle('show', recFound > 0);
+          syncChk.checked = autoSyncCal;
+          syncLabel.textContent = autoSyncCal
+            ? `🔁 ${recChosen} of ${recFound} recurring item${recFound === 1 ? '' : 's'} will sync to Calendar`
+            : `🔁 ${recFound} recurring detected (auto-sync off · manual mode)`;
+        }
         const btn = document.getElementById('stmt-confirm-import-btn');
         btn.textContent = chosen.length > 0 ? `Import ${chosen.length} Entr${chosen.length === 1 ? 'y' : 'ies'}` : 'Select Entries';
         btn.disabled = chosen.length === 0;
@@ -9216,30 +10946,125 @@
 
       function renderStmtPreview() {
         const listEl = document.getElementById('stmt-preview-list');
-        listEl.innerHTML = stmtParsedItems.map((it, idx) => {
+        const srcLabels = { rule: 'Rule', history: 'History', custom: 'Custom', auto: 'Auto', none: 'Check' };
+        const visible = stmtParsedItems
+          .map((it, idx) => ({ it, idx }))
+          .filter(({ it }) => {
+            if (stmtPreviewFilter === 'review') return (it.type !== 'transfer' && (it.category === 'Other' || Boolean(it.catChanged))) || Boolean(it.transferHint);
+            if (stmtPreviewFilter === 'dup') return Boolean(it.dup);
+            return true;
+          });
+
+        if (!visible.length) {
+          listEl.innerHTML = `<div class="tx-empty" style="padding:18px 12px;"><div class="tx-empty-sub">No entries in this filter.</div></div>`;
+          updateStmtTotals();
+          return;
+        }
+
+        listEl.innerHTML = visible.map(({ it, idx }) => {
+          const isXfer = it.type === 'transfer';
           const cats = it.type === 'income' ? getIncomeCats() : getExpenseCats();
           const opts = cats.map(c =>
             `<option value="${escapeHtml(c.id)}"${c.id === it.category ? ' selected' : ''}>${c.emoji} ${escapeHtml(c.id)}</option>`
           ).join('');
-          const sign = it.type === 'income' ? '+' : '−';
-          const cls = it.type === 'income' ? 'val-income' : 'val-expense';
+          const sign = isXfer ? '⇄ ' : (it.type === 'income' ? '+' : '−');
+          const cls = isXfer ? 'val-transfer' : (it.type === 'income' ? 'val-income' : 'val-expense');
+          const srcKey = isXfer ? 'auto' : (it.category === 'Other' && it.source !== 'rule' && it.source !== 'history' && it.source !== 'custom' ? 'check' : (it.source || 'none'));
+          const srcLabel = isXfer ? 'Transfer' : (srcLabels[srcKey] || 'Check');
+          const hasRawDiff = Boolean(it.rawDesc && it.rawDesc.toLowerCase() !== String(it.note || '').toLowerCase());
+          const spLabel = it.spendingType === 'want' ? 'Extra' : 'Must';
+          const walletOpts = WALLETS.map(w => `<option value="${escapeHtml(w.id)}"${w.id === it.toWallet ? ' selected' : ''}>→ ${escapeHtml(w.id)}</option>`).join('');
           return `
             <div class="stmt-row${it.dup ? ' dup' : ''}">
               <input class="stmt-check" type="checkbox" data-idx="${idx}" ${it.selected ? 'checked' : ''} />
               <div class="stmt-row-body">
                 <div class="stmt-row-top">
-                  <span class="stmt-row-title">${escapeHtml(it.note)}</span>
+                  <span class="stmt-row-title${hasRawDiff ? ' expandable' : ''}" data-raw-idx="${idx}" title="${hasRawDiff ? 'Tap to view raw narration' : ''}">${escapeHtml(it.note)}</span>
                   <span class="stmt-row-amt tabular ${cls}">${sign}${formatMoney(it.amount)}</span>
                 </div>
+                ${hasRawDiff ? `<div class="stmt-row-raw${it.showRaw ? ' open' : ''}" id="stmt-raw-${idx}">${escapeHtml(it.rawDesc)}</div>` : ''}
                 <div class="stmt-row-meta">
                   <span class="stmt-date">${escapeHtml(it.date)}</span>
-                  <select class="stmt-cat-select" data-idx="${idx}">${opts}</select>
+                  <span class="stmt-src-badge ${srcKey}">${srcLabel}</span>
+                  ${it.transferHint ? `
+                    <span class="stmt-xfer-badge">${escapeHtml(it.transferHint.label)}</span>
+                    <select class="stmt-type-select" data-idx="${idx}" aria-label="Entry type">
+                      <option value="expense"${it.type === 'expense' ? ' selected' : ''}>Expense</option>
+                      <option value="income"${it.type === 'income' ? ' selected' : ''}>Income</option>
+                      <option value="transfer"${it.type === 'transfer' ? ' selected' : ''}>Transfer</option>
+                    </select>` : ''}
+                  ${isXfer ? `<select class="stmt-towallet-select" data-idx="${idx}" aria-label="Destination wallet">${walletOpts}</select>` : `<select class="stmt-cat-select" data-idx="${idx}">${opts}</select>`}
+                  ${it.type === 'expense' ? `<button class="stmt-sp-badge ${it.spendingType === 'want' ? 'want' : 'need'}" data-idx="${idx}" type="button" title="Toggle Must / Extra">${spLabel}</button>` : ''}
+                  ${it.catChanged && !isXfer ? `<button class="stmt-save-rule-btn" data-idx="${idx}" type="button">Save Rule</button>` : ''}
+                  ${it.recMatch && it.type === 'expense' ? `<button class="stmt-rec-badge${it.syncToCal && autoSyncCal ? '' : ' off'}" data-idx="${idx}" type="button" title="Toggle Calendar sync">🔁 ${escapeHtml(it.recMatch.type)} · ${ordinalDay(it.recMatch.dueDay)}</button>` : ''}
                   ${it.dup ? '<span class="stmt-dup-badge">Duplicate</span>' : ''}
                 </div>
               </div>
             </div>`;
         }).join('');
 
+        listEl.querySelectorAll('.stmt-row-title.expandable').forEach(el => {
+          el.addEventListener('click', () => {
+            const i = Number(el.dataset.rawIdx);
+            const it = stmtParsedItems[i];
+            if (!it) return;
+            it.showRaw = !it.showRaw;
+            const rawEl = document.getElementById(`stmt-raw-${i}`);
+            if (rawEl) rawEl.classList.toggle('open', it.showRaw);
+          });
+        });
+        listEl.querySelectorAll('.stmt-rec-badge').forEach(badge => {
+          badge.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const it = stmtParsedItems[Number(badge.dataset.idx)];
+            if (!it || !it.recMatch) return;
+            if (!autoSyncCal) {
+              setAutoSyncCal(true);
+              it.syncToCal = true;
+            } else {
+              it.syncToCal = !it.syncToCal;
+            }
+            haptic();
+            renderStmtPreview();
+          });
+        });
+        listEl.querySelectorAll('.stmt-sp-badge').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = stmtParsedItems[Number(btn.dataset.idx)];
+            if (!it || it.type !== 'expense') return;
+            it.spendingType = it.spendingType === 'want' ? 'need' : 'want';
+            haptic();
+            renderStmtPreview();
+          });
+        });
+        listEl.querySelectorAll('.stmt-save-rule-btn').forEach(btn => {
+          btn.addEventListener('click', () => saveRuleFromPreviewItem(Number(btn.dataset.idx)));
+        });
+        listEl.querySelectorAll('.stmt-type-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (!it) return;
+            it.type = sel.value;
+            if (it.type === 'transfer') {
+              it.category = 'Transfer';
+            } else {
+              const autoRes = autoCategorize(it.rawDesc || it.note, it.type);
+              it.category = autoRes.category;
+              it.source = autoRes.source;
+              it.spendingType = it.type === 'expense' ? autoRes.spendingType : 'need';
+            }
+            it.catChanged = false;
+            haptic();
+            renderStmtPreview();
+          });
+        });
+        listEl.querySelectorAll('.stmt-towallet-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (it) it.toWallet = sel.value;
+          });
+        });
         listEl.querySelectorAll('.stmt-check').forEach(chk => {
           chk.addEventListener('change', () => {
             stmtParsedItems[Number(chk.dataset.idx)].selected = chk.checked;
@@ -9248,7 +11073,14 @@
         });
         listEl.querySelectorAll('.stmt-cat-select').forEach(sel => {
           sel.addEventListener('change', () => {
-            stmtParsedItems[Number(sel.dataset.idx)].category = sel.value;
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (!it) return;
+            it.category = sel.value;
+            it.catChanged = it.category !== it.origCat;
+            if (it.type === 'expense') {
+              it.spendingType = inferSpendingType(it.rawDesc || it.note, it.category, null);
+            }
+            renderStmtPreview();
           });
         });
         updateStmtTotals();
@@ -9261,6 +11093,10 @@
         }
         if (document.getElementById('pin-sheet-backdrop').classList.contains('open')) {
           closePinSheet();
+          return true;
+        }
+        if (document.getElementById('holdings-import-sheet-backdrop').classList.contains('open')) {
+          closeHoldingsImportSheet();
           return true;
         }
         if (document.getElementById('holding-sheet-backdrop').classList.contains('open')) {
@@ -9478,14 +11314,26 @@
       document.getElementById('settings-import-stmt-btn').addEventListener('click', () => openStmtSheet('Bank'));
       document.getElementById('stmt-sheet-close').addEventListener('click', closeStmtSheet);
       document.getElementById('stmt-sheet-backdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeStmtSheet(); });
+      document.querySelectorAll('#stmt-filter-row .stmt-filter-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          haptic();
+          stmtPreviewFilter = ch.dataset.sfilter || 'all';
+          renderStmtPreview();
+        });
+      });
       document.getElementById('stmt-back-btn').addEventListener('click', () => {
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
       });
       function runStatementParse() {
         const raw = document.getElementById('stmt-paste-input').value.trim();
+        if (!raw && pendingPdfBuffer) {
+          handlePdfUnlock(document.getElementById('stmt-pdf-password').value);
+          return;
+        }
         if (!raw) return showToast('Pick a file or paste statement text');
         stmtParsedItems = parseStatementText(raw);
+        annotateRecurringOnItems(stmtParsedItems);
         if (!stmtParsedItems.length) {
           return showToast('Could not detect transactions');
         }
@@ -9495,23 +11343,54 @@
         showToast(`Found ${stmtParsedItems.length} entries`);
       }
       document.getElementById('stmt-parse-btn').addEventListener('click', runStatementParse);
+      document.getElementById('stmt-pdf-unlock-btn').addEventListener('click', () => {
+        handlePdfUnlock(document.getElementById('stmt-pdf-password').value);
+      });
+      document.getElementById('stmt-pdf-password').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handlePdfUnlock(e.target.value);
+        }
+      });
+      document.getElementById('stmt-pdf-pw-toggle').addEventListener('click', () => {
+        const inp = document.getElementById('stmt-pdf-password');
+        const btn = document.getElementById('stmt-pdf-pw-toggle');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
       document.getElementById('stmt-file-input').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (file.size > MAX_BACKUP_BYTES) {
+        if (file.size > MAX_STATEMENT_BYTES) {
           e.target.value = '';
-          return showToast('Statement file is too large');
+          return showToast('Statement file is too large (max 12 MB)');
         }
         document.getElementById('stmt-file-label').textContent = file.name;
         if (/credit|card|\bcc\b/i.test(file.name)) {
           document.getElementById('stmt-wallet-select').value = 'Credit Card';
         }
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById('stmt-paste-input').value = String(reader.result || '');
-          runStatementParse();
-        };
-        reader.readAsText(file);
+        const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+        if (isPdf) {
+          resetPdfState();
+          document.getElementById('stmt-paste-input').value = '';
+          setPdfStatus('Loading PDF offline...');
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingPdfBuffer = reader.result;
+            handlePdfUnlock('');
+          };
+          reader.onerror = () => setPdfStatus('Could not read the selected PDF file.', 'err');
+          reader.readAsArrayBuffer(file);
+        } else {
+          resetPdfState();
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById('stmt-paste-input').value = String(reader.result || '');
+            runStatementParse();
+          };
+          reader.readAsText(file);
+        }
       });
       document.getElementById('stmt-toggle-all-btn').addEventListener('click', () => {
         const anyDupSelected = stmtParsedItems.some(it => it.dup && it.selected);
@@ -9536,6 +11415,22 @@
         chosen.forEach((it, i) => {
           const amount = sanitizeAmount(it.amount);
           if (!amount) return;
+          if (it.type === 'transfer') {
+            const dest = WALLETS.some(w => w.id === it.toWallet) && it.toWallet !== targetWallet
+              ? it.toWallet
+              : (WALLETS.find(w => w.id !== targetWallet) || { id: 'Cash' }).id;
+            state.transactions.push({
+              id: `stmt_${stamp}_${i}`,
+              type: 'transfer',
+              amount,
+              category: 'Transfer',
+              wallet: targetWallet,
+              toWallet: dest,
+              date: sanitizeDate(it.date),
+              note: sanitizeText(it.note)
+            });
+            return;
+          }
           const txEntry = {
             id: `stmt_${stamp}_${i}`,
             type: it.type,
@@ -9545,16 +11440,33 @@
             date: sanitizeDate(it.date),
             note: sanitizeText(it.note)
           };
-          if (it.type === 'expense') txEntry.spendingType = 'need';
+          if (it.type === 'expense') txEntry.spendingType = it.spendingType === 'want' ? 'want' : 'need';
           state.transactions.push(txEntry);
         });
+        let calRes = { added: 0, updated: 0 };
+        if (autoSyncCal) {
+          const recCandidates = chosen
+            .filter(it => it.type === 'expense' && it.recMatch && it.syncToCal)
+            .map(it => Object.assign({}, it.recMatch, {
+              amount: Math.round((sanitizeAmount(it.amount) || it.recMatch.amount) * 100) / 100,
+              category: sanitizeText(it.category, 20) || it.recMatch.category
+            }));
+          if (recCandidates.length) {
+            calRes = syncRecurringEntriesToCalendar(recCandidates, targetWallet);
+          }
+        }
         haptic();
         saveState();
         rebuildMerchantIndex();
         closeStmtSheet();
         if (activeTab === 'budget') budgetSelectedWallet = targetWallet;
         renderAll();
-        showToast(`Imported ${chosen.length} into ${targetWallet}!`);
+        const syncedCount = calRes.added + calRes.updated;
+        if (syncedCount > 0) {
+          showToast(`Imported ${chosen.length} · ${syncedCount} synced to Calendar!`);
+        } else {
+          showToast(`Imported ${chosen.length} into ${targetWallet}!`);
+        }
       });
 
       // Sheet closes
@@ -9756,7 +11668,7 @@
       document.getElementById('streak-mode-select').addEventListener('change', e => {
         saveStreakMode(e.target.value);
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       });
 
       // Settings inline Monthly Budget (₹) synced to kaasuflow_monthly_budget
@@ -9789,6 +11701,15 @@
         renderRecurringCalendar();
       });
       document.getElementById('add-recurring-btn').addEventListener('click', openRecSheet);
+      document.getElementById('scan-recurring-btn').addEventListener('click', scanHistoryForRecurring);
+      document.getElementById('stmt-cal-sync-toggle').addEventListener('change', e => {
+        setAutoSyncCal(e.target.checked);
+        renderStmtPreview();
+      });
+      document.getElementById('auto-sync-cal-toggle').addEventListener('change', e => {
+        setAutoSyncCal(e.target.checked);
+        showToast(autoSyncCal ? 'Auto-sync to Calendar ON' : 'Manual Calendar mode ON');
+      });
       document.getElementById('rec-sheet-close').addEventListener('click', closeRecSheet);
       document.getElementById('rec-cancel-btn').addEventListener('click', closeRecSheet);
       document.getElementById('rec-sheet-backdrop').addEventListener('click', e => {
@@ -10196,7 +12117,7 @@
           wallet = 'Bank';
         }
 
-        const category = autoCategorize(cleaned, type);
+        const category = autoCategorize(cleaned, type).category;
         const date = parseFlexibleDate(cleaned) || todayISO();
         const note = sanitizeText(
           cleaned
@@ -10297,6 +12218,117 @@
         haptic();
         budgetMonthOffset += 1;
         renderBudget();
+      });
+
+      // Broker Holdings Auto-Import sheet
+      document.getElementById('import-holdings-btn').addEventListener('click', openHoldingsImportSheet);
+      document.getElementById('hi-sheet-close').addEventListener('click', closeHoldingsImportSheet);
+      document.getElementById('holdings-import-sheet-backdrop').addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeHoldingsImportSheet();
+      });
+      document.querySelectorAll('#hi-broker-chips .broker-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic();
+          setHiBrokerChip(btn.dataset.broker);
+        });
+      });
+      document.getElementById('hi-back-btn').addEventListener('click', () => {
+        document.getElementById('hi-step-input').style.display = 'block';
+        document.getElementById('hi-step-preview').style.display = 'none';
+      });
+      document.getElementById('hi-parse-btn').addEventListener('click', runHoldingsParse);
+      document.getElementById('hi-pdf-unlock-btn').addEventListener('click', () => {
+        handleHoldingsPdfUnlock(document.getElementById('hi-pdf-password').value);
+      });
+      document.getElementById('hi-pdf-password').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleHoldingsPdfUnlock(e.target.value);
+        }
+      });
+      document.getElementById('hi-pdf-pw-toggle').addEventListener('click', () => {
+        const inp = document.getElementById('hi-pdf-password');
+        const btn = document.getElementById('hi-pdf-pw-toggle');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+      document.getElementById('hi-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > MAX_STATEMENT_BYTES) {
+          e.target.value = '';
+          return showToast('File is too large (max 12 MB)');
+        }
+        hiLastFileName = file.name;
+        document.getElementById('hi-file-label').textContent = file.name;
+        const autoB = detectBrokerName('', file.name);
+        if (autoB !== 'Broker' && hiSelectedBroker === 'Auto') {
+          setHiBrokerChip(autoB);
+        }
+        const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+        if (isPdf) {
+          resetHiPdfState();
+          document.getElementById('hi-paste-input').value = '';
+          setHiPdfStatus('Loading PDF offline...');
+          const reader = new FileReader();
+          reader.onload = () => {
+            hiPendingPdfBuffer = reader.result;
+            handleHoldingsPdfUnlock('');
+          };
+          reader.onerror = () => setHiPdfStatus('Could not read the selected PDF file.', 'err');
+          reader.readAsArrayBuffer(file);
+        } else {
+          resetHiPdfState();
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById('hi-paste-input').value = String(reader.result || '');
+            runHoldingsParse();
+          };
+          reader.readAsText(file);
+        }
+      });
+      document.getElementById('hi-toggle-all-btn').addEventListener('click', () => {
+        const allSelected = hiParsedItems.every(it => it.selected);
+        hiParsedItems.forEach(it => { it.selected = !allSelected; });
+        renderHoldingsImportPreview();
+      });
+      document.getElementById('hi-confirm-btn').addEventListener('click', () => {
+        const chosen = hiParsedItems.filter(it => it.selected);
+        if (!chosen.length) return showToast('Select at least 1 holding');
+        let added = 0, updated = 0;
+        const stamp = Date.now();
+        chosen.forEach((it, i) => {
+          const invested = sanitizeAmount(it.invested);
+          const currentValue = sanitizeAmount(it.currentValue);
+          if (!invested && !currentValue) return;
+          const existing = it.matchId ? wealthData.holdings.find(h => h.id === it.matchId) : null;
+          if (existing) {
+            existing.invested = invested;
+            existing.currentValue = currentValue;
+            existing.assetClass = HOLDING_ASSET_CLASSES.includes(it.assetClass) ? it.assetClass : existing.assetClass;
+            if (it.note) existing.note = sanitizeText(it.note, 60);
+            updated += 1;
+          } else if (wealthData.holdings.length < 500) {
+            wealthData.holdings.push({
+              id: `h_imp_${stamp}_${i}`,
+              name: sanitizeText(it.name, 40),
+              assetClass: HOLDING_ASSET_CLASSES.includes(it.assetClass) ? it.assetClass : 'Equity',
+              invested,
+              currentValue,
+              note: sanitizeText(it.note, 60)
+            });
+            added += 1;
+          }
+        });
+        haptic();
+        saveWealthData();
+        closeHoldingsImportSheet();
+        renderAll();
+        const parts = [];
+        if (added > 0) parts.push(`${added} added`);
+        if (updated > 0) parts.push(`${updated} updated`);
+        showToast(`Holdings synced (${parts.join(', ')})!`);
       });
 
       // Holding sheet
