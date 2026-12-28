@@ -68,3 +68,23 @@
 - **Preview & Import invariants:**
   - Enforces positive sanitized `Math.abs` amounts inside `buildParsedStmtEntry()` and `stmt-confirm-import-btn`, logs skipped date-prefixed rows via `console.warn('[KaasuFlow Import Skipped]', ...)`, displays `X Debit · Y Credit` (and duplicate/skipped counts) in `#stmt-dup-note`, resets incompatible Home filters on import, and shows debit+credit totals in the import toast.
   - Kept 100% offline with zero SMS code re-added, release version unchanged (`v1.0.19` / `versionCode: 20`).
+
+## 7-Column Bank PDF Fix & In-App Import Diagnostics
+- **Merged Header Splitting (`splitMergedHeaderItems`):** Splits PDF `textItem` strings containing multiple merged column headers (e.g. `"Withdrawal Amt. Deposit Amt. Closing Balance"` or `"Date Narration Chq./Ref.No."`) into proportional virtual X-subitems across 1-row and 2-row split headers, explicitly ignoring `valDate` and `ref` (`Chq./Ref.No.`) columns so they never steal debit values or pollute narrations.
+- **Right-Edge Numeric Column Clustering (`learnNumericColumnClusters`):** First-pass histogram clusters actual monetary token right-edges (`x + w` within ~12 pt tolerance) across statement rows and snaps `Withdrawal`, `Deposit`, `Amount`, and `Closing Balance` anchors directly to the learned clusters—eliminating header-width drift for short right-aligned amounts (`2.00`, `40.00`, `120.00`).
+- **Running-Balance Delta Verification & Recovery (`resolveTypesWithRunningBalance`):** Walks rows chronologically (`asc` or `desc`), verifies/flips mis-columned debits/credits when closing balance delta matches exactly (e.g. balance drops ₹2 → forces `expense` even if ₹2 drifted near Deposit), and recovers missing debit/credit amounts from `Math.abs(delta)` when a valid date + narration + closing balance row had its amount dropped.
+- **PDF.js space-split matching tolerance:** `matchesKeyword` compacts distinctive Tier-A keywords (`>= 8` chars) so minor PDF.js splits (`"GOOGLE P LAY"`, `"U TIB0000100"`) still categorize cleanly.
+- **In-App Skipped Rows Diagnostics Panel:** Made `X skipped` in `#stmt-dup-note` a clickable link opening an inline diagnostics box (`#stmt-debug-box`) showing detected column X-coordinates, learned clusters, row order (`asc/desc`), up to 10 sample skipped rows with exact reasons, and a **`Copy Debug`** button (uses `AndroidBridge.shareText` or clipboard). Also displays an amber warning banner whenever `0 debits` and `> 5 skipped` rows occur.
+
+## Offline Fingerprint / Biometric Lock ("PIN or Fingerprint")
+- **Android Native Bridge (`AndroidManifest.xml`, `MainActivity.java`):**
+  - Added `USE_BIOMETRIC` and `USE_FINGERPRINT` permissions.
+  - Because this project uses a lean zero-Gradle pure SDK build (`MainActivity extends Activity`), integrated the official built-in Android platform **`android.hardware.biometric.BiometricPrompt`** (API 28+) / **`BiometricManager`** (API 29+) with `BIOMETRIC_STRONG | BIOMETRIC_WEAK` and `"Use PIN"` negative button (no external Gradle/AndroidX bloat).
+  - Exposed `isBiometricAvailable()` (`'available' | 'none_enrolled' | 'unavailable'`) and `promptBiometric(title, subtitle)` on `window.AndroidBridge`, reporting safely via `JSONObject.quote(...)` to `window.onBiometricResult(success, errMsg)`.
+  - Guarded `onPause()` with `biometricActive` so the system biometric dialog does not trigger background re-locking.
+- **App Lock UI & State (`index.html`):**
+  - Extended `loadAppLockCfg()` / `saveAppLockCfg()` with `biometricEnabled` (default `false`; disabling App Lock PIN also resets `biometricEnabled = false`; changing PIN preserves it).
+  - Added **Settings → Fingerprint Unlock** row (`#lock-bio-row`) with dynamic hardware/enrollment status; toggling ON triggers a live fingerprint confirmation prompt before persisting.
+  - Added sleek `"or"` divider + glossy **`Use Fingerprint`** pill button (`#lock-bio-btn`) below `.lock-pad` on `#app-lock-overlay`, dynamic `#lock-sub-msg` (`Use fingerprint or enter your 4-digit PIN`), single auto-prompt (~220 ms) on lock open (`autoBioTriggered` guard), and a `1200ms` post-prompt cooldown (`bioCooldownUntil`) preventing pause/resume re-lock loops.
+  - Kept `<head>` early lock check intact and 100% offline with zero WebAuthn dependency.
+

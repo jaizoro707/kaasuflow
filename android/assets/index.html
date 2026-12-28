@@ -1496,6 +1496,75 @@
       font-size: 12.5px;
       font-weight: 700;
     }
+    .stmt-skip-link {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: var(--expense);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .stmt-warn-banner {
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--expense-soft);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: var(--expense);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .stmt-debug-box {
+      margin: 0 0 8px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--surface-input);
+      border: 1px solid var(--glass-border-subtle);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .stmt-debug-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .stmt-debug-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .stmt-debug-list {
+      max-height: 130px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stmt-debug-row {
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--surface-row);
+      border: 1px solid var(--glass-border-subtle);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .stmt-debug-reason {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--expense);
+      margin-right: 4px;
+    }
     .stmt-preview-list {
       display: flex;
       flex-direction: column;
@@ -2903,6 +2972,57 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+    }
+    .lock-bio-wrap {
+      display: none;
+      margin-top: 14px;
+    }
+    .lock-bio-wrap.show {
+      display: block;
+    }
+    .lock-bio-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+    .lock-bio-divider::before,
+    .lock-bio-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+    .lock-bio-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--gloss-btn-secondary);
+      box-shadow: var(--glass-highlight);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), border-color 0.2s ease;
+    }
+    .lock-bio-btn:active {
+      transform: scale(0.97);
+    }
+    .lock-bio-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: var(--accent, var(--text-primary));
+      flex-shrink: 0;
     }
     .lock-key {
       height: 56px;
@@ -4368,6 +4488,16 @@
               <button class="btn btn-danger btn-sm" id="lock-disable-btn" type="button" style="display:none;">Off</button>
             </div>
           </div>
+          <div class="setting-row" id="lock-bio-row" style="display:none;">
+            <div>
+              <div class="setting-title">Fingerprint Unlock</div>
+              <div class="setting-desc" id="lock-bio-desc">Use fingerprint or PIN to unlock</div>
+            </div>
+            <label class="mini-switch" aria-label="Fingerprint Unlock">
+              <input type="checkbox" id="lock-bio-toggle" />
+              <span class="mini-switch-slider"></span>
+            </label>
+          </div>
           <div class="setting-row" id="lock-autolock-row" style="display:none;">
             <div>
               <div class="setting-title">Auto-Lock on Background</div>
@@ -4685,6 +4815,17 @@
           <button class="budget-reset-link" id="stmt-back-btn" type="button">Edit Input</button>
         </div>
 
+        <div class="stmt-warn-banner" id="stmt-warn-banner" style="display:none;"></div>
+
+        <div class="stmt-debug-box" id="stmt-debug-box" style="display:none;">
+          <div class="stmt-debug-head">
+            <span>Import Diagnostics</span>
+            <button class="btn btn-secondary btn-sm" id="stmt-copy-debug-btn" type="button" style="padding:4px 9px; font-size:10.5px;">Copy Debug</button>
+          </div>
+          <div class="stmt-debug-meta" id="stmt-debug-meta"></div>
+          <div class="stmt-debug-list" id="stmt-debug-list"></div>
+        </div>
+
         <div class="stmt-filter-row" id="stmt-filter-row">
           <button class="stmt-filter-chip active" data-sfilter="all" type="button">All</button>
           <button class="stmt-filter-chip" data-sfilter="review" type="button">Other / Check</button>
@@ -4921,6 +5062,23 @@
         <button class="lock-key ghost" id="lock-clear-btn" type="button">Clear</button>
         <button class="lock-key" data-digit="0" type="button">0</button>
         <button class="lock-key ghost" id="lock-back-btn" type="button" aria-label="Backspace">⌫</button>
+      </div>
+      <div class="lock-bio-wrap" id="lock-bio-wrap">
+        <div class="lock-bio-divider">or</div>
+        <button class="lock-bio-btn" id="lock-bio-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+            <path d="M2 12a10 10 0 0 1 18-6" />
+            <path d="M2 16h.01" />
+            <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+            <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+          </svg>
+          <span>Use Fingerprint</span>
+        </button>
       </div>
     </div>
   </div>
@@ -5563,6 +5721,7 @@
       let stmtParsedItems = [];
       let stmtPreviewFilter = 'all';
       let stmtSkippedCount = 0;
+      let lastImportDebug = { mode: '', headerInfo: '', rowOrder: '', clusters: [], skippedCount: 0, skippedSamples: [] };
       let pendingPdfBuffer = null;
       let pdfJsLoadPromise = null;
       let hiSelectedBroker = 'Auto';
@@ -6805,13 +6964,94 @@
         return `${Date.now().toString(16)}_${Math.random().toString(16).slice(2, 10)}`;
       }
 
+      let isBiometricPromptActive = false;
+      let bioCooldownUntil = 0;
+      let bioSetupMode = false;
+      let autoBioTriggered = false;
+      let bioAutoTimer = null;
+
+      function getBiometricStatus() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.isBiometricAvailable === 'function') {
+            const st = String(window.AndroidBridge.isBiometricAvailable() || '').trim();
+            if (st === 'available' || st === 'none_enrolled') return st;
+          }
+        } catch (e) {}
+        return 'unavailable';
+      }
+
+      function isBioAvailable() {
+        return getBiometricStatus() === 'available';
+      }
+
+      function triggerBiometricPrompt(isSetup) {
+        if (!isBioAvailable()) return false;
+        if (isBiometricPromptActive) return false;
+        if (!window.AndroidBridge || typeof window.AndroidBridge.promptBiometric !== 'function') return false;
+        bioSetupMode = Boolean(isSetup);
+        isBiometricPromptActive = true;
+        try {
+          window.AndroidBridge.promptBiometric(
+            isSetup ? 'Confirm Fingerprint' : 'Unlock Kaasu Flow',
+            isSetup ? 'Verify fingerprint to enable unlock' : 'Scan fingerprint or tap Use PIN'
+          );
+          return true;
+        } catch (e) {
+          isBiometricPromptActive = false;
+          bioSetupMode = false;
+          return false;
+        }
+      }
+
+      window.onBiometricResult = function (success, errMsg) {
+        const wasSetup = bioSetupMode;
+        bioSetupMode = false;
+        isBiometricPromptActive = false;
+        bioCooldownUntil = Date.now() + 1200;
+        const msg = String(errMsg || '').trim();
+
+        if (wasSetup) {
+          if (success) {
+            appLockCfg.biometricEnabled = true;
+            saveAppLockCfg();
+            haptic();
+            renderLockSettings();
+            showToast('Fingerprint Unlock enabled');
+          } else {
+            appLockCfg.biometricEnabled = false;
+            saveAppLockCfg();
+            renderLockSettings();
+            if (msg && !/^(use pin|cancel|canceled|cancelled|user canceled)/i.test(msg)) {
+              showToast(msg);
+            }
+          }
+          return;
+        }
+
+        if (success && isAppLocked) {
+          haptic();
+          unlockApp();
+          showToast('Unlocked');
+        } else if (isAppLocked) {
+          // Stay cleanly on lock screen so user can enter PIN or tap Use Fingerprint again
+          const sub = document.getElementById('lock-sub-msg');
+          if (sub && msg && !/^(use pin|cancel|canceled|cancelled|user canceled)/i.test(msg)) {
+            sub.textContent = msg;
+            setTimeout(() => { if (isAppLocked) updateLockoutUI(); }, 1800);
+          } else {
+            updateLockoutUI();
+          }
+        }
+      };
+
       function loadAppLockCfg() {
-        const def = { enabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
+        const def = { enabled: false, biometricEnabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
         try {
           const parsed = JSON.parse(localStorage.getItem(APP_LOCK_KEY) || 'null');
           if (!parsed || typeof parsed !== 'object') return def;
           return {
             enabled: Boolean(parsed.enabled && parsed.salt && parsed.hash),
+            biometricEnabled: Boolean(parsed.enabled && parsed.biometricEnabled),
             salt: String(parsed.salt || '').slice(0, 64),
             hash: String(parsed.hash || '').slice(0, 64),
             autoLock: parsed.autoLock !== false,
@@ -6858,15 +7098,19 @@
               appLockCfg.lockoutUntil = 0;
               appLockCfg.fails = 0;
               saveAppLockCfg();
-              if (sub) sub.textContent = 'Enter your 4-digit PIN';
+              if (sub) sub.textContent = (appLockCfg.biometricEnabled && isBioAvailable()) ? 'Use fingerprint or enter your 4-digit PIN' : 'Enter your 4-digit PIN';
               keys.forEach(k => { k.disabled = false; });
             } else if (sub) {
               sub.textContent = `Too many attempts · try in ${left}s`;
             }
           }, 500);
         } else {
-          if (sub) sub.textContent = 'Enter your 4-digit PIN';
+          if (sub) sub.textContent = (appLockCfg.biometricEnabled && isBioAvailable()) ? 'Use fingerprint or enter your 4-digit PIN' : 'Enter your 4-digit PIN';
           keys.forEach(k => { k.disabled = false; });
+        }
+        const bioWrap = document.getElementById('lock-bio-wrap');
+        if (bioWrap) {
+          bioWrap.classList.toggle('show', Boolean(appLockCfg.enabled && appLockCfg.biometricEnabled && isBioAvailable() && remaining <= 0));
         }
       }
 
@@ -6874,6 +7118,8 @@
         if (!appLockCfg.enabled) return;
         isAppLocked = true;
         lockBuffer = '';
+        autoBioTriggered = false;
+        clearTimeout(bioAutoTimer);
         document.documentElement.classList.add('app-locked');
         const ov = document.getElementById('app-lock-overlay');
         if (ov) ov.classList.add('open');
@@ -6881,10 +7127,21 @@
         if (shell) shell.setAttribute('aria-hidden', 'true');
         renderLockDots(false);
         updateLockoutUI();
+        // Auto-prompt fingerprint once when lock screen opens (guard prevents loops)
+        if (appLockCfg.biometricEnabled && isBioAvailable() && Date.now() >= appLockCfg.lockoutUntil && !autoBioTriggered) {
+          autoBioTriggered = true;
+          bioAutoTimer = setTimeout(() => {
+            if (isAppLocked && appLockCfg.biometricEnabled && !isBiometricPromptActive) {
+              triggerBiometricPrompt(false);
+            }
+          }, 220);
+        }
       }
 
       function unlockApp() {
         isAppLocked = false;
+        autoBioTriggered = false;
+        clearTimeout(bioAutoTimer);
         lockBuffer = '';
         appLockCfg.fails = 0;
         appLockCfg.lockoutUntil = 0;
@@ -6942,15 +7199,34 @@
         const setupBtn = document.getElementById('lock-setup-btn');
         const changeBtn = document.getElementById('lock-change-btn');
         const disableBtn = document.getElementById('lock-disable-btn');
+        const bioRow = document.getElementById('lock-bio-row');
+        const bioDesc = document.getElementById('lock-bio-desc');
+        const bioChk = document.getElementById('lock-bio-toggle');
         const autoRow = document.getElementById('lock-autolock-row');
         const nowRow = document.getElementById('lock-now-row');
         const autoChk = document.getElementById('lock-auto-toggle');
         if (!desc) return;
         const on = appLockCfg.enabled;
-        desc.textContent = on ? 'Active · 4-digit offline PIN' : 'Off · protect balances offline';
+        const bioStatus = getBiometricStatus();
+        const bioReady = bioStatus === 'available';
+        desc.textContent = on
+          ? ((appLockCfg.biometricEnabled && bioReady) ? 'Active · PIN + Fingerprint' : 'Active · 4-digit offline PIN')
+          : 'Off · protect balances offline';
         setupBtn.style.display = on ? 'none' : 'inline-flex';
         changeBtn.style.display = on ? 'inline-flex' : 'none';
         disableBtn.style.display = on ? 'inline-flex' : 'none';
+        if (bioRow) bioRow.style.display = on ? 'flex' : 'none';
+        if (bioDesc) {
+          bioDesc.textContent = bioReady
+            ? 'Use fingerprint or PIN to unlock'
+            : (bioStatus === 'none_enrolled'
+              ? 'Enroll a fingerprint in phone Settings first'
+              : 'Only available in Android app / supported device');
+        }
+        if (bioChk) {
+          bioChk.disabled = !bioReady;
+          bioChk.checked = Boolean(on && appLockCfg.biometricEnabled && bioReady);
+        }
         autoRow.style.display = on ? 'flex' : 'none';
         nowRow.style.display = on ? 'flex' : 'none';
         if (autoChk) autoChk.checked = appLockCfg.autoLock !== false;
@@ -9705,8 +9981,12 @@
           const norm = preNormHaystack !== undefined ? preNormHaystack : normalizeMatchCopy(hay);
           const normKw = normalizeMatchCopy(kw);
           if (normKw && norm.includes(normKw)) return true;
-          const compactKw = kw.replace(/[\s\-]+/g, '');
-          if (compactKw.length >= 9 && hay.replace(/[\s\-_\/]+/g, '').includes(compactKw)) return true;
+        }
+        // Tolerate tiny PDF.js space splits (e.g. "GOOGLE P LAY" / "U TIB0000100") for distinctive long keywords
+        const compactKw = kw.replace(/[\s\-]+/g, '');
+        if (compactKw.length >= 8) {
+          const compactHay = hay.replace(/[\s\-_\/]+/g, '');
+          if (compactHay.includes(compactKw)) return true;
         }
         return false;
       }
@@ -10010,7 +10290,7 @@
         return parseSignedAmount(raw).value;
       }
 
-      function resolveTypesWithRunningBalance(rows) {
+      function resolveTypesWithRunningBalance(rows, forceVerifyFlip) {
         if (!Array.isArray(rows) || rows.length < 2) return rows;
         const balRows = rows.filter(r => Number.isFinite(r.bal));
         if (balRows.length < 2) return rows;
@@ -10020,48 +10300,57 @@
         for (let i = 1; i < rows.length; i++) {
           const prev = rows[i - 1], cur = rows[i];
           if (!Number.isFinite(prev.bal) || !Number.isFinite(cur.bal)) continue;
-          const dFwd = cur.bal - prev.bal;
-          if (Math.abs(Math.abs(dFwd) - cur.amount) <= Math.max(2, cur.amount * 0.02)) ascMatches += 1;
-          const dRev = prev.bal - cur.bal;
-          if (Math.abs(Math.abs(dRev) - prev.amount) <= Math.max(2, prev.amount * 0.02)) descMatches += 1;
+          const curAmt = Number(cur.amount) || 0;
+          const prevAmt = Number(prev.amount) || 0;
+          if (curAmt > 0 && Math.abs(Math.abs(cur.bal - prev.bal) - curAmt) <= Math.max(0.05, curAmt * 0.02)) ascMatches += 1;
+          if (prevAmt > 0 && Math.abs(Math.abs(prev.bal - cur.bal) - prevAmt) <= Math.max(0.05, prevAmt * 0.02)) descMatches += 1;
         }
         const firstDate = rows[0].date || '';
         const lastDate = rows[rows.length - 1].date || '';
         const isDesc = descMatches > ascMatches || (descMatches === ascMatches && firstDate > lastDate);
+        rows._order = isDesc ? 'desc' : 'asc';
 
-        if (isDesc) {
-          let prevBal = NaN;
-          for (let i = rows.length - 1; i >= 0; i--) {
-            const r = rows[i];
-            if (!r.typeExplicit && Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
-              const delta = r.bal - prevBal;
-              if (Math.abs(Math.abs(delta) - r.amount) <= Math.max(2, r.amount * 0.02)) {
-                r.type = delta >= 0 ? 'income' : 'expense';
+        const walk = isDesc
+          ? Array.from({ length: rows.length }, (_, k) => rows.length - 1 - k)
+          : Array.from({ length: rows.length }, (_, k) => k);
+
+        let prevBal = NaN;
+        for (let step = 0; step < walk.length; step++) {
+          const r = rows[walk[step]];
+          if (Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
+            const delta = Math.round((r.bal - prevBal) * 100) / 100;
+            const absDelta = Math.abs(delta);
+            // Case 1: missing amount but valid consecutive closing balance -> recover debit/credit from delta!
+            if ((!Number.isFinite(r.amount) || r.amount <= 0) && absDelta >= 0.01 && absDelta <= MAX_AMOUNT && r.rawDesc && r.rawDesc.length >= 2) {
+              r.amount = absDelta;
+              r.type = delta < 0 ? 'expense' : 'income';
+              r.typeExplicit = true;
+              r.recoveredByBal = true;
+            } else if (Number.isFinite(r.amount) && r.amount > 0 && Math.abs(absDelta - r.amount) <= Math.max(0.05, r.amount * 0.001)) {
+              // Case 2: exact balance delta confirms direction (flips mis-columned debits like +₹2 when balance dropped ₹2!)
+              if (forceVerifyFlip || !r.typeExplicit) {
+                r.type = delta < 0 ? 'expense' : 'income';
                 r.typeExplicit = true;
               }
+            } else if (!r.typeExplicit && absDelta >= 0.01 && Math.abs(absDelta - r.amount) <= Math.max(2, r.amount * 0.02)) {
+              r.type = delta < 0 ? 'expense' : 'income';
+              r.typeExplicit = true;
             }
-            if (Number.isFinite(r.bal)) prevBal = r.bal;
           }
-        } else {
-          let prevBal = NaN;
-          for (let i = 0; i < rows.length; i++) {
-            const r = rows[i];
-            if (!r.typeExplicit && Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
-              const delta = r.bal - prevBal;
-              if (Math.abs(Math.abs(delta) - r.amount) <= Math.max(2, r.amount * 0.02)) {
-                r.type = delta >= 0 ? 'income' : 'expense';
-                r.typeExplicit = true;
-              }
-            }
-            if (Number.isFinite(r.bal)) prevBal = r.bal;
-          }
+          if (Number.isFinite(r.bal)) prevBal = r.bal;
         }
         return rows;
       }
 
-      function logSkippedImportRow(reason, rawInfo) {
+      function logSkippedImportRow(reason, rawInfo, debugBucket) {
         try {
           console.warn('[KaasuFlow Import Skipped]', reason, rawInfo);
+          if (debugBucket && debugBucket.length < 10) {
+            const rawStr = typeof rawInfo === 'string'
+              ? rawInfo
+              : (rawInfo && (rawInfo.line || rawInfo.raw || rawInfo.desc || JSON.stringify(rawInfo)));
+            debugBucket.push({ reason: String(reason || 'skipped'), text: String(rawStr || '').replace(/\s+/g, ' ').trim().slice(0, 140) });
+          }
         } catch (e) {}
       }
 
@@ -10273,6 +10562,7 @@
         if (!text) return [];
         const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
         const candidates = [];
+        const skippedSamples = [];
         let skipped = 0;
 
         // Detect delimiter across lines
@@ -10362,7 +10652,7 @@
             }
             if (!Number.isFinite(amount) || amount <= 0) {
               skipped += 1;
-              logSkippedImportRow('csv-no-amount', lines[i]);
+              logSkippedImportRow('no amount', lines[i], skippedSamples);
               continue;
             }
 
@@ -10427,7 +10717,7 @@
 
             if (!matched) {
               skipped += 1;
-              logSkippedImportRow('csv-headerless-no-amount', line);
+              logSkippedImportRow('no amount', line, skippedSamples);
             }
           });
         }
@@ -10445,6 +10735,14 @@
         });
 
         stmtSkippedCount = skipped;
+        lastImportDebug = {
+          mode: 'csv',
+          headerInfo: cols ? `date:${cols.dateCol} · desc:${cols.descCol} · dr:${cols.debitCol} · cr:${cols.creditCol} · amt:${cols.amtCol} · type:${cols.typeCol} · bal:${cols.balCol}` : 'headerless',
+          rowOrder: candidates._order || 'auto',
+          clusters: [],
+          skippedCount: skipped,
+          skippedSamples
+        };
         // Sort newest date first
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
@@ -10545,45 +10843,73 @@
         return /^(page\s+\d+\s*(of|\/)\s*\d+|opening\s+balance|closing\s+balance|statement\s+(summary|period|of\s+account)|account\s+(no|number|holder|summary)|generated\s+on|branch\s+code|ifsc|micr|ckyc|registered\s+office|this\s+is\s+a\s+computer|note\s*:|brought\s+forward|carried\s+forward|b\/f|c\/f)/i.test(line.trim());
       }
 
-      function detectPdfHeader(items) {
-        if (!items || items.length < 3) return null;
-        const found = [];
-        let hasDate = false, hasVal = false, hasDesc = false;
-        const seenKeys = new Set();
-        for (let j = 0; j < items.length; j++) {
-          const it = items[j];
-          const txt = it.str.toLowerCase().replace(/[^a-z0-9\s\/\.]/g, ' ').replace(/\s+/g, ' ').trim();
-          const left = it.x;
-          const right = it.x + it.w;
-          const center = it.x + it.w / 2;
-          let key = null;
-          if (!seenKeys.has('date') && /\b(txn\s*date|transaction\s*date|tran\s*date|date|dt)\b/.test(txt) && !/statement\s*date|due\s*date|print\s*date|value\s*dt|value\s*date/.test(txt)) {
-            key = 'date'; hasDate = true;
-          } else if (!seenKeys.has('valDate') && /\b(value\s*date|value\s*dt|val\s*date)\b/.test(txt)) {
-            key = 'valDate';
-          } else if (!seenKeys.has('desc') && /narration|particular|description|details|remarks|merchant|transaction\s*desc/.test(txt)) {
-            key = 'desc'; hasDesc = true;
-          } else if (!seenKeys.has('ref') && /\b(chq|cheque|ref\s*\.?\s*no|utr|reference)\b/.test(txt)) {
-            key = 'ref';
-          } else if (!seenKeys.has('type') && /\b(dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\s*type|transaction\s*type|type)\b/.test(txt)) {
-            key = 'type';
-          } else if (!seenKeys.has('debit') && /withdrawal|withdraw|debit|money\s*out|\bdr\s*amt\b|^dr$/.test(txt) && !/credit|\bcr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) {
-            key = 'debit'; hasVal = true;
-          } else if (!seenKeys.has('credit') && /deposit|credit|money\s*in|\bcr\s*amt\b|^cr$/.test(txt) && !/debit|\bdr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) {
-            key = 'credit'; hasVal = true;
-          } else if (!seenKeys.has('bal') && /\b(balance|closing\s*bal|running\s*bal|avl\s*bal|bal)\b/.test(txt)) {
-            key = 'bal';
-          } else if (!seenKeys.has('amt') && /\b(amount|amt|txn\s*amt)\b/.test(txt)) {
-            key = 'amt'; hasVal = true;
+      // Split any single PDF textItem that merges multiple header columns
+      // (e.g. "Withdrawal Amt. Deposit Amt. Closing Balance" or "Date Narration Chq./Ref.No.")
+      const HDR_TOKEN_SPECS = [
+        { key: 'valDate', re: /\b(?:value\s*date|value\s*dt\.?|val\s*date|val\s*dt\.?)\b/gi },
+        { key: 'date',    re: /\b(?:txn\.?\s*date|transaction\s*date|tran\.?\s*date|posting\s*date|post\s*date|date|dt\.?)\b/gi },
+        { key: 'ref',     re: /\b(?:chq\.?\s*\/?\s*ref\.?\s*no\.?|cheque\s*\/?\s*ref\.?\s*(?:no\.?)?|chq\.?\s*(?:no\.?)?|cheque(?:\s*no\.?)?|ref\.?\s*no\.?|reference(?:\s*no\.?)?|utr(?:\s*no\.?)?)\b/gi },
+        { key: 'desc',    re: /\b(?:transaction\s*(?:details|desc(?:ription)?|remarks|particulars)|narration|particulars?|description|details|remarks?|merchant|payee)\b/gi },
+        { key: 'type',    re: /\b(?:dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\.?\s*type|transaction\s*type|type)\b/gi },
+        { key: 'debit',   re: /\b(?:withdrawal\s*amt\.?|withdrawals?|withdrawal\s*amount|debit\s*amt\.?|debit\s*amount|debits?|dr\.?\s*amt\.?|dr\.?\s*amount|money\s*out|outflow|wdl\.?|dr)\b/gi },
+        { key: 'credit',  re: /\b(?:deposit\s*amt\.?|deposits?|deposit\s*amount|credit\s*amt\.?|credit\s*amount|credits?|cr\.?\s*amt\.?|cr\.?\s*amount|money\s*in|inflow|cr)\b/gi },
+        { key: 'bal',     re: /\b(?:closing\s*balance|closing\s*bal\.?|running\s*balance|running\s*bal\.?|available\s*balance|avl\.?\s*bal\.?|balance|bal\.?)\b/gi },
+        { key: 'amt',     re: /\b(?:transaction\s*amount|txn\.?\s*amt\.?|amount|amt\.?|value)\b/gi }
+      ];
+
+      function splitMergedHeaderItems(items) {
+        const out = [];
+        for (let i = 0; i < (items || []).length; i++) {
+          const it = items[i];
+          const str = String(it.str || '');
+          const len = str.length;
+          if (!len) continue;
+          const totalW = Math.max(Number(it.w) || 0, len * 4.5);
+          // Skip obvious non-header noise strings
+          if (/\d{4,}|statement\s+date|print\s+date|due\s+date/i.test(str)) {
+            out.push(it);
+            continue;
           }
-          if (key) {
-            seenKeys.add(key);
-            found.push({ key, left, right, center });
+          const matches = [];
+          const claimed = [];
+          const overlaps = (s, e) => claimed.some(([cs, ce]) => s < ce && e > cs);
+          for (let k = 0; k < HDR_TOKEN_SPECS.length; k++) {
+            const spec = HDR_TOKEN_SPECS[k];
+            spec.re.lastIndex = 0;
+            let m;
+            while ((m = spec.re.exec(str)) !== null) {
+              const s = m.index;
+              const e = s + m[0].length;
+              if (overlaps(s, e)) continue;
+              // Guard against "statement date", "due date", "print date", "value" inside "value date"
+              const pre = str.slice(Math.max(0, s - 12), s).toLowerCase();
+              const post = str.slice(e, e + 10).toLowerCase();
+              if (spec.key === 'date' && /(statement|due|print|generated|from|to|value|val)\s+$/.test(pre)) continue;
+              if (spec.key === 'amt' && /^value$/i.test(m[0]) && /^\s*(dt|date)\b/.test(post)) continue;
+              if (spec.key === 'debit' && /credit\s*\/?\s*$/.test(pre)) continue;
+              if (spec.key === 'credit' && /debit\s*\/?\s*$/.test(pre)) continue;
+              claimed.push([s, e]);
+              matches.push({ key: spec.key, start: s, end: e, text: m[0] });
+            }
+          }
+          if (matches.length >= 2) {
+            matches.sort((a, b) => a.start - b.start);
+            matches.forEach(m => {
+              const subX = it.x + (m.start / len) * totalW;
+              const subW = Math.max(8, ((m.end - m.start) / len) * totalW);
+              out.push({ str: m.text, x: subX, y: it.y || 0, w: subW, _hdrKey: m.key });
+            });
+          } else if (matches.length === 1) {
+            out.push({ str: it.str, x: it.x, y: it.y || 0, w: Number(it.w) || totalW, _hdrKey: matches[0].key });
+          } else {
+            out.push(it);
           }
         }
-        if (!hasDate || !hasVal) return null;
+        return out;
+      }
+
+      function rebuildPdfHeaderIntervals(found) {
         found.sort((a, b) => a.left - b.left);
-        // Build clean horizontal column intervals using midpoints between adjacent sorted columns
         const intervals = found.map((c, idx) => {
           const prev = found[idx - 1];
           const next = found[idx + 1];
@@ -10594,46 +10920,217 @@
           const hi = next
             ? (c.right < next.left ? (c.right + next.left) / 2 : (c.center + next.center) / 2)
             : Infinity;
-          return { key: c.key, left: c.left, right: c.right, center: c.center, lo, hi, isNumeric };
+          return {
+            key: c.key,
+            left: c.left,
+            right: c.right,
+            center: c.center,
+            learnedRight: c.learnedRight !== undefined ? c.learnedRight : c.right,
+            lo,
+            hi,
+            isNumeric
+          };
         });
+        return intervals;
+      }
+
+      function detectPdfHeader(items) {
+        if (!items || items.length < 1) return null;
+        const expanded = splitMergedHeaderItems(items);
+        if (expanded.length < 3) return null;
+        const found = [];
+        let hasDate = false, hasVal = false, hasDesc = false;
+        const seenKeys = new Set();
+        for (let j = 0; j < expanded.length; j++) {
+          const it = expanded[j];
+          const txt = String(it.str || '').toLowerCase().replace(/[^a-z0-9\s\/\.]/g, ' ').replace(/\s+/g, ' ').trim();
+          const left = it.x;
+          const right = it.x + Math.max(Number(it.w) || 0, 8);
+          const center = (left + right) / 2;
+          let key = it._hdrKey || null;
+          if (!key) {
+            if (/\b(value\s*date|value\s*dt|val\s*date)\b/.test(txt)) key = 'valDate';
+            else if (/\b(txn\s*date|transaction\s*date|tran\s*date|posting\s*date|date|dt)\b/.test(txt) && !/statement\s*date|due\s*date|print\s*date/.test(txt)) key = 'date';
+            else if (/narration|particular|description|details|remarks|merchant|transaction\s*desc/.test(txt)) key = 'desc';
+            else if (/\b(chq|cheque|ref\s*\.?\s*no|utr|reference)\b/.test(txt)) key = 'ref';
+            else if (/\b(dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\s*type|transaction\s*type|type)\b/.test(txt)) key = 'type';
+            else if (/withdrawal|withdraw|debit|money\s*out|outflow|\bdr\s*amt\b|^dr$/.test(txt) && !/credit|\bcr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) key = 'debit';
+            else if (/deposit|credit|money\s*in|inflow|\bcr\s*amt\b|^cr$/.test(txt) && !/debit|\bdr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) key = 'credit';
+            else if (/\b(closing\s*bal|running\s*bal|available\s*bal|avl\s*bal|balance|bal)\b/.test(txt)) key = 'bal';
+            else if (/\b(transaction\s*amount|txn\s*amt|amount|amt)\b/.test(txt)) key = 'amt';
+          }
+          if (key && !seenKeys.has(key)) {
+            seenKeys.add(key);
+            if (key === 'date') hasDate = true;
+            if (key === 'desc') hasDesc = true;
+            if (key === 'debit' || key === 'credit' || key === 'amt') hasVal = true;
+            found.push({ key, left, right, center, learnedRight: right });
+          }
+        }
+        if (!hasDate || !hasVal) return null;
+        const intervals = rebuildPdfHeaderIntervals(found);
+        const getCol = k => found.find(c => c.key === k);
+        const dateCol = getCol('date') || found[0];
+        const refCol = getCol('ref');
+        const valDateCol = getCol('valDate');
+        const numCols = intervals.filter(c => c.isNumeric);
+        const numericMinX = numCols.length ? Math.min(...numCols.map(c => c.left)) : Infinity;
         return {
+          found,
           intervals,
+          numCols,
+          learnedClusters: [],
           hasDebit: seenKeys.has('debit'),
           hasCredit: seenKeys.has('credit'),
           hasAmt: seenKeys.has('amt'),
           hasBal: seenKeys.has('bal'),
           hasDesc,
-          typeX: seenKeys.has('type') ? found.find(c => c.key === 'type').left : -1,
-          debitX: seenKeys.has('debit') ? found.find(c => c.key === 'debit').left : -1,
-          creditX: seenKeys.has('credit') ? found.find(c => c.key === 'credit').left : -1,
-          amtX: seenKeys.has('amt') ? found.find(c => c.key === 'amt').left : -1,
-          balX: seenKeys.has('bal') ? found.find(c => c.key === 'bal').left : -1,
-          dateRight: (found.find(c => c.key === 'date') || found[0]).right + 28,
-          dateLeft: (found.find(c => c.key === 'date') || found[0]).left
+          dateX: Math.round(dateCol.left),
+          valDateX: valDateCol ? Math.round(valDateCol.left) : -1,
+          chqX: refCol ? Math.round(refCol.left) : -1,
+          typeX: seenKeys.has('type') ? Math.round(getCol('type').left) : -1,
+          debitX: seenKeys.has('debit') ? Math.round(getCol('debit').right) : -1,
+          creditX: seenKeys.has('credit') ? Math.round(getCol('credit').right) : -1,
+          amtX: seenKeys.has('amt') ? Math.round(getCol('amt').right) : -1,
+          balX: seenKeys.has('bal') ? Math.round(getCol('bal').right) : -1,
+          numericMinX,
+          dateRight: dateCol.right + 28,
+          dateLeft: dateCol.left
         };
+      }
+
+      // First-pass histogram clustering of numeric token right-edges (x + w)
+      // Eliminates drift when headers like "Withdrawal Amt." are wider/shifted relative to short right-aligned numbers (e.g. "2.00")
+      function learnNumericColumnClusters(allPageRows, hdr, startIdx) {
+        if (!hdr || !hdr.numCols || !hdr.numCols.length) return hdr;
+        const firstNumLeft = hdr.numericMinX;
+        const bandStart = firstNumLeft - 32;
+        const rights = [];
+        for (let i = startIdx; i < allPageRows.length; i++) {
+          const merged = mergeAdjacentNumericTokens(allPageRows[i].items);
+          for (let j = 0; j < merged.length; j++) {
+            const it = merged[j];
+            const s = normalizeAmountText(it.str);
+            if (!/\d/.test(s)) continue;
+            // Must look like a monetary amount (has decimal .XX, comma, currency, or sign; skip 10+ digit refs & dates)
+            if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(s)) continue;
+            const looksMoney = /^-?\s*(?:rs\.?|inr|₹|\$|€|£)?\s*(?:\d{1,3}(?:,\d{2,3})+|\d+)\.\d{2}\s*-?\s*(?:\)|dr|cr)?$/i.test(s.replace(/^\(\s*/, ''));
+            if (!looksMoney) continue;
+            if (it.x + it.w < bandStart) continue;
+            rights.push(it.x + it.w);
+          }
+        }
+        if (rights.length < 2) return hdr;
+        rights.sort((a, b) => a - b);
+        const clusters = [];
+        const tol = 12;
+        for (let i = 0; i < rights.length; i++) {
+          const r = rights[i];
+          const last = clusters[clusters.length - 1];
+          if (!last || Math.abs(r - last.right) > tol) {
+            clusters.push({ right: r, count: 1, sum: r });
+          } else {
+            last.count += 1;
+            last.sum += r;
+            last.right = last.sum / last.count;
+          }
+        }
+        const minHits = rights.length >= 6 ? 2 : 1;
+        const strong = clusters.filter(c => c.count >= minHits).sort((a, b) => a.right - b.right);
+        hdr.learnedClusters = strong.map(c => ({ right: Math.round(c.right * 10) / 10, count: c.count }));
+        const numFound = hdr.found.filter(c => c.key === 'debit' || c.key === 'credit' || c.key === 'amt' || c.key === 'bal').sort((a, b) => a.right - b.right);
+
+        if (strong.length === numFound.length) {
+          // Exact 1-to-1 snap of Withdrawal / Deposit / Closing Balance right-edge anchors!
+          for (let k = 0; k < numFound.length; k++) {
+            numFound[k].learnedRight = strong[k].right;
+          }
+        } else if (strong.length > 0) {
+          // Partial clusters (e.g. statement has withdrawals + balances only, zero deposits)
+          const usedCols = new Set();
+          // First anchor rightmost cluster to rightmost column if close (Closing Balance is almost always present)
+          if (hdr.hasBal && strong.length >= 1) {
+            const balCol = numFound[numFound.length - 1];
+            const lastCl = strong[strong.length - 1];
+            if (Math.abs(lastCl.right - balCol.right) <= 65) {
+              balCol.learnedRight = lastCl.right;
+              usedCols.add(balCol.key);
+            }
+          }
+          strong.forEach(cl => {
+            let bestCol = null;
+            let bestDist = Infinity;
+            numFound.forEach(col => {
+              if (usedCols.has(col.key)) return;
+              const d = Math.abs(cl.right - col.right);
+              if (d < bestDist && d <= 52) {
+                bestDist = d;
+                bestCol = col;
+              }
+            });
+            if (bestCol) {
+              bestCol.learnedRight = cl.right;
+              usedCols.add(bestCol.key);
+            }
+          });
+        }
+        hdr.intervals = rebuildPdfHeaderIntervals(hdr.found);
+        hdr.numCols = hdr.intervals.filter(c => c.isNumeric).sort((a, b) => a.learnedRight - b.learnedRight);
+        const getF = k => hdr.found.find(c => c.key === k);
+        if (hdr.hasDebit) hdr.debitX = Math.round(getF('debit').learnedRight);
+        if (hdr.hasCredit) hdr.creditX = Math.round(getF('credit').learnedRight);
+        if (hdr.hasAmt) hdr.amtX = Math.round(getF('amt').learnedRight);
+        if (hdr.hasBal) hdr.balX = Math.round(getF('bal').learnedRight);
+        return hdr;
       }
 
       function assignPdfCol(hdr, item) {
         const ivs = hdr.intervals;
         const left = item.x;
-        const right = item.x + item.w;
-        const center = item.x + item.w / 2;
-        // First match by horizontal interval (text uses left edge; numeric columns use right/center)
-        for (let k = 0; k < ivs.length; k++) {
-          const iv = ivs[k];
-          const probe = iv.isNumeric ? (right >= iv.lo && center <= iv.hi ? center : NaN) : left;
-          if (Number.isFinite(probe) && probe >= iv.lo && probe < iv.hi) {
-            return iv.key;
+        const right = item.x + Math.max(Number(item.w) || 0, 2);
+        const normStr = normalizeAmountText(item.str);
+        const isDateTok = /^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(normStr);
+        const isNumLike = /\d/.test(normStr) && !isDateTok && !/[a-z]{3,}/i.test(normStr.replace(/(?:rs\.?|inr|usd|eur|gbp|dr|cr|debit|credit)/gi, ''));
+        const isBareSignCur = /^(?:[-+]|₹|\$|€|£|rs\.?|inr)$/i.test(normStr);
+
+        // If token is numeric/sign/currency inside the numeric column zone, match by RIGHT EDGE (x + w)
+        // against learned right-edge anchors (immune to short right-aligned values like "2.00")
+        if ((isNumLike || isBareSignCur) && hdr.numCols && hdr.numCols.length && right >= hdr.numericMinX - 24) {
+          // Make sure a Chq./Ref.No. long integer sitting well left of debit isn't misread as debit
+          const refCol = ivs.find(c => c.key === 'ref');
+          const firstNum = hdr.numCols[0];
+          const midRefNum = refCol ? (refCol.right + firstNum.left) / 2 : -Infinity;
+          if (!refCol || left >= midRefNum || /\.\d{2}/.test(normStr)) {
+            let bestNum = firstNum;
+            let bestDist = Infinity;
+            for (let k = 0; k < hdr.numCols.length; k++) {
+              const nc = hdr.numCols[k];
+              const d = Math.abs(right - nc.learnedRight);
+              if (d < bestDist) { bestDist = d; bestNum = nc; }
+            }
+            // Only snap to numeric column if within reasonable right-edge proximity or clearly inside numeric zone
+            if (bestDist <= 68 || left >= firstNum.lo) {
+              return bestNum.key;
+            }
           }
         }
-        // Fallback: closest interval center
+
+        // Non-numeric text columns (date, valDate, desc, ref, type): match left-edge against intervals
+        for (let k = 0; k < ivs.length; k++) {
+          const iv = ivs[k];
+          if (iv.isNumeric) {
+            if (left >= iv.lo && left < iv.hi && (isNumLike || isBareSignCur)) return iv.key;
+            continue;
+          }
+          if (left >= iv.lo && left < iv.hi) return iv.key;
+        }
+
+        // Fallback: closest left-edge for text, closest learnedRight for numbers
         let best = ivs[0];
         let bestDist = Infinity;
         for (let k = 0; k < ivs.length; k++) {
           const iv = ivs[k];
-          const pt = iv.isNumeric ? right : left;
-          const ref = iv.isNumeric ? iv.right : iv.left;
-          const d = Math.abs(pt - ref);
+          const d = iv.isNumeric ? Math.abs(right - iv.learnedRight) : Math.abs(left - iv.left);
           if (d < bestDist) { bestDist = d; best = iv; }
         }
         return best.key;
@@ -10754,6 +11251,7 @@
 
       function parsePdfLinesFallback(allPageRows) {
         const candidates = [];
+        const skippedSamples = [];
         let skipped = 0;
         const dateStartRe = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4})(?:\s+|$)/i;
         const trailingAmtRe = /((?:\(\s*)?(?:[-+]\s*)?(?:(?:rs\.?|inr|₹|\$|€|£)\s*)?(?:[-+]\s*)?(?:[\d,]*\d\.\d{1,2}|\d{1,3}(?:,\d{2,3})+|\d+)(?:\s*[-+])?(?:\s*\))?\s*(?:dr|cr|debit|credit|d|c)?\s*)$/i;
@@ -10822,7 +11320,7 @@
               }
             } else {
               skipped += 1;
-              logSkippedImportRow('pdf-fallback-no-amount', { date: cur.date, line: combined });
+              logSkippedImportRow('no amount', `${cur.date} ${combined}`, skippedSamples);
             }
           }
           cur = null;
@@ -10848,7 +11346,7 @@
         }
         pushCur();
 
-        resolveTypesWithRunningBalance(candidates);
+        const order = resolveTypesWithRunningBalance(candidates);
         const results = [];
         candidates.forEach(c => {
           if (!c.typeExplicit && /salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
@@ -10856,9 +11354,20 @@
           }
           const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
           if (entry) results.push(entry);
-          else skipped += 1;
+          else {
+            skipped += 1;
+            logSkippedImportRow('amount=0', `${c.date} ${c.rawDesc}`, skippedSamples);
+          }
         });
         stmtSkippedCount = skipped;
+        lastImportDebug = {
+          mode: 'pdf-fallback',
+          headerInfo: 'no table header detected (structured fallback)',
+          rowOrder: (order && order._order) || 'auto',
+          clusters: [],
+          skippedCount: skipped,
+          skippedSamples
+        };
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
       }
@@ -10878,7 +11387,11 @@
           return parsePdfLinesFallback(allPageRows);
         }
 
+        // First-pass numeric right-edge histogram clustering to snap Withdrawal/Deposit/Balance anchors
+        learnNumericColumnClusters(allPageRows, hdr, hdrEndIdx + 1);
+
         const candidates = [];
+        const skippedSamples = [];
         let skipped = 0;
         let cur = null;
 
@@ -10924,7 +11437,7 @@
                 }
               }
             }
-            // Rescue tight-spacing PDF debit/signed number that landed inside desc when amount columns are empty
+            // Rescue tight-spacing PDF debit/signed number that landed inside desc or ref when amount cols are empty
             if (!Number.isFinite(amount)) {
               const rescued = extractTrailingSignedAmtFromDesc(rawDesc);
               if (rescued) {
@@ -10934,11 +11447,14 @@
                 if (rescued.cleanDesc.length >= 2) rawDesc = rescued.cleanDesc;
               }
             }
+            // Push even if amount is missing WHEN closing balance exists (delta recovery pass will fill it!)
             if (Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT) {
               candidates.push({ date: d, type, typeExplicit, amount, bal: balVal, rawDesc });
+            } else if (Number.isFinite(balVal) && rawDesc.length >= 2) {
+              candidates.push({ date: d, type: 'expense', typeExplicit: false, amount: NaN, bal: balVal, rawDesc, _curRef: cur.ref.join(' ') });
             } else {
               skipped += 1;
-              logSkippedImportRow('pdf-table-no-amount', { date: d, desc: rawDesc, debit: cur.debit, credit: cur.credit, amt: cur.amt });
+              logSkippedImportRow('debit/credit empty', `${d} ${rawDesc || cur.linePreview || ''}`, skippedSamples);
             }
           }
           cur = null;
@@ -10950,10 +11466,11 @@
           const lineTxt = rowItemsToText(items);
           if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
 
-          // Detect & skip repeated single-row or 2-row headers on multi-page PDFs (also refresh column intervals!)
+          // Detect & skip repeated single-row or 2-row headers on multi-page PDFs
           const repeated = detectPdfHeaderAt(allPageRows, i);
           if (repeated) {
             hdr = repeated.hdr;
+            learnNumericColumnClusters(allPageRows, hdr, i + repeated.span);
             if (repeated.span === 2) i += 1;
             continue;
           }
@@ -10965,7 +11482,7 @@
 
           if (rowDate && nearDateCol) {
             flushCur();
-            cur = { date: rowDate, desc: [], debit: [], credit: [], amt: [], type: [], bal: [] };
+            cur = { date: rowDate, desc: [], ref: [], debit: [], credit: [], amt: [], type: [], bal: [], linePreview: lineTxt.slice(0, 120) };
             items.forEach(it => {
               const col = assignPdfCol(hdr, it);
               if (col === 'date') {
@@ -10975,6 +11492,10 @@
                   .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, '')
                   .trim();
                 if (stripped && !/^\d{1,2}[\/\-\.]\d{1,2}/.test(stripped)) cur.desc.push(stripped);
+              } else if (col === 'valDate') {
+                // Explicitly ignored so value dates never pollute desc or debit
+              } else if (col === 'ref') {
+                cur.ref.push(it.str);
               } else if (col === 'desc') {
                 cur.desc.push(it.str);
               } else if (col === 'debit') {
@@ -10994,6 +11515,8 @@
             items.forEach(it => {
               const col = assignPdfCol(hdr, it);
               const isSignOrCurOrDigit = /[\d,.\-−–+₹$€£()]|dr|cr/i.test(it.str);
+              if (col === 'valDate') return;
+              if (col === 'ref') { cur.ref.push(it.str); return; }
               if (col === 'debit' && !/\d/.test(cur.debit.join('')) && isSignOrCurOrDigit) cur.debit.push(it.str);
               else if (col === 'credit' && !/\d/.test(cur.credit.join('')) && isSignOrCurOrDigit) cur.credit.push(it.str);
               else if (col === 'amt' && !/\d/.test(cur.amt.join('')) && isSignOrCurOrDigit) cur.amt.push(it.str);
@@ -11008,17 +11531,44 @@
         flushCur();
         if (!candidates.length) return parsePdfLinesFallback(allPageRows);
 
-        resolveTypesWithRunningBalance(candidates);
+        // Cross-check & recover debits/credits using running closing balance deltas!
+        resolveTypesWithRunningBalance(candidates, true);
+
         const results = [];
         candidates.forEach(c => {
+          if (!Number.isFinite(c.amount) || c.amount <= 0) {
+            skipped += 1;
+            logSkippedImportRow('no amount / bal delta mismatch', `${c.date} ${c.rawDesc}`, skippedSamples);
+            return;
+          }
           if (!c.typeExplicit && /credited|salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
             c.type = 'income';
           }
           const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
           if (entry) results.push(entry);
-          else skipped += 1;
+          else {
+            skipped += 1;
+            logSkippedImportRow('amount=0', `${c.date} ${c.rawDesc}`, skippedSamples);
+          }
         });
         stmtSkippedCount = skipped;
+        const hParts = [
+          `dateX:${hdr.dateX}`,
+          hdr.valDateX >= 0 ? `valDateX:${hdr.valDateX}` : null,
+          hdr.chqX >= 0 ? `chqX:${hdr.chqX}` : null,
+          hdr.debitX >= 0 ? `debitX:${hdr.debitX}` : null,
+          hdr.creditX >= 0 ? `creditX:${hdr.creditX}` : null,
+          hdr.amtX >= 0 ? `amtX:${hdr.amtX}` : null,
+          hdr.balX >= 0 ? `balX:${hdr.balX}` : null
+        ].filter(Boolean).join(' · ');
+        lastImportDebug = {
+          mode: 'pdf-table',
+          headerInfo: hParts,
+          rowOrder: candidates._order || 'auto',
+          clusters: hdr.learnedClusters || [],
+          skippedCount: skipped,
+          skippedSamples
+        };
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
       }
@@ -11296,11 +11846,35 @@
         }
       }
 
+      function renderStmtDebugBox() {
+        const metaEl = document.getElementById('stmt-debug-meta');
+        const listEl = document.getElementById('stmt-debug-list');
+        if (!metaEl || !listEl) return;
+        const d = lastImportDebug || {};
+        const clTxt = (d.clusters && d.clusters.length)
+          ? ` | clusters: [${d.clusters.map(c => `${c.right}(×${c.count})`).join(', ')}]`
+          : '';
+        metaEl.textContent = `${d.mode || 'unknown'} · order: ${d.rowOrder || 'auto'} · ${d.headerInfo || 'none'}${clTxt}`;
+        const samples = d.skippedSamples || [];
+        if (!samples.length) {
+          listEl.innerHTML = `<div class="stmt-debug-row">No skipped sample lines recorded.</div>`;
+        } else {
+          listEl.innerHTML = samples.map(s =>
+            `<div class="stmt-debug-row"><span class="stmt-debug-reason">[${escapeHtml(s.reason)}]</span>${escapeHtml(s.text)}</div>`
+          ).join('');
+        }
+      }
+
       function openStmtSheet(preferredWallet) {
         haptic();
         stmtParsedItems = [];
         stmtPreviewFilter = 'all';
         stmtSkippedCount = 0;
+        lastImportDebug = { mode: '', headerInfo: '', rowOrder: '', clusters: [], skippedCount: 0, skippedSamples: [] };
+        const dbgBox = document.getElementById('stmt-debug-box');
+        if (dbgBox) dbgBox.style.display = 'none';
+        const warnEl = document.getElementById('stmt-warn-banner');
+        if (warnEl) warnEl.style.display = 'none';
         resetPdfState();
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
@@ -11390,10 +11964,32 @@
         document.getElementById('stmt-sum-count').textContent = `${chosen.length}/${stmtParsedItems.length}`;
         document.getElementById('stmt-sum-in').textContent = compactMoney(totIn);
         document.getElementById('stmt-sum-out').textContent = compactMoney(totOut);
-        const noteParts = [`${debitCount} Debit`, `${creditCount} Credit`];
-        if (dupCount > 0) noteParts.push(`${dupCount} dup${dupCount > 1 ? 's' : ''} unchecked`);
-        if (stmtSkippedCount > 0) noteParts.push(`${stmtSkippedCount} skipped`);
-        document.getElementById('stmt-dup-note').textContent = noteParts.join(' · ');
+        const noteEl = document.getElementById('stmt-dup-note');
+        const noteParts = [`${String(debitCount)} Debit`, `${String(creditCount)} Credit`];
+        if (dupCount > 0) noteParts.push(`${String(dupCount)} dup${dupCount > 1 ? 's' : ''} unchecked`);
+        if (stmtSkippedCount > 0) {
+          noteParts.push(`<button class="stmt-skip-link" id="stmt-skip-toggle" type="button">${stmtSkippedCount} skipped</button>`);
+        }
+        noteEl.innerHTML = noteParts.join(' · ');
+        const skipToggle = document.getElementById('stmt-skip-toggle');
+        if (skipToggle) {
+          skipToggle.addEventListener('click', () => {
+            const box = document.getElementById('stmt-debug-box');
+            if (!box) return;
+            const willShow = box.style.display === 'none';
+            box.style.display = willShow ? 'block' : 'none';
+            if (willShow) renderStmtDebugBox();
+          });
+        }
+        const warnEl = document.getElementById('stmt-warn-banner');
+        if (warnEl) {
+          if (debitCount === 0 && stmtSkippedCount > 5) {
+            warnEl.style.display = 'block';
+            warnEl.textContent = `⚠ 0 debits detected with ${stmtSkippedCount} skipped rows — tap "${stmtSkippedCount} skipped" above to inspect columns.`;
+          } else {
+            warnEl.style.display = 'none';
+          }
+        }
 
         const chipRow = document.getElementById('stmt-filter-row');
         if (chipRow) {
@@ -11799,6 +12395,29 @@
           stmtPreviewFilter = ch.dataset.sfilter || 'all';
           renderStmtPreview();
         });
+      });
+      document.getElementById('stmt-copy-debug-btn').addEventListener('click', () => {
+        const d = lastImportDebug || {};
+        const lines = [
+          `KaasuFlow Import Debug`,
+          `mode: ${d.mode || 'unknown'}`,
+          `order: ${d.rowOrder || 'auto'}`,
+          `header: ${d.headerInfo || 'none'}`,
+          `clusters: ${JSON.stringify(d.clusters || [])}`,
+          `parsed: ${stmtParsedItems.length} (${stmtParsedItems.filter(x => x.type === 'expense').length} debit, ${stmtParsedItems.filter(x => x.type === 'income').length} credit)`,
+          `skipped: ${stmtSkippedCount}`,
+          `--- skipped samples ---`,
+          ...(d.skippedSamples || []).map(s => `[${s.reason}] ${s.text}`)
+        ];
+        const report = lines.join('\n');
+        if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+          try { window.AndroidBridge.shareText('KaasuFlow_Import_Debug.txt', 'text/plain', report); return; } catch (e) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => showToast('Debug info copied')).catch(() => showToast('Could not copy debug'));
+        } else {
+          showToast('Debug ready in panel');
+        }
       });
       document.getElementById('stmt-back-btn').addEventListener('click', () => {
         document.getElementById('stmt-step-input').style.display = 'block';
@@ -12365,6 +12984,32 @@
         haptic();
         lockApp();
       });
+      document.getElementById('lock-bio-toggle').addEventListener('change', e => {
+        const wantOn = Boolean(e.target.checked);
+        if (!appLockCfg.enabled) {
+          e.target.checked = false;
+          return;
+        }
+        if (!wantOn) {
+          appLockCfg.biometricEnabled = false;
+          saveAppLockCfg();
+          renderLockSettings();
+          showToast('Fingerprint Unlock disabled');
+          return;
+        }
+        if (!isBioAvailable()) {
+          e.target.checked = false;
+          return showToast(getBiometricStatus() === 'none_enrolled' ? 'Enroll a fingerprint in phone Settings first' : 'Fingerprint unavailable on this device');
+        }
+        // Keep checkbox unchecked until live fingerprint confirmation succeeds
+        e.target.checked = false;
+        triggerBiometricPrompt(true);
+      });
+      document.getElementById('lock-bio-btn').addEventListener('click', () => {
+        if (!isAppLocked || Date.now() < appLockCfg.lockoutUntil) return;
+        haptic();
+        triggerBiometricPrompt(false);
+      });
       document.getElementById('lock-auto-toggle').addEventListener('change', e => {
         appLockCfg.autoLock = Boolean(e.target.checked);
         saveAppLockCfg();
@@ -12385,7 +13030,7 @@
           if (!verifyPin(cur)) return showToast('Current PIN is incorrect');
         }
         if (pinSheetMode === 'disable') {
-          appLockCfg = { enabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
+          appLockCfg = { enabled: false, biometricEnabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
           isAppLocked = false;
           saveAppLockCfg();
           closePinSheet();
@@ -12398,6 +13043,7 @@
         const salt = generateSalt();
         appLockCfg = {
           enabled: true,
+          biometricEnabled: pinSheetMode === 'change' ? Boolean(appLockCfg.biometricEnabled) : false,
           salt,
           hash: sha256Hex(`${salt}:${nw}`),
           autoLock: appLockCfg.autoLock !== false,
@@ -12427,6 +13073,7 @@
 
       // Auto-lock on backgrounding (Browser + Android native lifecycle hooks)
       function triggerAutoLock() {
+        if (isBiometricPromptActive || Date.now() < bioCooldownUntil) return;
         if (appLockCfg.enabled && appLockCfg.autoLock !== false && !isAppLocked) {
           lockApp();
         }

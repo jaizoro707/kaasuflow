@@ -6,9 +6,13 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.print.PrintAttributes;
@@ -25,6 +29,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.content.DialogInterface;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
@@ -40,6 +45,8 @@ public class MainActivity extends Activity {
     private String pendingShortcut = null;
     private String pendingSharedText = null;
     private int preferredTextZoom = 0; // 0 = auto follow phone fontScale (clamped safely)
+    private volatile boolean biometricActive = false;
+    private CancellationSignal activeBioCancel = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -339,7 +346,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (webView != null) {
+        if (webView != null && !biometricActive) {
             webView.evaluateJavascript("window.onNativePause && window.onNativePause()", null);
         }
     }
@@ -389,6 +396,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (activeBioCancel != null) {
+            try { activeBioCancel.cancel(); } catch (Exception ignored) {}
+            activeBioCancel = null;
+        }
+        biometricActive = false;
         if (webView != null) {
             webView.destroy();
             webView = null;
@@ -396,7 +408,118 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    private String checkBiometricAvailability() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                BiometricManager bm = getSystemService(BiometricManager.class);
+                if (bm == null) return "unavailable";
+                int res = bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.BIOMETRIC_WEAK);
+                if (res == BiometricManager.BIOMETRIC_SUCCESS) return "available";
+                if (res == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED) return "none_enrolled";
+                return "unavailable";
+            } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
+                BiometricManager bm = getSystemService(BiometricManager.class);
+                if (bm == null) return "unavailable";
+                int res = bm.canAuthenticate();
+                if (res == BiometricManager.BIOMETRIC_SUCCESS) return "available";
+                if (res == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED) return "none_enrolled";
+                return "unavailable";
+            } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
+                FingerprintManager fm = (FingerprintManager) getSystemService(Context.FINGERPRINT_SERVICE);
+                if (fm == null || !fm.isHardwareDetected()) return "unavailable";
+                return fm.hasEnrolledFingerprints() ? "available" : "none_enrolled";
+            }
+        } catch (Exception ignored) {}
+        return "unavailable";
+    }
+
+    private void notifyBiometricResult(final boolean success, final String errMsg) {
+        final String js = "window.onBiometricResult && window.onBiometricResult("
+                + success + "," + JSONObject.quote(errMsg != null ? errMsg : "") + ");";
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null) {
+                    webView.evaluateJavascript(js, null);
+                }
+            }
+        });
+    }
+
     public class KaasuBridge {
+        @JavascriptInterface
+        public String isBiometricAvailable() {
+            return checkBiometricAvailability();
+        }
+
+        @JavascriptInterface
+        public void promptBiometric(final String title, final String subtitle) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+                        notifyBiometricResult(false, "Biometric requires Android 9+");
+                        return;
+                    }
+                    String status = checkBiometricAvailability();
+                    if (!"available".equals(status)) {
+                        notifyBiometricResult(false, "none_enrolled".equals(status) ? "Enroll a fingerprint in phone Settings first" : "Biometric unavailable");
+                        return;
+                    }
+                    if (activeBioCancel != null) {
+                        try { activeBioCancel.cancel(); } catch (Exception ignored) {}
+                        activeBioCancel = null;
+                    }
+                    final String safeTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "Unlock Kaasu Flow";
+                    final String safeSub = (subtitle != null && !subtitle.trim().isEmpty()) ? subtitle.trim() : "Scan fingerprint or tap Use PIN";
+                    try {
+                        BiometricPrompt.Builder builder = new BiometricPrompt.Builder(MainActivity.this)
+                                .setTitle(safeTitle)
+                                .setSubtitle(safeSub)
+                                .setNegativeButton("Use PIN", getMainExecutor(), new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        biometricActive = false;
+                                        activeBioCancel = null;
+                                        notifyBiometricResult(false, "Use PIN");
+                                    }
+                                });
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                            builder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.BIOMETRIC_WEAK);
+                        }
+                        BiometricPrompt prompt = builder.build();
+                        CancellationSignal cancel = new CancellationSignal();
+                        activeBioCancel = cancel;
+                        biometricActive = true;
+                        prompt.authenticate(cancel, getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
+                            @Override
+                            public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                                biometricActive = false;
+                                activeBioCancel = null;
+                                notifyBiometricResult(true, "");
+                            }
+
+                            @Override
+                            public void onAuthenticationError(int errorCode, CharSequence errString) {
+                                biometricActive = false;
+                                activeBioCancel = null;
+                                notifyBiometricResult(false, errString != null ? errString.toString() : "Canceled");
+                            }
+
+                            @Override
+                            public void onAuthenticationFailed() {
+                                // Let Android handle retry attempts natively until success/cancel/error
+                            }
+                        });
+                    } catch (Exception e) {
+                        biometricActive = false;
+                        activeBioCancel = null;
+                        notifyBiometricResult(false, "Could not start fingerprint prompt");
+                    }
+                }
+            });
+        }
+
         @JavascriptInterface
         public void setTheme(boolean isDark) {
             applySystemBars(isDark);
