@@ -2,7 +2,7 @@
 
 **100% offline, private Liquid Glass personal money tracker** packaged as a single-file HTML web app, installable **PWA**, Android **APK**, and Google Play **AAB** (`com.kaasuflow.app`).
 
-- **Current Version:** `v1.0.15` (`versionCode: 16`)
+- **Current Version:** `v1.0.16` (`versionCode: 17`)
 - **Zero backend / Zero cloud / Zero build step:** Everything lives in a single self-contained [`index.html`](index.html) and persists locally in `localStorage`.
 - **Android SDK:** `minSdkVersion 24` · `targetSdkVersion 35`
 
@@ -29,7 +29,7 @@
 - **Dynamic Glass Alert Tint:** Shifts glass accent tint subtly based on monthly budget usage (`safe` ≤ 70%, `caution` 71–90%, `alert` > 90%)
 
 ### Planning, Wealth & Reports
-- **Monthly, Wallet & Category Budgets:** Safe Daily Spend Run-Rate on the current month, **long-press drag-to-reorder** on category cards, and **Budget History `< Month Year >`** month switcher
+- **Monthly, Wallet & Category Budgets:** Safe Daily Spend Run-Rate on the current month, **drag `⋮⋮` grip (instant) or long-press (300ms) to reorder** category cards (transform-based touch + mouse engine with auto-scroll), and **Budget History `< Month Year >`** month switcher
 - **EMI & Subscription Calendar Heatmap:** Monthly grid with paid/unpaid dots, tap-to-inspect details, and one-tap **Log as Paid** (records expense without double-counting)
 - **Kadan (IOU) Tracker & Reminders:** Categorise money lent/borrowed, overdue/due-soon Home alert banner, shareable reminder text, and **Mark Settled** (+ Undo)
 - **Wealth / Net Worth Suite (`Budget` → `Wealth & Goals`):**
@@ -44,6 +44,7 @@
 - **Multi-Profile Support:** Create isolated offline profiles (e.g., `Personal`, `Family`, `Business`) with independent balances, budgets, wealth items, and rules
 - **Custom Categorisation Rules:** Comma-separated keyword → category rules checked **first** during auto-categorisation, plus 1-tap **Apply** to existing entries (with Undo)
 - **App Lock:** 4-digit offline PIN stored as salted pure-JS SHA-256 hash (`30s` lockout after repeated wrong attempts), integrated with Android `onPause`/`onResume`
+- **Adaptive Display / Text Size:** `Auto (Phone)`, `Normal`, `Large`, `Extra Large` in Settings — Android WebView uses native `setTextZoom` (clamped cleanly to `90–128%`, or `90–118%` on `<= 340dp` screens) without double-scaling; responsive `spacious-text`, `360px`, and `320px` layouts switch metrics to `2×2`, themes to `3-column`, and emojis to `6-column`
 - **Multi-Currency:** `INR (₹)`, `USD ($)`, `EUR (€)`, `GBP (£)`
 
 ---
@@ -56,20 +57,23 @@ kaasuflow/
 ├── KaasuFlow.apk               # Signed Android APK (v2 + v3)
 ├── KaasuFlow.aab               # Signed Play Store App Bundle
 ├── KaasuFlow-pwa.zip           # Ready-to-host PWA bundle
+├── KaasuFlow.1.0.16.nupkg      # NuGet static-assets package (MIT)
 ├── icon-512.png                # App icon (512×512)
 ├── android/
-│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.15, code 16)
+│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.16, code 17)
 │   ├── src/com/kaasuflow/app/
-│   │   └── MainActivity.java   # WebView + JS bridge (print, share, haptic, lock)
+│   │   └── MainActivity.java   # WebView + JS bridge (print, share, haptic, lock, textZoom)
 │   ├── assets/index.html       # Synced copy of root index.html
 │   └── res/                    # Icons, themes, and app shortcuts XML
 ├── pwa/
 │   ├── index.html              # Synced copy of root index.html
 │   ├── manifest.json           # PWA manifest, shortcuts & Web Share Target
-│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.15)
+│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.16)
 │   ├── icons/                  # Launcher & shortcut icons
 │   ├── .nojekyll
 │   └── .well-known/
+├── nuget/
+│   └── KaasuFlow.csproj        # SDK-style project to pack .nupkg
 └── tools/
     └── bundletool-all.jar      # AAB builder & validator
 ```
@@ -93,6 +97,7 @@ All per-profile keys are stored directly for the default `Personal` profile (pre
 | `kaasuflow_cat_rules` | Per profile | Keyword → category auto-categorisation rules |
 | `kaasuflow_profiles` | Global | Profile list and active profile ID |
 | `kaasuflow_app_lock` | Global | Salted SHA-256 PIN lock metadata (**excluded from JSON backups**) |
+| `kaasuflow_text_size` | Global | Display / Text Size preference (`auto`, `normal`, `large`, `xl`) |
 
 ---
 
@@ -168,6 +173,7 @@ Configured in `pwa/manifest.json` and `android/res/xml/shortcuts.xml`:
 
 ## Release Highlights
 
+- **`v1.0.16` (`code 17`):** Fixed Budget category drag-to-reorder on Android WebView (instant `⋮⋮` grip drag + 300ms long-press, transform-based smooth reordering + auto-scroll), and added adaptive Display / Text Size scaling (`Auto`, `Normal`, `Large`, `Extra Large`) with responsive `360px`/`320px` layouts.
 - **`v1.0.15` (`code 16`):** Wealth / Net Worth suite (Holdings, Loans, Goals), Custom Categorisation Rules + Apply, Budget History month switcher, Multi-Profile support, safe math expressions in amount inputs, and Home transaction sort.
 - **`v1.0.14` (`code 15`):** Offline 4-digit PIN App Lock, Kadan/IOU tracker & return reminders, 15-day spending check-in, and long-press drag-to-reorder Budget categories.
 - **`v1.0.13` (`code 14`):** Wallet-to-wallet transfers, 1-tap Undo toast, Need/Want/Transfer filter chips, Safe Daily Spend Run-Rate, and dead-code cleanup.
