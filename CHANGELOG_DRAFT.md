@@ -33,3 +33,22 @@
 - **Interactive Preview UI & `Save Rule`:**
   - Added preview filter chips (`All`, `Needs Review`, `Duplicates`), expandable raw narration (`rawDesc`) on tap, match-source badges (`Rule`, `History`, `Custom`, `Auto`, `Check`), tappable `Must`/`Extra` badge, and a **`Save Rule`** button after manual category edits that persists to `kaasuflow_cat_rules` and immediately updates all matching rows in the preview.
 - **Backwards compatibility:** Kept 100% offline with existing `localStorage` keys, `spendingType` values (`'need'` / `'want'`), `catRules`, `customCategories`, `merchantIndex`, and JSON backups unchanged. Release version intentionally unchanged (`v1.0.19` / `versionCode: 20`).
+
+## SMS Removal & Two-Tier PDF Categorization Fix
+- **Completely removed SMS reading / pasting UI and parsing code:**
+  - Updated descriptions in `#view-budget` (`Auto-reads & sorts PDF / CSV statements`) and `#view-settings` (`Auto-sort 1-month PDF / CSV / TXT`).
+  - Removed `<textarea id="stmt-paste-input">` and `#stmt-parse-btn` from `#stmt-sheet-backdrop`; selecting a CSV/TXT/TSV file now parses directly via `runStatementTextParse()`, while PDFs keep `#stmt-pdf-box` and `#stmt-pdf-unlock-btn`.
+  - Deleted all JS references to `stmt-paste-input` and `stmt-parse-btn`, removed `'bank sms entry'` from `extractRuleKeyword()`, and removed the entire free-form SMS fallback block inside `parseStatementText()` (keeping structured CSV/TSV/semicolon parsing only).
+- **Fixed PDF statement extraction & why entries fell into `Other`:**
+  - Expanded header detection in `parsePdfBankRows()` to scan up to `120` rows and support **2-row split headers** (`mergeSplitHeaderRows` + `detectPdfHeaderAt`) across initial and repeated multi-page headers.
+  - Added **structured non-SMS PDF fallback (`parsePdfLinesFallback`)** for headerless PDFs matching date-prefixed lines with 1–3 trailing numeric columns (using explicit `Dr`/`Cr` markers or running balance delta detection).
+  - Increased preserved `rawDesc` cap from `220` to `240` chars (display `note` stays max `60` chars).
+- **Two-Tier Keyword Matching (`matchesKeyword`) & expanded Indian/TN `CAT_KEYWORDS`:**
+  - Replaced blanket strict word-boundary checks with Two-Tier matching: **Tier A** (safe substring for distinctive words `>= 5` chars and multi-word phrases, catching glued Indian UPI narrations like `SWIGGYORDER`, `ZOMATOPAY`, `BLINKITCOM`, `HPCLPETROLBUNK`, `APOLLOPHARMACY`, `AMAZONPRIME`, `TANGEDCOEB`) and **Tier B** (strict `(^|[^a-z0-9])<kw>([^a-z0-9]|$)` boundary for `<= 4` char terms and explicit ambiguous trap words).
+  - Expanded `CAT_KEYWORDS` across all 10 categories (Petrol, Grocery, Food, Medicines, Travel, Bills, Entertainment, Education, Shopping, Income) and assigned **weight `1`** to local generic suffixes (`stores`, `traders`, `enterprises`, `pos`, `mart`) so specific keywords always win (`KUMAR MEDICAL STORES` → `Medicines`, `SRI MURUGAN TIFFEN STORES` → `Food`).
+  - Updated `applyRulesToExisting()`, `saveRuleFromPreviewItem()`, `autoCategorize()` (`catRules` checked against both `rawDesc` and cleaned `note`; `merchantIndex` checks exact cleaned merchant + distinctive non-generic tokens; `customCategories` uses Two-Tier rules).
+- **Preview diagnostics & logging:**
+  - Renamed preview filter chip from `Needs Review` to **`Other / Check`**.
+  - Rows categorized as `Other` now display the muted extracted `rawDesc` line immediately by default (still collapsible/expandable on tap).
+  - Added compact `console.log('[KaasuFlow Import]', { mode, total, otherCount, sampleOther })` diagnostics in PDF and CSV importers.
+
