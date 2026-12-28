@@ -1,0 +1,8 @@
+kaasuflow-release.jks
+*.idsig
+*.keystore
+build/
+aab_build/
+nuget/bin/
+nuget/obj/
+KaasuFlow-debug.apk

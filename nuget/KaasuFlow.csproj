@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>KaasuFlow</PackageId>
+    <Version>1.0.19</Version>
+    <Title>Kaasu Flow</Title>
+    <Authors>KaasuFlow</Authors>
+    <Company>KaasuFlow</Company>
+    <Description>100% offline, private Liquid Glass personal money tracker PWA assets (single-file HTML/CSS/JS with wallets, budgets, wealth/net worth, broker Holdings auto-import for Zerodha/Groww/Upstox/Dhan, recurring bills calendar, auto-sync from statements, Kadan IOUs, multi-profile support, categorisation rules, password-protected PDF bank statement import, and App Lock).</Description>
+    <PackageTags>expense-tracker;money-tracker;budget;finance;pwa;offline;liquid-glass;static-assets;kaasuflow</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>v1.0.19: Added 100% offline Holdings auto-import for Zerodha, Groww, Upstox, and Dhan (supports CSV, TXT, TSV, and password-protected PDF reports with broker auto-detection, smart asset class tagging, and duplicate-safe upsert).</PackageReleaseNotes>
+
+    <!-- Pure static web assets package (no compiled .NET assembly) -->
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IsPackable>true</IsPackable>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="README.md" />
+    <None Include="..\pwa\icons\icon-192.png" Pack="true" PackagePath="icon.png" />
+
+    <!-- Static PWA assets (no build artifacts, no keystore, no secrets) -->
+    <None Include="../pwa/index.html" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/index.html" />
+    <None Include="../pwa/manifest.json" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/manifest.json" />
+    <None Include="../pwa/sw.js" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/sw.js" />
+    <None Include="../pwa/vendor/*.js" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/vendor" />
+    <None Include="../pwa/icons/*.png" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/icons" />
+    <None Include="../pwa/.well-known/assetlinks.json" Pack="true" PackagePath="contentFiles/any/any/kaasuflow/.well-known/assetlinks.json" />
+  </ItemGroup>
+</Project>

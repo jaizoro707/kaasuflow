@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kaasuflow.app",
+      "sha256_cert_fingerprints": [
+        "05:55:C2:3D:F2:CD:4B:86:8D:EC:F2:9E:B7:42:EF:B5:31:5E:02:78:90:40:52:D6:51:2E:0E:7E:69:D3:34:2D"
+      ]
+    }
+  }
+]
