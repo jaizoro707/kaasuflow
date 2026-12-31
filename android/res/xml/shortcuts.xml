@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add-cash"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_cash"
+        android:shortcutShortLabel="@string/sc_cash_short"
+        android:shortcutLongLabel="@string/sc_cash_long">
+        <intent
+            android:action="com.kaasuflow.app.SHORTCUT"
+            android:targetPackage="com.kaasuflow.app"
+            android:targetClass="com.kaasuflow.app.MainActivity">
+            <extra android:name="shortcut" android:value="add-cash" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="add-card"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_card"
+        android:shortcutShortLabel="@string/sc_card_short"
+        android:shortcutLongLabel="@string/sc_card_long">
+        <intent
+            android:action="com.kaasuflow.app.SHORTCUT"
+            android:targetPackage="com.kaasuflow.app"
+            android:targetClass="com.kaasuflow.app.MainActivity">
+            <extra android:name="shortcut" android:value="add-card" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="add-bank"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_bank"
+        android:shortcutShortLabel="@string/sc_bank_short"
+        android:shortcutLongLabel="@string/sc_bank_long">
+        <intent
+            android:action="com.kaasuflow.app.SHORTCUT"
+            android:targetPackage="com.kaasuflow.app"
+            android:targetClass="com.kaasuflow.app.MainActivity">
+            <extra android:name="shortcut" android:value="add-bank" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="summary"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_summary"
+        android:shortcutShortLabel="@string/sc_summary_short"
+        android:shortcutLongLabel="@string/sc_summary_long">
+        <intent
+            android:action="com.kaasuflow.app.SHORTCUT"
+            android:targetPackage="com.kaasuflow.app"
+            android:targetClass="com.kaasuflow.app.MainActivity">
+            <extra android:name="shortcut" android:value="summary" />
+        </intent>
+    </shortcut>
+</shortcuts>

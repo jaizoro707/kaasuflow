@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050609" id="meta-theme-color" />
+  <title>Kaasu Flow — Liquid Glass Money Tracker</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F0E13'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='none' stroke='%23F8FAFC' stroke-width='4'/%3E%3Cpath d='M22 22l10-8 8 8' fill='none' stroke='%2310B981' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    try {
+      var _tColors = { obsidian: '#050609', dark: '#050609', frost: '#EEF2F8', light: '#EEF2F8', ocean: '#040B14', emerald: '#04100C', aurora: '#090612' };
+      var _tMap = { dark: 'obsidian', light: 'frost' };
+      var _kf = JSON.parse(localStorage.getItem('kaasuflow_state_v2') || '{}');
+      var _t = _tMap[_kf.theme] || _kf.theme;
+      if (_t && _tColors[_t]) {
+        document.documentElement.setAttribute('data-theme', _t);
+        document.getElementById('meta-theme-color').setAttribute('content', _tColors[_t]);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Floating Ambient Liquid Orbs -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-layer-inner">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+    </div>
+
+    <div class="app-content">
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M6.5 6L12 3l4 3" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16.5" cy="12.5" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Kaasu Flow</div>
+            <div class="brand-sub" id="header-sub">Personal money tracker</div>
+          </div>
+        </div>
+        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch liquid theme">
+          <span class="theme-pill-dot" id="theme-pill-dot" style="background:linear-gradient(135deg,#94A3B8,#1E293B);"></span>
+          <span id="theme-label">Obsidian</span>
+        </button>
+      </header>
+
+      <!-- ================================================================
+           VIEW 1: HOME
+           ================================================================ -->
+      <section class="view active" id="view-home">
+        <div class="cash-card-stage">
+          <div class="cash-card" id="cash-card">
+            <div class="card-glare" id="card-glare"></div>
+            <div class="card-top">
+              <div class="card-chip-row">
+                <svg width="22" height="16" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="22" height="16" rx="4" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <path d="M8 1v16M16 1v16M1 9h22" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                </svg>
+                <span class="card-label">Kaasu Flow</span>
+              </div>
+              <button class="wallet-pill" id="wallet-cycle-btn" type="button">All Wallets</button>
+            </div>
+
+            <div class="balance-section">
+              <div class="balance-caption">
+                <span id="balance-caption-text">Total Balance</span>
+              </div>
+              <div class="balance-row">
+                <div class="balance-amount tabular" id="balance-amount">₹0</div>
+                <button class="icon-btn" id="toggle-hide-btn" type="button" aria-label="Hide or show balance">
+                  <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Income</span>
+                <span class="metric-val tabular val-income" id="metric-income">₹0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Expense</span>
+                <span class="metric-val tabular val-expense" id="metric-expense">₹0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Saved</span>
+                <span class="metric-val tabular" id="metric-saved">0%</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Today</span>
+                <span class="metric-val tabular" id="metric-today">₹0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn btn-primary" id="btn-add-expense" type="button">
+            <span>−</span> Expense
+          </button>
+          <button class="btn btn-secondary" id="btn-add-income" type="button">
+            <span>+</span> Income
+          </button>
+        </div>
+
+        <div class="budget-strip" id="home-budget-strip">
+          <div class="budget-head">
+            <span class="budget-title" id="home-budget-title">Monthly Budget</span>
+            <span class="budget-nums tabular" id="home-budget-nums">₹0 / ₹0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-budget-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Transactions</h2>
+          <button class="section-link" id="home-count-label" type="button">0 items</button>
+        </div>
+
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input type="search" class="search-input" id="search-input" placeholder="Search notes, category, wallet..." />
+        </div>
+
+        <div class="chip-row" id="filter-chips"></div>
+        <div id="tx-container"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: ANALYTICS
+           ================================================================ -->
+      <section class="view" id="view-stats">
+        <div class="month-switcher">
+          <button class="icon-btn" id="stats-prev-month" type="button" aria-label="Previous month">‹</button>
+          <span class="month-label" id="stats-month-label">December 2026</span>
+          <button class="icon-btn" id="stats-next-month" type="button" aria-label="Next month">›</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-box-label"><span class="stat-dot" style="background:var(--income)"></span>Income</div>
+            <div class="stat-box-val tabular val-income" id="stats-income">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label"><span class="stat-dot" style="background:var(--expense)"></span>Expense</div>
+            <div class="stat-box-val tabular val-expense" id="stats-expense">₹0</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin:0 0 4px;">
+            <span class="section-title">Expense Breakdown</span>
+            <span class="budget-nums tabular" id="stats-net-label" style="font-size:12px;">Net ₹0</span>
+          </div>
+          <div class="donut-wrap" id="donut-wrap"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin:0;">
+            <span class="section-title">6-Month Cash Flow</span>
+            <span style="font-size:11px; color:var(--text-muted);">
+              <span style="color:var(--income);">●</span> In &nbsp;
+              <span style="color:var(--expense);">●</span> Out
+            </span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Top Categories</h2>
+        </div>
+        <div id="top-cats-list"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: BUDGETS & WALLETS
+           ================================================================ -->
+      <section class="view" id="view-budget">
+        <div class="section-head">
+          <h2 class="section-title">Wallets</h2>
+          <span class="budget-actions-inline">
+            <button class="budget-reset-link" id="budget-show-all-btn" type="button" style="display:none;">Show All</button>
+            <span style="font-size:11.5px; color:var(--text-muted);" id="budget-wallet-hint">Tap to view budget</span>
+          </span>
+        </div>
+        <div class="wallet-grid" id="wallet-cards-grid"></div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin:0 0 10px;">
+            <span class="section-title" id="budget-overall-title">Monthly Overall Limit</span>
+            <button class="btn btn-secondary btn-sm" id="edit-overall-budget-btn" type="button">Edit</button>
+          </div>
+          <div class="budget-head">
+            <span class="budget-title" id="budget-tab-spent">Spent this month</span>
+            <span class="budget-nums tabular" id="budget-tab-nums">₹0 / ₹0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="budget-tab-fill" style="width:0%"></div>
+          </div>
+          <div id="budget-tab-status" style="font-size:11.5px; color:var(--text-muted); margin-top:8px;"></div>
+          <div class="wallet-summary-row">
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month In</span>
+              <span class="wallet-sum-val tabular val-income" id="budget-sum-in">₹0</span>
+            </div>
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month Out</span>
+              <span class="wallet-sum-val tabular val-expense" id="budget-sum-out">₹0</span>
+            </div>
+            <div class="wallet-sum-item">
+              <span class="wallet-sum-label">Month Net</span>
+              <span class="wallet-sum-val tabular" id="budget-sum-net">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px;">
+          <div>
+            <div class="setting-title" style="font-size:13.5px;">Import 1-Month Statement</div>
+            <div class="setting-desc">Auto-reads &amp; sorts CSV / SMS text</div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="budget-import-stmt-btn" type="button">Import</button>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" id="budget-cat-heading">Category Limits</h2>
+          <button class="btn btn-secondary btn-sm" id="add-cat-budget-btn" type="button">+ Add Category</button>
+        </div>
+        <div id="cat-budget-list"></div>
+
+        <div id="budget-wallet-tx-section" style="display:none; margin-top:16px;">
+          <div class="section-head">
+            <h2 class="section-title" id="budget-wallet-tx-title">Wallet Entries</h2>
+            <span style="font-size:11.5px; color:var(--text-muted);" id="budget-wallet-tx-count">0 items</span>
+          </div>
+          <div class="wallet-tx-list" id="budget-wallet-tx-list"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: SETTINGS
+           ================================================================ -->
+      <section class="view" id="view-settings">
+        <div class="panel-card">
+          <div style="margin-bottom:4px;">
+            <div class="setting-title">Liquid Theme</div>
+            <div class="setting-desc">Choose from 5 liquid glass finishes</div>
+          </div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin:0 0 6px;">
+            <div>
+              <div class="setting-title">Custom Categories</div>
+              <div class="setting-desc">Add your own expense or income tags</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="add-cat-settings-btn" type="button">+ Add</button>
+          </div>
+          <div class="custom-cats-list" id="settings-custom-cats"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Currency</div>
+              <div class="setting-desc">Display symbol across app</div>
+            </div>
+            <select class="select-pill" id="currency-select" aria-label="Currency">
+              <option value="INR">₹ INR</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+              <option value="GBP">£ GBP</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Default Wallet</div>
+              <div class="setting-desc">Pre-selected on new entry</div>
+            </div>
+            <select class="select-pill" id="default-wallet-select" aria-label="Default Wallet">
+              <option value="Cash">💵 Cash</option>
+              <option value="Credit Card">💳 Credit Card</option>
+              <option value="Bank">🏦 Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Import Bank Statement</div>
+              <div class="setting-desc">Auto-sort 1-month CSV / TXT / SMS</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="settings-import-stmt-btn" type="button">Statement</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Export CSV</div>
+              <div class="setting-desc">Share spreadsheet of all records</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="export-csv-btn" type="button">CSV</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Backup JSON</div>
+              <div class="setting-desc">Save full backup (with budgets)</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="export-json-btn" type="button">Backup</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Import Backup</div>
+              <div class="setting-desc">Restore from a JSON file</div>
+            </div>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Restore
+              <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Clear All Data</div>
+              <div class="setting-desc">Delete all transactions locally</div>
+            </div>
+            <button class="btn btn-danger btn-sm" id="clear-data-btn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
+          <strong>Kaasu Flow</strong> v1.0.11 · 100% Offline &amp; Private<br/>
+          All data stays safely on your device.
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating Bottom Nav -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-tab="stats" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          <span>Stats</span>
+        </button>
+        <button class="nav-fab" id="fab-add" type="button" aria-label="Add transaction">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button class="nav-btn" data-tab="budget" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="13" rx="3"/>
+            <path d="M2 10h20M16 14.5h2"/>
+          </svg>
+          <span>Budget</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>More</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Add / Edit Transaction Sheet -->
+  <div class="sheet-backdrop" id="tx-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tx-sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="tx-sheet-title">Add Transaction</h3>
+        <button class="icon-btn" id="tx-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="tx-form" novalidate>
+        <div class="type-toggle">
+          <button class="type-btn expense active" data-type="expense" type="button">Expense</button>
+          <button class="type-btn income" data-type="income" type="button">Income</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tx-amount">Amount</label>
+          <input class="form-input amount-input tabular" id="tx-amount" type="number" step="any" min="0" inputmode="decimal" placeholder="0" />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Category</span>
+          <div class="cat-grid" id="tx-cat-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tx-note">Note / Title</label>
+          <input class="form-input" id="tx-note" type="text" maxlength="60" placeholder="e.g. Filter coffee, Auto ride..." />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="tx-wallet">Wallet</label>
+            <select class="form-input" id="tx-wallet">
+              <option value="Cash">💵 Cash</option>
+              <option value="Credit Card">💳 Credit Card</option>
+              <option value="Bank">🏦 Bank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tx-date">Date</label>
+            <input class="form-input" id="tx-date" type="date" required />
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-danger" id="tx-delete-btn" type="button" style="display:none;">Delete</button>
+          <button class="btn btn-primary" type="submit" id="tx-save-btn">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Budget Edit Sheet -->
+  <div class="sheet-backdrop" id="budget-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="budget-sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="budget-sheet-title">Set Budget Limit</h3>
+        <button class="icon-btn" id="budget-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="budget-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" id="budget-input-label" for="budget-amount-input">Monthly limit</label>
+          <input class="form-input amount-input tabular" id="budget-amount-input" type="number" step="any" min="0" inputmode="decimal" placeholder="0" />
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-secondary" id="budget-cancel-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Custom Category Sheet -->
+  <div class="sheet-backdrop" id="cat-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cat-sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="cat-sheet-title">New Category</h3>
+        <button class="icon-btn" id="cat-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="cat-form" novalidate>
+        <div class="type-toggle">
+          <button class="type-btn expense active" data-ctype="expense" type="button">Expense</button>
+          <button class="type-btn income" data-ctype="income" type="button">Income</button>
+        </div>
+
+        <div style="text-align:center;">
+          <div class="custom-cat-preview" id="custom-cat-preview">
+            <span id="preview-cat-emoji">☕</span>
+            <span id="preview-cat-name">Category Name</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="custom-cat-name">Category Name</label>
+          <input class="form-input" id="custom-cat-name" type="text" maxlength="20" placeholder="e.g. Tea, Gym, Subscriptions..." />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Pick Icon</span>
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Accent Color</span>
+          <div class="color-row" id="cat-color-row"></div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-secondary" id="cat-cancel-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Smart Statement Importer Sheet -->
+  <div class="sheet-backdrop" id="stmt-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stmt-sheet-title" style="max-height:92dvh;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="stmt-sheet-title">Import Statement</h3>
+        <button class="icon-btn" id="stmt-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div id="stmt-step-input">
+        <label class="stmt-drop" for="stmt-file-input">
+          <span style="font-size:24px;">📄</span>
+          <span class="stmt-drop-title" id="stmt-file-label">Pick CSV / TXT / TSV Statement</span>
+          <span class="stmt-drop-sub">100% offline · HDFC, SBI, ICICI, Axis, Kotak, UPI &amp; generic CSVs.<br/>PDF? Export as CSV or paste text below.</span>
+          <input type="file" id="stmt-file-input" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values" hidden />
+        </label>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" for="stmt-paste-input">Or paste 1-month statement / bank SMS lines</label>
+          <textarea class="stmt-textarea" id="stmt-paste-input" placeholder="Examples:&#10;20/12/2026, SWIGGY BANGALORE, 450, DR&#10;Debited Rs.1200 at HPCL PETROL on 18-12-2026&#10;Credited INR 45000 Salary on 01/12/2026"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="stmt-wallet-select">Target Wallet</label>
+            <select class="form-input" id="stmt-wallet-select" style="padding:10px 12px; font-size:13px;">
+              <option value="Bank">🏦 Bank</option>
+              <option value="Credit Card">💳 Credit Card</option>
+              <option value="Cash">💵 Cash</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" id="stmt-parse-btn" type="button" style="width:100%; padding:11px 14px; font-size:13px;">Read &amp; Sort</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stmt-step-preview" style="display:none;">
+        <div class="stmt-summary-grid">
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Entries</div>
+            <div class="stmt-sum-v tabular" id="stmt-sum-count">0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Total In</div>
+            <div class="stmt-sum-v tabular val-income" id="stmt-sum-in">₹0</div>
+          </div>
+          <div class="stmt-sum-box">
+            <div class="stmt-sum-k">Total Out</div>
+            <div class="stmt-sum-v tabular val-expense" id="stmt-sum-out">₹0</div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin:2px 2px 6px;">
+          <span style="font-size:11.5px; color:var(--text-muted);" id="stmt-dup-note">Sorted newest first · edit any category</span>
+          <button class="budget-reset-link" id="stmt-back-btn" type="button">Edit Input</button>
+        </div>
+
+        <div class="stmt-preview-list" id="stmt-preview-list"></div>
+
+        <div class="sheet-actions" style="margin-top:8px;">
+          <button class="btn btn-secondary" id="stmt-toggle-all-btn" type="button">Skip Dups</button>
+          <button class="btn btn-primary" id="stmt-confirm-import-btn" type="button">Import Entries</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Sheet -->
+  <div class="sheet-backdrop" id="confirm-sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">Clear all data?</h3>
+        <button class="icon-btn" id="confirm-sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--text-secondary); margin:0 0 18px; line-height:1.5;">
+        This will permanently remove all saved transactions on this device. You may want to export a JSON backup first.
+      </p>
+      <div class="sheet-actions">
+        <button class="btn btn-secondary" id="confirm-cancel-btn" type="button" style="flex:1;">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok-btn" type="button" style="flex:1;">Delete All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

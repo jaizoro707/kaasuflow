@@ -2,7 +2,7 @@
 
 **100% offline, private Liquid Glass personal money tracker** packaged as a single-file HTML web app, installable **PWA**, Android **APK**, and Google Play **AAB** (`com.kaasuflow.app`).
 
-- **Current Version:** `v1.0.16` (`versionCode: 17`)
+- **Current Version:** `v1.0.19` (`versionCode: 20`)
 - **Zero backend / Zero cloud / Zero build step:** Everything lives in a single self-contained [`index.html`](index.html) and persists locally in `localStorage`.
 - **Android SDK:** `minSdkVersion 24` · `targetSdkVersion 35`
 
@@ -19,7 +19,7 @@
   - Users can add/delete custom categories with emoji & color chips
 - **Live Search, Filter & Sort:** Filter by type (`Expense`, `Income`, `Need`, `Want`, `Transfer`) or category; cycle sort order (`Newest`, `Oldest`, `High → Low`, `Low → High`)
 - **Math Expressions in Amount Inputs:** Type expressions like `1200+500` or `(100+50)*2` in transaction, budget, and wealth forms with a live preview chip (powered by a safe recursive-descent parser — no `eval()` / `Function()`)
-- **Statement Import:** Import CSV / TSV / bank statements with automatic categorisation
+- **Statement Import (PDF + Password, CSV, TXT, TSV):** 100% offline **PDF bank statement import** — including **password-protected PDFs** — powered by bundled PDF.js (`v3.11.174`), with column-aware multi-line parsing (HDFC, SBI, ICICI, Axis, Kotak, UPI & Credit Cards), Balance-column exclusion, show/hide password toggle, wrong-password retry, and automatic categorisation
 
 ### Smart Habits & Insights
 - **Need vs. Want Tagging:** Toggle every expense as `Need` or `Want`, with monthly ratio bars and list badges
@@ -30,10 +30,10 @@
 
 ### Planning, Wealth & Reports
 - **Monthly, Wallet & Category Budgets:** Safe Daily Spend Run-Rate on the current month, **drag `⋮⋮` grip (instant) or long-press (300ms) to reorder** category cards (transform-based touch + mouse engine with auto-scroll), and **Budget History `< Month Year >`** month switcher
-- **EMI & Subscription Calendar Heatmap:** Monthly grid with paid/unpaid dots, tap-to-inspect details, and one-tap **Log as Paid** (records expense without double-counting)
+- **EMI & Subscription Calendar Heatmap (Auto-Sync + Manual):** Automatically detects `EMI`, `NACH/ECS`, `Loan`, `SIP`, `Subscription`, and `Bill` keywords from imported statements (PDF/CSV/TXT/TSV) and syncs due dates straight into the Calendar (`paidMonths` marked green for the imported month, upcoming due dots on future months). Includes an **Auto-sync toggle**, tappable per-row badges on preview, a **1-tap `Scan History`** button, and full manual **`+ Add Recurring`** + **`Log as Paid`** controls
 - **Kadan (IOU) Tracker & Reminders:** Categorise money lent/borrowed, overdue/due-soon Home alert banner, shareable reminder text, and **Mark Settled** (+ Undo)
 - **Wealth / Net Worth Suite (`Budget` → `Wealth & Goals`):**
-  - **Holdings (Assets):** Equity, Mutual Fund, FD/RD, Gold, PPF/EPF, Real Estate, Crypto, Other — invested vs current value, gain/loss (`₹` + `%`), and allocation bar
+  - **Holdings (Assets) + Broker Auto-Import:** Equity, Mutual Fund, FD/RD, Gold, PPF/EPF, Real Estate, Crypto, Other — invested vs current value, gain/loss (`₹` + `%`), allocation bar, and 100% offline **Holdings Auto-Import** for **Zerodha, Groww, Upstox, and Dhan** (CSV/TXT/TSV & password-protected PDF, auto-broker detection, smart asset class tagging, and duplicate-safe upsert)
   - **Loans & Liabilities:** Home/Car/Personal/Education Loans, Credit Card, Other — `% repaid` bar, one-tap **Pay EMI** (+ Undo), and **Mark Paid Off / Reopen**
   - **Savings Goals:** Target amount, saved amount, optional target date with monthly pace needed, progress bar, and **Top Up**
   - **Live Net Worth Formula:** `Wallets + Holdings + Pending Kadan Lent − Pending Kadan Borrowed − Open Loans`
@@ -57,10 +57,10 @@ kaasuflow/
 ├── KaasuFlow.apk               # Signed Android APK (v2 + v3)
 ├── KaasuFlow.aab               # Signed Play Store App Bundle
 ├── KaasuFlow-pwa.zip           # Ready-to-host PWA bundle
-├── KaasuFlow.1.0.16.nupkg      # NuGet static-assets package (MIT)
+├── KaasuFlow.1.0.19.nupkg      # NuGet static-assets package (MIT)
 ├── icon-512.png                # App icon (512×512)
 ├── android/
-│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.16, code 17)
+│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.19, code 20)
 │   ├── src/com/kaasuflow/app/
 │   │   └── MainActivity.java   # WebView + JS bridge (print, share, haptic, lock, textZoom)
 │   ├── assets/index.html       # Synced copy of root index.html
@@ -68,10 +68,13 @@ kaasuflow/
 ├── pwa/
 │   ├── index.html              # Synced copy of root index.html
 │   ├── manifest.json           # PWA manifest, shortcuts & Web Share Target
-│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.16)
+│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.19)
 │   ├── icons/                  # Launcher & shortcut icons
 │   ├── .nojekyll
 │   └── .well-known/
+├── vendor/
+│   ├── pdf.min.js              # Bundled offline PDF.js v3.11.174
+│   └── pdf.worker.min.js       # Main-thread PDF.js worker (zero CORS in file://)
 ├── nuget/
 │   └── KaasuFlow.csproj        # SDK-style project to pack .nupkg
 └── tools/
@@ -98,6 +101,7 @@ All per-profile keys are stored directly for the default `Personal` profile (pre
 | `kaasuflow_profiles` | Global | Profile list and active profile ID |
 | `kaasuflow_app_lock` | Global | Salted SHA-256 PIN lock metadata (**excluded from JSON backups**) |
 | `kaasuflow_text_size` | Global | Display / Text Size preference (`auto`, `normal`, `large`, `xl`) |
+| `kaasuflow_auto_sync_cal` | Global | Auto-sync detected EMIs/SIPs/Bills from statements to Calendar (`1` / `0`) |
 
 ---
 
@@ -173,6 +177,9 @@ Configured in `pwa/manifest.json` and `android/res/xml/shortcuts.xml`:
 
 ## Release Highlights
 
+- **`v1.0.19` (`code 20`):** Added **100% offline Broker Holdings Auto-Import** for **Zerodha, Groww, Upstox, and Dhan** (CSV/TXT/TSV & password-protected PDF reports, broker auto-detection, smart `Equity`/`Mutual Fund`/`Gold` tagging, and duplicate-safe `Update` upsert).
+- **`v1.0.18` (`code 19`):** Added **Statement → Bills & Calendar Auto-Sync** (detects EMI/NACH/Loan, SIP, Subscription & Bill keywords on PDF/CSV/TXT import, tappable per-row badges, Auto/Manual toggles, `±3 day` weekend-shift deduplication, and 1-tap `Scan History`).
+- **`v1.0.17` (`code 18`):** Added **100% offline PDF bank statement import with password support** (bundled PDF.js `v3.11.174`, column-aware multi-line bank table parser, show/hide password toggle, Android `application/pdf` file chooser, PWA precaching).
 - **`v1.0.16` (`code 17`):** Fixed Budget category drag-to-reorder on Android WebView (instant `⋮⋮` grip drag + 300ms long-press, transform-based smooth reordering + auto-scroll), and added adaptive Display / Text Size scaling (`Auto`, `Normal`, `Large`, `Extra Large`) with responsive `360px`/`320px` layouts.
 - **`v1.0.15` (`code 16`):** Wealth / Net Worth suite (Holdings, Loans, Goals), Custom Categorisation Rules + Apply, Budget History month switcher, Multi-Profile support, safe math expressions in amount inputs, and Home transaction sort.
 - **`v1.0.14` (`code 15`):** Offline 4-digit PIN App Lock, Kadan/IOU tracker & return reminders, 15-day spending check-in, and long-press drag-to-reorder Budget categories.

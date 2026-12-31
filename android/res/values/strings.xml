@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kaasu Flow</string>
+    <string name="sc_cash_short">Add Cash</string>
+    <string name="sc_cash_long">Add Cash Expense</string>
+    <string name="sc_card_short">Add Card</string>
+    <string name="sc_card_long">Add Card Expense</string>
+    <string name="sc_bank_short">Add Bank</string>
+    <string name="sc_bank_long">Add Bank Expense</string>
+    <string name="sc_summary_short">Summary</string>
+    <string name="sc_summary_long">Today\'s Summary</string>
+</resources>
