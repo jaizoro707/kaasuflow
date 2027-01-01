@@ -1,4 +1,5 @@
 kaasuflow-release.jks
+*.jks
 *.idsig
 *.keystore
 build/
