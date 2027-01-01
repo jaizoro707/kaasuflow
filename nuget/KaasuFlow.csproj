@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <PackageId>KaasuFlow</PackageId>
-    <Version>1.0.19</Version>
+    <Version>1.0.20</Version>
     <Title>Kaasu Flow</Title>
     <Authors>KaasuFlow</Authors>
     <Company>KaasuFlow</Company>
@@ -11,7 +11,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>v1.0.19: Added 100% offline Holdings auto-import for Zerodha, Groww, Upstox, and Dhan (supports CSV, TXT, TSV, and password-protected PDF reports with broker auto-detection, smart asset class tagging, and duplicate-safe upsert).</PackageReleaseNotes>
+    <PackageReleaseNotes>v1.0.20: Must/Extra UI labels, upgraded offline PDF/CSV/TXT statement importer (removed SMS, two-tier matching, 7-col right-edge clustering, signed/debit amounts, running-balance recovery, skipped-row diagnostics), and native Fingerprint/Biometric unlock.</PackageReleaseNotes>
 
     <!-- Pure static web assets package (no compiled .NET assembly) -->
     <IncludeBuildOutput>false</IncludeBuildOutput>

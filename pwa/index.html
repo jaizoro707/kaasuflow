@@ -1496,6 +1496,75 @@
       font-size: 12.5px;
       font-weight: 700;
     }
+    .stmt-skip-link {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: var(--expense);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .stmt-warn-banner {
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--expense-soft);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: var(--expense);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .stmt-debug-box {
+      margin: 0 0 8px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--surface-input);
+      border: 1px solid var(--glass-border-subtle);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .stmt-debug-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .stmt-debug-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .stmt-debug-list {
+      max-height: 130px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stmt-debug-row {
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--surface-row);
+      border: 1px solid var(--glass-border-subtle);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .stmt-debug-reason {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--expense);
+      margin-right: 4px;
+    }
     .stmt-preview-list {
       display: flex;
       flex-direction: column;
@@ -1586,6 +1655,122 @@
       border-radius: var(--radius-pill);
       background: var(--expense-soft);
       color: var(--expense);
+    }
+    .stmt-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 2px 0 8px;
+    }
+    .stmt-filter-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s var(--ease-spring);
+    }
+    .stmt-filter-chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+    .stmt-src-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .stmt-src-badge.rule { background: rgba(16, 185, 129, 0.16); color: var(--income); }
+    .stmt-src-badge.history { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .stmt-src-badge.custom { background: rgba(167, 139, 250, 0.18); color: #A78BFA; }
+    .stmt-src-badge.auto { background: var(--chip-bg); color: var(--text-muted); }
+    .stmt-src-badge.check { background: rgba(245, 158, 11, 0.18); color: #F59E0B; }
+    .stmt-xfer-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.16);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      white-space: nowrap;
+    }
+    .stmt-save-rule-btn {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      background: var(--income-soft);
+      color: var(--income);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .stmt-save-rule-btn:active { transform: scale(0.95); }
+    .stmt-row-title.expandable { cursor: pointer; }
+    .stmt-row-raw {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin: -2px 0 5px;
+      word-break: break-word;
+      display: none;
+    }
+    .stmt-row-raw.open { display: block; }
+    .stmt-type-select,
+    .stmt-towallet-select {
+      padding: 3px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      outline: none;
+    }
+    .stmt-type-select option,
+    .stmt-towallet-select option {
+      background: #141720;
+      color: #F8FAFC;
+    }
+    html[data-theme="frost"] .stmt-type-select option,
+    html[data-theme="light"] .stmt-type-select option,
+    html[data-theme="frost"] .stmt-towallet-select option,
+    html[data-theme="light"] .stmt-towallet-select option {
+      background: #FFFFFF;
+      color: #0B0F19;
+    }
+    .stmt-sp-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .stmt-sp-badge.want {
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .stmt-sp-badge.need {
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
     }
     .stmt-rec-badge {
       font-size: 9.5px;
@@ -2788,6 +2973,57 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
+    .lock-bio-wrap {
+      display: none;
+      margin-top: 14px;
+    }
+    .lock-bio-wrap.show {
+      display: block;
+    }
+    .lock-bio-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+    .lock-bio-divider::before,
+    .lock-bio-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+    .lock-bio-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--gloss-btn-secondary);
+      box-shadow: var(--glass-highlight);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), border-color 0.2s ease;
+    }
+    .lock-bio-btn:active {
+      transform: scale(0.97);
+    }
+    .lock-bio-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: var(--accent, var(--text-primary));
+      flex-shrink: 0;
+    }
     .lock-key {
       height: 56px;
       border-radius: 18px;
@@ -3761,10 +3997,10 @@
                 <div class="streak-flame active" id="streak-flame">🔥</div>
                 <div>
                   <div class="streak-count tabular" id="streak-count">0 Days</div>
-                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Want Days)</div>
+                  <div class="streak-sub" id="streak-sub">No-spend streak (₹0 Extra Days)</div>
                 </div>
               </div>
-              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Want</button>
+              <button class="streak-mode-btn" id="streak-mode-toggle" type="button" aria-label="Toggle streak mode">₹0 Extra</button>
             </div>
             <div class="streak-meta-row">
               <span class="streak-state-tag" id="streak-state-tag">Active today</span>
@@ -3774,7 +4010,7 @@
 
           <div class="nw-ratio-card" id="home-nw-card">
             <div class="nw-ratio-head">
-              <span class="nw-ratio-title">Need vs. Want (This Month)</span>
+              <span class="nw-ratio-title">Must vs. Extra (This Month)</span>
               <span class="nw-ratio-nums tabular" id="home-nw-pcts">0% / 0%</span>
             </div>
             <div class="nw-bar">
@@ -3782,8 +4018,8 @@
               <div class="nw-bar-want" id="home-nw-bar-want" style="width:0%;"></div>
             </div>
             <div class="nw-legend">
-              <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
-              <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="home-nw-need-amt">₹0</strong></span>
+              <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="home-nw-want-amt">₹0</strong></span>
             </div>
           </div>
 
@@ -3876,7 +4112,7 @@
 
         <div class="nw-ratio-card" id="stats-nw-card" style="margin-bottom:14px;">
           <div class="nw-ratio-head">
-            <span class="nw-ratio-title">Need vs. Want Ratio</span>
+            <span class="nw-ratio-title">Must vs. Extra Ratio</span>
             <span class="nw-ratio-nums tabular" id="stats-nw-pcts">0% / 0%</span>
           </div>
           <div class="nw-bar">
@@ -3884,8 +4120,8 @@
             <div class="nw-bar-want" id="stats-nw-bar-want" style="width:0%;"></div>
           </div>
           <div class="nw-legend">
-            <span class="nw-legend-item"><span class="nw-dot need"></span>Need <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
-            <span class="nw-legend-item"><span class="nw-dot want"></span>Want <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot need"></span>Must <strong class="tabular" id="stats-nw-need-amt">₹0</strong></span>
+            <span class="nw-legend-item"><span class="nw-dot want"></span>Extra <strong class="tabular" id="stats-nw-want-amt">₹0</strong></span>
           </div>
         </div>
 
@@ -3970,7 +4206,7 @@
         <div class="panel-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px;">
           <div>
             <div class="setting-title" style="font-size:13.5px;">Import 1-Month Statement</div>
-            <div class="setting-desc">Auto-reads &amp; sorts CSV / SMS text</div>
+            <div class="setting-desc">Auto-reads &amp; sorts PDF / CSV statements</div>
           </div>
           <button class="btn btn-primary btn-sm" id="budget-import-stmt-btn" type="button">Import</button>
         </div>
@@ -4214,7 +4450,7 @@
               <div class="setting-desc">No-spend day qualification rule</div>
             </div>
             <select class="select-pill" id="streak-mode-select" aria-label="Streak Mode">
-              <option value="want">₹0 Want Days</option>
+              <option value="want">₹0 Extra Days</option>
               <option value="strict">Strict ₹0 Total</option>
             </select>
           </div>
@@ -4252,6 +4488,16 @@
               <button class="btn btn-danger btn-sm" id="lock-disable-btn" type="button" style="display:none;">Off</button>
             </div>
           </div>
+          <div class="setting-row" id="lock-bio-row" style="display:none;">
+            <div>
+              <div class="setting-title">Fingerprint Unlock</div>
+              <div class="setting-desc" id="lock-bio-desc">Use fingerprint or PIN to unlock</div>
+            </div>
+            <label class="mini-switch" aria-label="Fingerprint Unlock">
+              <input type="checkbox" id="lock-bio-toggle" />
+              <span class="mini-switch-slider"></span>
+            </label>
+          </div>
           <div class="setting-row" id="lock-autolock-row" style="display:none;">
             <div>
               <div class="setting-title">Auto-Lock on Background</div>
@@ -4262,20 +4508,13 @@
               <span class="mini-switch-slider"></span>
             </label>
           </div>
-          <div class="setting-row" id="lock-now-row" style="display:none;">
-            <div>
-              <div class="setting-title">Lock App Now</div>
-              <div class="setting-desc">Test PIN screen immediately</div>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="lock-now-btn" type="button">Lock</button>
-          </div>
         </div>
 
         <div class="panel-card">
           <div class="setting-row">
             <div>
               <div class="setting-title">Import Bank Statement</div>
-              <div class="setting-desc">Auto-sort 1-month CSV / TXT / SMS</div>
+              <div class="setting-desc">Auto-sort 1-month PDF / CSV / TXT</div>
             </div>
             <button class="btn btn-primary btn-sm" id="settings-import-stmt-btn" type="button">Statement</button>
           </div>
@@ -4316,7 +4555,7 @@
         </div>
 
         <div style="text-align:center; padding:8px 0 6px; color:var(--text-muted); font-size:11.5px;">
-          <strong>Kaasu Flow</strong> v1.0.19 · 100% Offline &amp; Private<br/>
+          <strong>Kaasu Flow</strong> v1.0.20 · 100% Offline &amp; Private<br/>
           All data stays safely on your device.
         </div>
       </section>
@@ -4390,8 +4629,8 @@
         <div class="form-group" id="tx-spending-type-group">
           <span class="form-label">Spending Type</span>
           <div class="nw-toggle">
-            <button class="nw-btn active" data-spending="need" type="button">Need · Essential</button>
-            <button class="nw-btn" data-spending="want" type="button">Want · Impulse</button>
+            <button class="nw-btn active" data-spending="need" type="button">Must · Required</button>
+            <button class="nw-btn" data-spending="want" type="button">Extra · Optional</button>
           </div>
         </div>
 
@@ -4527,23 +4766,13 @@
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:10px;">
-          <label class="form-label" for="stmt-paste-input">Or paste 1-month statement / bank SMS lines</label>
-          <textarea class="stmt-textarea" id="stmt-paste-input" placeholder="Examples:&#10;20/12/2026, SWIGGY BANGALORE, 450, DR&#10;Debited Rs.1200 at HPCL PETROL on 18-12-2026&#10;Credited INR 45000 Salary on 01/12/2026"></textarea>
-        </div>
-
-        <div class="form-row" style="margin-bottom:10px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" for="stmt-wallet-select">Target Wallet</label>
-            <select class="form-input" id="stmt-wallet-select" style="padding:10px 12px; font-size:13px;">
-              <option value="Bank">🏦 Bank</option>
-              <option value="Credit Card">💳 Credit Card</option>
-              <option value="Cash">💵 Cash</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
-            <button class="btn btn-primary" id="stmt-parse-btn" type="button" style="width:100%; padding:11px 14px; font-size:13px;">Read &amp; Sort</button>
-          </div>
+        <div class="form-group" style="margin-bottom:6px;">
+          <label class="form-label" for="stmt-wallet-select">Target Wallet</label>
+          <select class="form-input" id="stmt-wallet-select" style="padding:10px 12px; font-size:13px;">
+            <option value="Bank">🏦 Bank</option>
+            <option value="Credit Card">💳 Credit Card</option>
+            <option value="Cash">💵 Cash</option>
+          </select>
         </div>
       </div>
 
@@ -4574,9 +4803,26 @@
           </label>
         </div>
 
-        <div class="section-head" style="margin:2px 2px 6px;">
+        <div class="section-head" style="margin:2px 2px 4px;">
           <span style="font-size:11.5px; color:var(--text-muted);" id="stmt-dup-note">Sorted newest first · edit any category</span>
           <button class="budget-reset-link" id="stmt-back-btn" type="button">Edit Input</button>
+        </div>
+
+        <div class="stmt-warn-banner" id="stmt-warn-banner" style="display:none;"></div>
+
+        <div class="stmt-debug-box" id="stmt-debug-box" style="display:none;">
+          <div class="stmt-debug-head">
+            <span>Import Diagnostics</span>
+            <button class="btn btn-secondary btn-sm" id="stmt-copy-debug-btn" type="button" style="padding:4px 9px; font-size:10.5px;">Copy Debug</button>
+          </div>
+          <div class="stmt-debug-meta" id="stmt-debug-meta"></div>
+          <div class="stmt-debug-list" id="stmt-debug-list"></div>
+        </div>
+
+        <div class="stmt-filter-row" id="stmt-filter-row">
+          <button class="stmt-filter-chip active" data-sfilter="all" type="button">All</button>
+          <button class="stmt-filter-chip" data-sfilter="review" type="button">Other / Check</button>
+          <button class="stmt-filter-chip" data-sfilter="dup" type="button">Duplicates</button>
         </div>
 
         <div class="stmt-preview-list" id="stmt-preview-list"></div>
@@ -4809,6 +5055,23 @@
         <button class="lock-key ghost" id="lock-clear-btn" type="button">Clear</button>
         <button class="lock-key" data-digit="0" type="button">0</button>
         <button class="lock-key ghost" id="lock-back-btn" type="button" aria-label="Backspace">⌫</button>
+      </div>
+      <div class="lock-bio-wrap" id="lock-bio-wrap">
+        <div class="lock-bio-divider">or</div>
+        <button class="lock-bio-btn" id="lock-bio-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+            <path d="M2 12a10 10 0 0 1 18-6" />
+            <path d="M2 16h.01" />
+            <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+            <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+          </svg>
+          <span>Use Fingerprint</span>
+        </button>
       </div>
     </div>
   </div>
@@ -5449,6 +5712,9 @@
       let catFormColor = CUSTOM_COLORS[0];
       let returnToTxSheetAfterCat = false;
       let stmtParsedItems = [];
+      let stmtPreviewFilter = 'all';
+      let stmtSkippedCount = 0;
+      let lastImportDebug = { mode: '', headerInfo: '', rowOrder: '', clusters: [], skippedCount: 0, skippedSamples: [] };
       let pendingPdfBuffer = null;
       let pdfJsLoadPromise = null;
       let hiSelectedBroker = 'Auto';
@@ -5902,8 +6168,8 @@
 
         if (!countEl) return;
         countEl.textContent = `${res.count} ${res.count === 1 ? 'Day' : 'Days'}`;
-        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Want Days)';
-        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Want';
+        subEl.textContent = isStrict ? 'No-spend streak (Strict ₹0 Total Days)' : 'No-spend streak (₹0 Extra Days)';
+        modeBtn.textContent = isStrict ? 'Strict ₹0' : '₹0 Extra';
 
         if (!res.hasHistory) {
           stateTag.textContent = 'Ready · log expenses to track';
@@ -5934,7 +6200,7 @@
         haptic();
         saveStreakMode(streakMode === 'want' ? 'strict' : 'want');
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       }
 
       // ================================================================
@@ -6055,7 +6321,7 @@
         }
         box.innerHTML = top.map((m, i) => {
           const modeLabel = m.wallet === 'Credit Card' ? 'Card' : m.wallet;
-          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Want' : 'Need'}` : '';
+          const tag = m.type === 'expense' ? ` · ${m.spendingType === 'want' ? 'Extra' : 'Must'}` : '';
           return `<button class="merchant-chip" type="button" data-midx="${i}" role="option">
             <span>${escapeHtml(m.title)}</span>
             <span class="merchant-chip-meta">${escapeHtml(m.category)} · ${escapeHtml(modeLabel)}${tag}</span>
@@ -6434,7 +6700,7 @@
               const modeTxt = t.type === 'transfer'
                 ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} → ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                 : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+              const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
               const amtTxt = t.type === 'transfer'
                 ? formatMoney(t.amount)
                 : `${t.type === 'income' ? '+' : '−'}${formatMoney(t.amount)}`;
@@ -6462,7 +6728,7 @@
             <div class="ps-kpi"><div class="ps-kpi-label">Cash Spent</div><div class="ps-kpi-val">${formatMoney(data.cashSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Card Spent</div><div class="ps-kpi-val">${formatMoney(data.cardSpent)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Bank Spent</div><div class="ps-kpi-val">${formatMoney(data.bankSpent)}</div></div>
-            <div class="ps-kpi"><div class="ps-kpi-label">Need vs Want</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
+            <div class="ps-kpi"><div class="ps-kpi-label">Must vs Extra</div><div class="ps-kpi-val">${formatMoney(data.needTotal)} / ${formatMoney(data.wantTotal)}</div></div>
             <div class="ps-kpi"><div class="ps-kpi-label">Budget Used</div><div class="ps-kpi-val">${data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set'}</div></div>
           </div>
           <div class="ps-section-title">Top 5 Categories</div>
@@ -6522,7 +6788,7 @@
             ['Cash Spent', pdfMoney(data.cashSpent)],
             ['Card Spent', pdfMoney(data.cardSpent)],
             ['Bank Spent', pdfMoney(data.bankSpent)],
-            ['Need / Want', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
+            ['Must / Extra', `${pdfMoney(data.needTotal)} / ${pdfMoney(data.wantTotal)}`],
             ['Budget Used', data.budgetUsedPct !== null ? `${data.budgetUsedPct}%` : 'Not set']
           ];
           const cols = 3, gap = 4, boxW = (pageW - 28 - gap * (cols - 1)) / cols, boxH = 14;
@@ -6574,7 +6840,7 @@
                 const modeTxt = t.type === 'transfer'
                   ? `${t.wallet === 'Credit Card' ? 'Card' : t.wallet} -> ${t.toWallet === 'Credit Card' ? 'Card' : (t.toWallet || '')}`
                   : (t.wallet === 'Credit Card' ? 'Card' : t.wallet);
-                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Want' : 'Need'));
+                const typeTxt = t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : (getSpendingType(t) === 'want' ? 'Extra' : 'Must'));
                 const amtTxt = t.type === 'transfer'
                   ? pdfMoney(t.amount)
                   : `${t.type === 'income' ? '+' : '-'}${pdfMoney(t.amount)}`;
@@ -6691,13 +6957,94 @@
         return `${Date.now().toString(16)}_${Math.random().toString(16).slice(2, 10)}`;
       }
 
+      let isBiometricPromptActive = false;
+      let bioCooldownUntil = 0;
+      let bioSetupMode = false;
+      let autoBioTriggered = false;
+      let bioAutoTimer = null;
+
+      function getBiometricStatus() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.isBiometricAvailable === 'function') {
+            const st = String(window.AndroidBridge.isBiometricAvailable() || '').trim();
+            if (st === 'available' || st === 'none_enrolled') return st;
+          }
+        } catch (e) {}
+        return 'unavailable';
+      }
+
+      function isBioAvailable() {
+        return getBiometricStatus() === 'available';
+      }
+
+      function triggerBiometricPrompt(isSetup) {
+        if (!isBioAvailable()) return false;
+        if (isBiometricPromptActive) return false;
+        if (!window.AndroidBridge || typeof window.AndroidBridge.promptBiometric !== 'function') return false;
+        bioSetupMode = Boolean(isSetup);
+        isBiometricPromptActive = true;
+        try {
+          window.AndroidBridge.promptBiometric(
+            isSetup ? 'Confirm Fingerprint' : 'Unlock Kaasu Flow',
+            isSetup ? 'Verify fingerprint to enable unlock' : 'Scan fingerprint or tap Use PIN'
+          );
+          return true;
+        } catch (e) {
+          isBiometricPromptActive = false;
+          bioSetupMode = false;
+          return false;
+        }
+      }
+
+      window.onBiometricResult = function (success, errMsg) {
+        const wasSetup = bioSetupMode;
+        bioSetupMode = false;
+        isBiometricPromptActive = false;
+        bioCooldownUntil = Date.now() + 1200;
+        const msg = String(errMsg || '').trim();
+
+        if (wasSetup) {
+          if (success) {
+            appLockCfg.biometricEnabled = true;
+            saveAppLockCfg();
+            haptic();
+            renderLockSettings();
+            showToast('Fingerprint Unlock enabled');
+          } else {
+            appLockCfg.biometricEnabled = false;
+            saveAppLockCfg();
+            renderLockSettings();
+            if (msg && !/^(use pin|cancel|canceled|cancelled|user canceled)/i.test(msg)) {
+              showToast(msg);
+            }
+          }
+          return;
+        }
+
+        if (success && isAppLocked) {
+          haptic();
+          unlockApp();
+          showToast('Unlocked');
+        } else if (isAppLocked) {
+          // Stay cleanly on lock screen so user can enter PIN or tap Use Fingerprint again
+          const sub = document.getElementById('lock-sub-msg');
+          if (sub && msg && !/^(use pin|cancel|canceled|cancelled|user canceled)/i.test(msg)) {
+            sub.textContent = msg;
+            setTimeout(() => { if (isAppLocked) updateLockoutUI(); }, 1800);
+          } else {
+            updateLockoutUI();
+          }
+        }
+      };
+
       function loadAppLockCfg() {
-        const def = { enabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
+        const def = { enabled: false, biometricEnabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
         try {
           const parsed = JSON.parse(localStorage.getItem(APP_LOCK_KEY) || 'null');
           if (!parsed || typeof parsed !== 'object') return def;
           return {
             enabled: Boolean(parsed.enabled && parsed.salt && parsed.hash),
+            biometricEnabled: Boolean(parsed.enabled && parsed.biometricEnabled),
             salt: String(parsed.salt || '').slice(0, 64),
             hash: String(parsed.hash || '').slice(0, 64),
             autoLock: parsed.autoLock !== false,
@@ -6744,15 +7091,19 @@
               appLockCfg.lockoutUntil = 0;
               appLockCfg.fails = 0;
               saveAppLockCfg();
-              if (sub) sub.textContent = 'Enter your 4-digit PIN';
+              if (sub) sub.textContent = (appLockCfg.biometricEnabled && isBioAvailable()) ? 'Use fingerprint or enter your 4-digit PIN' : 'Enter your 4-digit PIN';
               keys.forEach(k => { k.disabled = false; });
             } else if (sub) {
               sub.textContent = `Too many attempts · try in ${left}s`;
             }
           }, 500);
         } else {
-          if (sub) sub.textContent = 'Enter your 4-digit PIN';
+          if (sub) sub.textContent = (appLockCfg.biometricEnabled && isBioAvailable()) ? 'Use fingerprint or enter your 4-digit PIN' : 'Enter your 4-digit PIN';
           keys.forEach(k => { k.disabled = false; });
+        }
+        const bioWrap = document.getElementById('lock-bio-wrap');
+        if (bioWrap) {
+          bioWrap.classList.toggle('show', Boolean(appLockCfg.enabled && appLockCfg.biometricEnabled && isBioAvailable() && remaining <= 0));
         }
       }
 
@@ -6760,6 +7111,8 @@
         if (!appLockCfg.enabled) return;
         isAppLocked = true;
         lockBuffer = '';
+        autoBioTriggered = false;
+        clearTimeout(bioAutoTimer);
         document.documentElement.classList.add('app-locked');
         const ov = document.getElementById('app-lock-overlay');
         if (ov) ov.classList.add('open');
@@ -6767,10 +7120,21 @@
         if (shell) shell.setAttribute('aria-hidden', 'true');
         renderLockDots(false);
         updateLockoutUI();
+        // Auto-prompt fingerprint once when lock screen opens (guard prevents loops)
+        if (appLockCfg.biometricEnabled && isBioAvailable() && Date.now() >= appLockCfg.lockoutUntil && !autoBioTriggered) {
+          autoBioTriggered = true;
+          bioAutoTimer = setTimeout(() => {
+            if (isAppLocked && appLockCfg.biometricEnabled && !isBiometricPromptActive) {
+              triggerBiometricPrompt(false);
+            }
+          }, 220);
+        }
       }
 
       function unlockApp() {
         isAppLocked = false;
+        autoBioTriggered = false;
+        clearTimeout(bioAutoTimer);
         lockBuffer = '';
         appLockCfg.fails = 0;
         appLockCfg.lockoutUntil = 0;
@@ -6828,17 +7192,34 @@
         const setupBtn = document.getElementById('lock-setup-btn');
         const changeBtn = document.getElementById('lock-change-btn');
         const disableBtn = document.getElementById('lock-disable-btn');
+        const bioRow = document.getElementById('lock-bio-row');
+        const bioDesc = document.getElementById('lock-bio-desc');
+        const bioChk = document.getElementById('lock-bio-toggle');
         const autoRow = document.getElementById('lock-autolock-row');
-        const nowRow = document.getElementById('lock-now-row');
         const autoChk = document.getElementById('lock-auto-toggle');
         if (!desc) return;
         const on = appLockCfg.enabled;
-        desc.textContent = on ? 'Active · 4-digit offline PIN' : 'Off · protect balances offline';
+        const bioStatus = getBiometricStatus();
+        const bioReady = bioStatus === 'available';
+        desc.textContent = on
+          ? ((appLockCfg.biometricEnabled && bioReady) ? 'Active · PIN + Fingerprint' : 'Active · 4-digit offline PIN')
+          : 'Off · protect balances offline';
         setupBtn.style.display = on ? 'none' : 'inline-flex';
         changeBtn.style.display = on ? 'inline-flex' : 'none';
         disableBtn.style.display = on ? 'inline-flex' : 'none';
+        if (bioRow) bioRow.style.display = on ? 'flex' : 'none';
+        if (bioDesc) {
+          bioDesc.textContent = bioReady
+            ? 'Use fingerprint or PIN to unlock'
+            : (bioStatus === 'none_enrolled'
+              ? 'Enroll a fingerprint in phone Settings first'
+              : 'Only available in Android app / supported device');
+        }
+        if (bioChk) {
+          bioChk.disabled = !bioReady;
+          bioChk.checked = Boolean(on && appLockCfg.biometricEnabled && bioReady);
+        }
         autoRow.style.display = on ? 'flex' : 'none';
-        nowRow.style.display = on ? 'flex' : 'none';
         if (autoChk) autoChk.checked = appLockCfg.autoLock !== false;
       }
 
@@ -7237,13 +7618,13 @@
         if (curSpent === 0) {
           insight = 'Zero expenses logged in the last 15 days. Keep tracking daily for accurate pacing!';
         } else if (target > 0 && curSpent > target) {
-          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Want spend is ${wantPct}% (${formatMoney(curWant)}) — trim Wants to recover this month's budget.`;
+          insight = `Over 15-day target by ${formatMoney(curSpent - target)}. Extra spend is ${wantPct}% (${formatMoney(curWant)}) — trim Extra spending to recover this month's budget.`;
         } else if (target > 0) {
           insight = `On track! ${formatMoney(target - curSpent)} buffer left under your 15-day target (${Math.round((curSpent / target) * 100)}% used).`;
         } else if (wantPct >= 35) {
-          insight = `Want spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
+          insight = `Extra spending is ${wantPct}% (${formatMoney(curWant)}) in 15 days. Set a Monthly Budget in More to unlock target alerts.`;
         } else {
-          insight = `Healthy split! ${100 - wantPct}% went to Needs and ${wantPct}% to Wants over the last 15 days.`;
+          insight = `Healthy split! ${100 - wantPct}% went to Must and ${wantPct}% to Extra over the last 15 days.`;
         }
 
         return { startCur, endCur, curSpent, curIncome, curNeed, curWant, prevSpent, target, diffPct, wantPct, topCats, daysSince, daysUntilNext, insight };
@@ -7264,7 +7645,7 @@
           const good = r.diffPct <= 0;
           pillHtml = `<span class="bw-trend-pill ${good ? 'good' : 'warn'}">${good ? '↓' : '↑'} ${Math.abs(r.diffPct)}% vs prev 15d</span>`;
         } else {
-          pillHtml = `<span class="bw-trend-pill">Need ${100 - r.wantPct}% · Want ${r.wantPct}%</span>`;
+          pillHtml = `<span class="bw-trend-pill">Must ${100 - r.wantPct}% · Extra ${r.wantPct}%</span>`;
         }
         tw.innerHTML = pillHtml;
       }
@@ -7292,8 +7673,8 @@
             <div class="bw-kpi"><div class="bw-kpi-k">15d Income</div><div class="bw-kpi-v tabular val-income">${formatMoney(r.curIncome)}</div></div>
           </div>
           <div class="bw-grid" style="grid-template-columns:1fr 1fr;">
-            <div class="bw-kpi"><div class="bw-kpi-k">Needs (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
-            <div class="bw-kpi"><div class="bw-kpi-k">Wants (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Must (${100 - r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curNeed)}</div></div>
+            <div class="bw-kpi"><div class="bw-kpi-k">Extra (${r.wantPct}%)</div><div class="bw-kpi-v tabular">${formatMoney(r.curWant)}</div></div>
           </div>
           <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin:10px 0 4px;">Top 3 Categories</div>
           <div>${catHtml}</div>
@@ -8581,7 +8962,7 @@
           for (let i = 0; i < catRules.length; i++) {
             const rule = catRules[i];
             if (rule.type !== t.type) continue;
-            if (rule.keywords.some(kw => lower.includes(kw))) {
+            if (rule.keywords.some(kw => matchesKeyword(lower, kw))) {
               if (t.category !== rule.category) {
                 t.category = rule.category;
                 changed += 1;
@@ -8767,7 +9148,7 @@
         const customChipNames = ((state.customCategories && state.customCategories.expense) || [])
           .concat((state.customCategories && state.customCategories.income) || [])
           .map(c => c.id);
-        const baseChips = ['All', 'Expense', 'Income', 'Need', 'Want', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
+        const baseChips = ['All', 'Expense', 'Income', 'Must', 'Extra', 'Transfer', 'Food', 'Grocery', 'Petrol', 'Travel', 'Bills', 'Shopping', 'Medicines', 'Entertainment', 'Salary'];
         const chips = baseChips.concat(customChipNames.filter(n => !baseChips.includes(n)));
         const chipsEl = document.getElementById('filter-chips');
         chipsEl.innerHTML = chips.map(c =>
@@ -8786,8 +9167,8 @@
           .filter(t => {
             if (activeFilter === 'Income') return t.type === 'income';
             if (activeFilter === 'Expense') return t.type === 'expense';
-            if (activeFilter === 'Need') return t.type === 'expense' && getSpendingType(t) === 'need';
-            if (activeFilter === 'Want') return t.type === 'expense' && getSpendingType(t) === 'want';
+            if (activeFilter === 'Must') return t.type === 'expense' && getSpendingType(t) === 'need';
+            if (activeFilter === 'Extra') return t.type === 'expense' && getSpendingType(t) === 'want';
             if (activeFilter === 'Transfer') return t.type === 'transfer';
             if (activeFilter !== 'All') return t.category === activeFilter;
             return true;
@@ -8846,7 +9227,7 @@
           const cls = t.type === 'income' ? 'val-income' : 'val-expense';
           const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
           const nwBadge = t.type === 'expense'
-            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+            ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
             : '';
           return `
             <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -9167,7 +9548,7 @@
               const cls = t.type === 'income' ? 'val-income' : 'val-expense';
               const title = t.note ? escapeHtml(t.note) : escapeHtml(t.category);
               const nwBadge = t.type === 'expense'
-                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Want' : 'Need'}</span>`
+                ? `<span class="nw-badge ${getSpendingType(t)}">${getSpendingType(t) === 'want' ? 'Extra' : 'Must'}</span>`
                 : '';
               return `
                 <div class="tx-row" data-id="${escapeHtml(t.id)}">
@@ -9517,26 +9898,262 @@
       // ================================================================
       const CAT_KEYWORDS = {
         expense: [
-          { cat: 'Petrol', words: ['petrol', 'diesel', 'fuel', 'hpcl', 'iocl', 'bpcl', 'indian oil', 'bharat petroleum', 'shell ', 'petrol pump', 'bunk', 'ev charge'] },
-          { cat: 'Grocery', words: ['blinkit', 'zepto', 'instamart', 'bigbasket', 'dmart', 'd-mart', 'reliance smart', 'supermarket', 'grocery', 'groceries', 'vegetable', 'vegetables', 'fruits', 'milk', 'dairy', 'kirana', 'provision', 'more retail', 'nilgiris', 'jiomart', 'spencer'] },
-          { cat: 'Food', words: ['swiggy', 'zomato', 'domino', 'pizza', 'kfc', 'mcdonald', 'burger', 'starbucks', 'cafe', 'coffee', 'tea ', 'chai', 'restaurant', 'hotel', 'biryani', 'bakery', 'dining', 'canteen', 'mess', 'tiffin', 'snack', 'food', 'eatclub', 'subway'] },
-          { cat: 'Medicines', words: ['pharmacy', 'apollo', 'medplus', '1mg', 'pharmeasy', 'netmeds', 'hospital', 'clinic', 'doctor', 'medical', 'medicine', 'medicines', 'tablet', 'lab ', 'diagnostic', 'health', 'dental', 'optical', 'scan'] },
-          { cat: 'Travel', words: ['uber', 'ola ', 'olacabs', 'rapido', 'namma yatri', 'metro', 'irctc', 'railway', 'train', 'redbus', 'bus ', 'flight', 'indigo', 'air india', 'vistara', 'akasa', 'makemytrip', 'goibibo', 'cleartrip', 'toll', 'fastag', 'parking', 'auto ', 'cab ', 'ticket'] },
-          { cat: 'Bills', words: ['electricity', 'eb bill', 'tneb', 'bescom', 'msedcl', 'recharge', 'airtel', 'jio ', 'jiofiber', 'vodafone', 'vi ', 'broadband', 'act fibernet', 'wifi', 'internet', 'dth', 'tataplay', 'gas bill', 'lpg', 'indane', 'hp gas', 'bharatgas', 'water bill', 'rent', 'maintenance', 'insurance', 'lic ', 'emi', 'loan', 'credit card bill', 'utility', 'bill'] },
-          { cat: 'Entertainment', words: ['netflix', 'prime video', 'hotstar', 'jiohotstar', 'spotify', 'youtube', 'bookmyshow', 'pvr', 'inox', 'cinema', 'movie', 'theatre', 'concert', 'playstation', 'xbox', 'steam', 'game', 'gaming', 'disney', 'sony liv', 'zee5', 'outing', 'club'] },
-          { cat: 'Education', words: ['school', 'college', 'university', 'tuition', 'fees', 'course', 'udemy', 'coursera', 'book', 'books', 'stationery', 'exam', 'library', 'coaching', 'byju', 'unacademy'] },
-          { cat: 'Shopping', words: ['amazon', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zudio', 'westside', 'trends', 'pantaloons', 'shoppers stop', 'mall', 'store', 'cloth', 'clothes', 'apparel', 'shoe', 'shoes', 'croma', 'reliance digital', 'apple', 'samsung', 'decathlon', 'ikea'] }
+          { cat: 'Petrol', words: ['petrol', 'diesel', 'autofuel', 'fuel', 'hpcl', 'iocl', 'bpcl', 'indianoil', 'indian oil', 'bharat petroleum', 'hindustan petro', 'nayara', 'essar', 'jiobp', 'jio-bp', 'bunk', 'evcharge', 'ather', 'ola electric', 'cng', 'shell', 'hp'] },
+          { cat: 'Grocery', words: ['instamart', 'swiggy instamart', 'blinkit', 'zepto', 'bigbasket', 'bbnow', 'bbdaily', 'dmart', 'd-mart', 'jiomart', 'reliance smart', 'smart bazaar', 'more retail', 'nilgiris', 'pazhamudir', 'grace supermarket', 'ratnadeep', 'star bazaar', 'country delight', 'aavin', 'hatsun', 'milky mist', 'licious', 'freshtohome', 'tendercuts', 'supermarket', 'supermart', 'grocery', 'groceries', 'vegetable', 'fruits', 'kirana', 'provision', 'mandi', 'dairy', 'chicken', 'mutton', 'seafood', 'milk', 'meat', 'fish', 'eggs', 'egg', 'rice'] },
+          { cat: 'Food', words: ['swiggy', 'zomato', 'eatsure', 'dominos', 'domino', 'pizzahut', 'pizza hut', 'mcdonald', 'burger king', 'subway', 'starbucks', 'third wave', 'cafe coffee', 'coffee', 'tiffin', 'tiffen', 'bhavan', 'vilas', 'saravana bhavan', 'adyar ananda', 'murugan idli', 'sangeetha', 'geetham', 'biryani', 'briyani', 'parotta', 'shawarma', 'bakery', 'bakers', 'sweets', 'cool bar', 'canteen', 'restaurant', 'dhaba', 'dining', 'kitchen', 'barbeque', 'pizza', 'burger', 'snack', 'juice', 'tea', 'chai', 'kfc', 'ccd', 'mess', 'food', 'cafe', 'bake'] },
+          { cat: 'Medicines', words: ['apollo', 'apollo pharmacy', 'medplus', 'tata 1mg', 'pharmeasy', 'netmeds', 'truemeds', 'pharmacy', 'medical', 'medical store', 'medicine', 'medicines', 'tablet', 'hospital', 'clinic', 'doctor', 'diagnostic', 'thyrocare', 'metropolis', 'lal path', 'practo', 'dental', 'optical', 'lenskart', 'nursing', 'health', 'pharma', '1mg', 'lab', 'ent', 'ecg', 'mri'] },
+          { cat: 'Travel', words: ['olacabs', 'rapido', 'namma yatri', 'redtaxi', 'fasttrack', 'metro', 'cmrl', 'cumta', 'bmrc', 'dmrc', 'irctc', 'railway', 'train', 'redbus', 'abhibus', 'ksrtc', 'tnstc', 'setc', 'indigo', 'air india', 'akasa', 'spicejet', 'makemytrip', 'goibibo', 'cleartrip', 'yatra', 'ixigo', 'fastag', 'paytm fastag', 'nhai', 'parking', 'flight', 'airline', 'airport', 'workshop', 'tyres', 'puncher', 'uber', 'ola', 'cab', 'taxi', 'auto', 'bus', 'rail', 'toll', 'trip', 'tour'] },
+          { cat: 'Bills', words: ['tangedco', 'tnpdcl', 'tneb', 'bescom', 'msedcl', 'tata power', 'adani electricity', 'cesc', 'kseb', 'electricity', 'eb bill', 'cmwssb', 'bwssb', 'water bill', 'water tax', 'property tax', 'airtel', 'jiofiber', 'bsnl', 'vodafone', 'broadband', 'act fibernet', 'hathway', 'internet', 'postpaid', 'prepaid', 'recharge', 'amazon pay recharge', 'jio recharge', 'airtel recharge', 'tataplay', 'sun direct', 'dish tv', 'indane', 'hp gas', 'bharatgas', 'nobroker', 'mygate', 'maintenance', 'hdfc life', 'icici pru', 'star health', 'acko', 'policybazaar', 'insurance', 'bajaj finance', 'bajaj finserv', 'billdesk', 'bbps', 'utility', 'salon', 'saloon', 'parlour', 'courier', 'dtdc', 'bluedart', 'delhivery', 'xerox', 'jio', 'vi', 'eb', 'dth', 'd2h', 'lpg', 'gas', 'wifi', 'rent', 'lic', 'emi', 'loan', 'ach', 'nach', 'ecs', 'bill', 'tax'] },
+          { cat: 'Entertainment', words: ['netflix', 'prime video', 'amazon prime', 'jiohotstar', 'hotstar', 'disney', 'spotify', 'youtube', 'yt premium', 'google play', 'apple.com/bill', 'bookmyshow', 'district', 'pvr', 'inox', 'spi cinemas', 'sathyam', 'cinema', 'movie', 'theatre', 'concert', 'sony liv', 'zee5', 'sunnxt', 'steam', 'playstation', 'unipin', 'codashop', 'bgmi', 'roblox', 'gaming', 'ags', 'aha', 'psn', 'xbox', 'game', 'club'] },
+          { cat: 'Education', words: ['school', 'college', 'university', 'tuition', 'tnpsc', 'upsc', 'course', 'udemy', 'coursera', 'upgrad', 'scaler', 'unacademy', 'byju', 'allen', 'coaching', 'stationery', 'stationary', 'library', 'books', 'bookshop', 'crossword', 'higginbothams', 'institute', 'academy', 'exam', 'ssc', 'fees', 'fee'] },
+          { cat: 'Shopping', words: ['amazon', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zudio', 'westside', 'max fashion', 'lifestyle', 'trends', 'pantaloons', 'shoppers stop', 'decathlon', 'ikea', 'croma', 'reliance digital', 'poorvika', 'vijay sales', 'chennai silks', 'pothys', 'rmkv', 'saravana stores', 'textiles', 'silks', 'garments', 'apparel', 'clothes', 'clothing', 'footwear', 'shoes', 'fashion', 'jewellers', 'jewellery', 'hardware', 'traders', 'enterprises', 'superstore', 'stores', 'amzn', 'lulu', 'bata', 'puma', 'nike', 'zara', 'mall', 'mart', 'pos'] }
         ],
         income: [
-          { cat: 'Salary', words: ['salary', 'payroll', 'stipend', 'wages', 'neft sal', 'monthly sal', 'sal cr'] },
-          { cat: 'Freelance', words: ['freelance', 'consulting', 'invoice', 'upwork', 'fiverr', 'client', 'design gig', 'project pay'] },
-          { cat: 'Refund', words: ['refund', 'cashback', 'reversal', 'chargeback', 'returned', 'reward credit'] },
-          { cat: 'Interest', words: ['interest', 'int.pd', 'sb int', 'dividend', 'fd int', 'rd int'] },
-          { cat: 'Rental', words: ['rent received', 'rental', 'tenant', 'lease'] },
-          { cat: 'Gift', words: ['gift', 'bonus', 'festival'] },
-          { cat: 'Business', words: ['sales', 'settlement', 'merchant', 'revenue', 'business'] }
+          { cat: 'Salary', words: ['salary', 'sal cr', 'neft sal', 'payroll', 'stipend', 'wages'] },
+          { cat: 'Freelance', words: ['freelance', 'consulting', 'invoice', 'upwork', 'fiverr'] },
+          { cat: 'Refund', words: ['refund', 'reversal', 'cashback', 'reward credit'] },
+          { cat: 'Interest', words: ['interest', 'int.pd', 'int cr', 'sbint', 'dividend', 'ach c', 'fd int', 'rd int'] },
+          { cat: 'Rental', words: ['rent received', 'rental', 'tenant'] },
+          { cat: 'Gift', words: ['bonus'] },
+          { cat: 'Business', words: ['settlement', 'payout'] }
         ]
       };
+
+      // Low-weight local generic suffixes: any specific brand/category keyword always overrides them
+      const LOW_WEIGHT_KW_SET = new Set(['stores', 'traders', 'enterprises', 'pos', 'mart']);
+      const GENERIC_KW_SET = new Set([
+        'food', 'snack', 'cafe', 'tea', 'chai', 'coffee', 'kitchen', 'fuel', 'bunk', 'cng',
+        'lab', 'health', 'medical', 'dairy', 'meat', 'milk', 'fish', 'eggs', 'egg', 'rice',
+        'bus', 'auto', 'cab', 'taxi', 'rail', 'toll', 'trip', 'tour', 'bill', 'tax',
+        'vi', 'jio', 'eb', 'rent', 'lic', 'dth', 'd2h', 'lpg', 'gas', 'wifi', 'emi', 'loan', 'utility',
+        'mall', 'game', 'club', 'fees', 'fee', 'amazon', 'amzn', 'movie', 'cinema', 'books',
+        'school', 'college', 'course', 'exam', 'recharge', 'ach', 'nach', 'ecs', 'bbps', 'billdesk'
+      ]);
+      const AGGREGATOR_KW_SET = new Set(['amazon', 'amzn', 'swiggy']);
+      // Tier B explicit ambiguous words (strict delimiter boundary even when >= 5 chars)
+      const TIER_B_AMBIGUOUS = new Set([
+        'store', 'stores', 'apple', 'watch', 'water', 'power', 'cards', 'hotel', 'point', 'scan', 'book'
+      ]);
+      const NOISE_HISTORY_TOKENS = new Set([
+        'stores', 'store', 'traders', 'enterprises', 'shop', 'india', 'private', 'limited',
+        'services', 'online', 'payment', 'order', 'bill', 'bank', 'super', 'market'
+      ]);
+      const DISCRETIONARY_SUB_RE = /(swiggy|zomato|eatsure|dominos|domino|pizza\s*hut|pizzahut|mcdonald|mcdonalds|burger\s*king|subway|starbucks|third\s*wave|cafe\s*coffee|biryani|briyani|bakery|bakers|sweets|barbeque|netflix|prime\s*video|amazon\s*prime|amazonprime|primevideo|hotstar|jiohotstar|disney|spotify|youtube|yt\s*premium|bookmyshow|cinema|movie|concert|steam|playstation|unipin|codashop|bgmi|roblox|myntra|ajio|nykaa|zudio|westside|uniqlo)/i;
+      const DISCRETIONARY_SHORT_RE = /(^|[^a-z0-9])(kfc|ccd|pvr|inox|ags|psn|xbox|puma|nike|zara|mall)([^a-z0-9]|$)/i;
+
+      function escapeRegExp(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function normalizeMatchCopy(rawLower) {
+        return String(rawLower || '').replace(/[\/\-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function hasBoundaryMatch(lowerText, term) {
+        const t = String(term || '').trim().toLowerCase();
+        if (!t) return false;
+        const re = new RegExp(`(^|[^a-z0-9])${escapeRegExp(t)}([^a-z0-9]|$)`, 'i');
+        return re.test(lowerText);
+      }
+
+      // Two-Tier Keyword Matcher:
+      // - Tier B (strict delimiter boundary): keywords <= 4 chars or explicit ambiguous words
+      // - Tier A (safe substring): distinctive words >= 5 chars or multi-word phrases (handles glued UPI names like SWIGGYORDER, BLINKITCOM, HPCLPETROLBUNK)
+      function matchesKeyword(haystack, keyword, preNormHaystack) {
+        const kw = String(keyword || '').trim().toLowerCase();
+        if (!kw) return false;
+        const hay = String(haystack || '').toLowerCase();
+        if (!hay) return false;
+        if (kw.length <= 4 || TIER_B_AMBIGUOUS.has(kw)) {
+          return hasBoundaryMatch(hay, kw);
+        }
+        if (hay.includes(kw)) return true;
+        if (kw.includes(' ') || kw.includes('-')) {
+          const norm = preNormHaystack !== undefined ? preNormHaystack : normalizeMatchCopy(hay);
+          const normKw = normalizeMatchCopy(kw);
+          if (normKw && norm.includes(normKw)) return true;
+        }
+        // Tolerate tiny PDF.js space splits (e.g. "GOOGLE P LAY" / "U TIB0000100") for distinctive long keywords
+        const compactKw = kw.replace(/[\s\-]+/g, '');
+        if (compactKw.length >= 8) {
+          const compactHay = hay.replace(/[\s\-_\/]+/g, '');
+          if (compactHay.includes(compactKw)) return true;
+        }
+        return false;
+      }
+
+      const BANK_CODE_SET = new Set([
+        'YESB', 'SBIN', 'ICIC', 'HDFC', 'UTIB', 'KKBK', 'CNRB', 'IDIB', 'BARB', 'PUNB',
+        'IOBA', 'INDB', 'MAHB', 'FDRL', 'KARB', 'SCBL', 'CITI', 'HSBC', 'PYTM', 'AIRP',
+        'JIOP', 'IPOS', 'UBIN', 'BKID', 'CBIN', 'UCBA', 'PSIB', 'YES', 'SBI', 'AXIS',
+        'ICICI', 'KOTAK', 'CANARA', 'INDIAN', 'IBKL', 'IDFC', 'IDFB'
+      ]);
+      const FILLER_TOKEN_SET = new Set([
+        'UPI', 'DR', 'CR', 'P2M', 'P2A', 'PYTM', 'RAZORPAY', 'RZP', 'BILLDESK', 'PAYU',
+        'CCAVENUE', 'CASHFREE', 'PHONEPE', 'GPAY', 'PAYTM', 'BHARATPE', 'NA', 'NULL',
+        'PAYMENT', 'PAY', 'ORDER', 'TXN', 'TRANSFER', 'SENT', 'USING', 'IMPS', 'NEFT',
+        'RTGS', 'POS', 'INB', 'MBK', 'MOB', 'REF', 'NO', 'REV', 'TO', 'BY', 'FROM', 'AT'
+      ]);
+      const ACRONYM_UPPER_SET = new Set([
+        'HPCL', 'IOCL', 'BPCL', 'TANGEDCO', 'TNPDCL', 'TNEB', 'BESCOM', 'MSEDCL', 'KSEB',
+        'CMWSSB', 'BWSSB', 'CMRL', 'CUMTA', 'BMRC', 'DMRC', 'IRCTC', 'KSRTC', 'TNSTC',
+        'SETC', 'NHAI', 'ATM', 'EB', 'EMI', 'SIP', 'LIC', 'DTH', 'LPG', 'CNG', 'EV', 'CC',
+        'CRED', 'BBPS', 'HDFC', 'SBI', 'ICICI', 'IDFC', 'BSNL', 'KFC', 'PVR', 'INOX', 'A2B',
+        'BGMI', 'PSN', 'CCD', 'RMKV', 'AGS', 'SPI', 'VI', 'ACT', 'HP', 'NPS', 'PPF', 'EPF', 'RD', 'FD'
+      ]);
+
+      function titleCaseBankText(str) {
+        return String(str || '')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(w => {
+            if (ACRONYM_UPPER_SET.has(w.toUpperCase())) return w.toUpperCase();
+            if (/^\d/.test(w)) return w;
+            return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          })
+          .join(' ');
+      }
+
+      function isNoiseMerchantToken(tok) {
+        const t = String(tok || '').trim();
+        if (!t || t.length < 2) return true;
+        const up = t.toUpperCase();
+        if (/^\d{4,}$/.test(t)) return true;
+        if (/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(t)) return true; // IFSC
+        if (/^[A-Z0-9]{12,}$/i.test(t) && /\d/.test(t)) return true; // Long txn ref
+        if (/^X{2,}\d+/i.test(t) || /^\*{2,}\d+/.test(t) || /^\d{4}X+\d{4}$/i.test(t)) return true; // Masked card/ac
+        if (BANK_CODE_SET.has(up)) return true;
+        if (FILLER_TOKEN_SET.has(up)) return true;
+        return false;
+      }
+
+      function cleanBankNarration(rawDesc) {
+        const raw = String(rawDesc || '').replace(/\s+/g, ' ').trim();
+        if (!raw) return 'Statement Entry';
+
+        // 1. ATM cash withdrawals
+        if (/\b(atm\s*wdl|atw\/|atm\s*cash|cash\s*wdl|atm\s*withdrawal|cash\s*withdrawal)\b/i.test(raw)) {
+          return 'ATM Cash Withdrawal';
+        }
+
+        // 2. UPI/DR/<ref>/<MERCHANT>/<BANK>/<vpa>/<remark>
+        if (/^UPI\s*\//i.test(raw)) {
+          const parts = raw.split('/').map(s => s.trim()).filter(Boolean);
+          let vpaFallback = '';
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i];
+            if (seg.includes('@')) {
+              if (!vpaFallback) vpaFallback = seg.split('@')[0].replace(/[\.\-_]+/g, ' ').trim();
+              continue;
+            }
+            if (isNoiseMerchantToken(seg)) continue;
+            // Clean trailing reference codes inside a segment
+            const cleanedSeg = seg.replace(/\b\d{6,}\b/g, ' ').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanedSeg.length >= 2) return titleCaseBankText(cleanedSeg).slice(0, 60);
+          }
+          if (vpaFallback.length >= 2) return titleCaseBankText(vpaFallback).slice(0, 60);
+        }
+
+        // 3. UPI-<MERCHANT>-<vpa>-<ref>... or UPI-<ref>-<MERCHANT>-<BANK>
+        if (/^UPI[\s\-]/i.test(raw)) {
+          const parts = raw.split(/[\-]+/).map(s => s.trim()).filter(Boolean);
+          let vpaFallback = '';
+          const good = [];
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i];
+            if (seg.includes('@')) {
+              if (!vpaFallback) vpaFallback = seg.split('@')[0].replace(/[\.\-_]+/g, ' ').trim();
+              continue;
+            }
+            if (isNoiseMerchantToken(seg)) continue;
+            const cleanedSeg = seg.replace(/\b\d{6,}\b/g, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanedSeg.length >= 2) good.push(cleanedSeg);
+          }
+          if (good.length) return titleCaseBankText(good[0]).slice(0, 60);
+          if (vpaFallback.length >= 2) return titleCaseBankText(vpaFallback).slice(0, 60);
+        }
+
+        // 4. POS <card> <MERCHANT> <CITY>
+        if (/^POS[\s\/\-]/i.test(raw)) {
+          const cleanedPos = raw
+            .replace(/^POS(?:\/DEBIT|\/PURCHASE)?[\s\/\-]+/i, '')
+            .replace(/\b(?:\d{4}[X*]{2,}\d{3,4}|[X*]{4,}\d{4})\b/gi, ' ')
+            .replace(/\b\d{6,}\b/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleanedPos.length >= 2) return titleCaseBankText(cleanedPos).slice(0, 60);
+        }
+
+        // 5. IMPS/<ref>/<NAME> or NEFT-<ref>-<NAME> or RTGS-...
+        if (/^(?:IMPS|NEFT|RTGS)[\s\/\-]/i.test(raw)) {
+          const parts = raw.split(/[\/\-]+/).map(s => s.trim()).filter(Boolean);
+          const good = [];
+          for (let i = 1; i < parts.length; i++) {
+            const seg = parts[i]
+              .replace(/^(?:CR|DR|INB|MOB|MBK)\s+/i, '')
+              .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, ' ')
+              .replace(/\b\d{6,}\b/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!seg || isNoiseMerchantToken(seg)) continue;
+            if (seg.length >= 2) good.push(seg);
+          }
+          if (good.length) return titleCaseBankText(good.slice(0, 2).join(' ')).slice(0, 60);
+        }
+
+        // 6. ACH D-<NAME> / ACH C-<NAME> / NACH-<NAME> / ECS-<NAME>
+        if (/^(?:ACH[\s\-]*[DC]?|NACH|ECS)[\s\-:\/]/i.test(raw)) {
+          const cleanedAch = raw
+            .replace(/^(?:ACH[\s\-]*[DC]?|NACH|ECS)(?:[\s\-:\/]+(?:DR|CR))?[\s\-:\/]*/i, '')
+            .replace(/[\-\s]+\d{5,}\b/g, ' ')
+            .replace(/\b\d{6,}\b/g, ' ')
+            .replace(/[\-_\/|]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleanedAch.length >= 2) return titleCaseBankText(cleanedAch).slice(0, 60);
+        }
+
+        // 7. Generic cleanup for all other narrations
+        const generic = raw
+          .replace(/\S+@\S+/g, ' ')
+          .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, ' ')
+          .replace(/\bref(?:\s*no\.?)?\s*\S+/gi, ' ')
+          .replace(/\b\d{6,}\b/g, ' ')
+          .replace(/\b(upi|dr|cr)\b/gi, ' ')
+          .replace(/[\-_\/|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return (generic ? titleCaseBankText(generic) : raw).slice(0, 60);
+      }
+
+      function detectTransferHint(rawDesc, type) {
+        if (type !== 'expense') return null;
+        const s = String(rawDesc || '').trim();
+        if (!s) return null;
+        if (/\b(atm\s*wdl|atw\/|atm\s*cash|cash\s*wdl|atm\s*withdrawal|cash\s*withdrawal|atmwdl|cashwdl)\b/i.test(s)) {
+          return { toWallet: 'Cash', label: 'Transfer? → Cash' };
+        }
+        if (/\b(cred\s*club|cred\.club|credclub|cc\s*payment|cc\s*bill|ccbill|credit\s*card\s*bill|creditcardbill|credit\s*card\s*payment|billpay\s*cc|card\s*bill\s*pay|sbi\s*card\s*pay|hdfc\s*cc|icici\s*cc|axis\s*cc)\b/i.test(s)) {
+          return { toWallet: 'Credit Card', label: 'Transfer? → Credit Card' };
+        }
+        if (/\b(self\s*transfer|selftransfer|own\s*account|ownaccount|own\s*a\/?c|transfer\s*to\s*self|to\s*own\s*ac|internal\s*transfer)\b/i.test(s)) {
+          return { toWallet: 'Bank', label: 'Transfer? → Self' };
+        }
+        return null;
+      }
+
+      function inferSpendingType(rawDesc, category, historySpendingType) {
+        if (historySpendingType === 'need' || historySpendingType === 'want') {
+          return historySpendingType;
+        }
+        if (category === 'Entertainment' || category === 'Shopping') return 'want';
+        if (category === 'Grocery' || category === 'Petrol' || category === 'Medicines' || category === 'Bills' || category === 'Education' || category === 'Travel') {
+          return 'need';
+        }
+        const s = String(rawDesc || '');
+        if ((DISCRETIONARY_SUB_RE.test(s) || DISCRETIONARY_SHORT_RE.test(s)) && !/instamart/i.test(s)) return 'want';
+        return 'need';
+      }
 
       const MONTH_MAP = {
         jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
@@ -9582,46 +10199,326 @@
         return null;
       }
 
-      function parseCleanAmount(raw) {
-        if (raw === null || raw === undefined) return NaN;
-        let s = String(raw).trim();
-        if (!s || s === '-' || s === '--') return NaN;
+      function normalizeAmountText(raw) {
+        return String(raw === null || raw === undefined ? '' : raw)
+          .replace(/[\u2212\u2013\u2014\u2012\u2015\uFE63\uFF0D]/g, '-')
+          .replace(/[\u00A0\u2007\u202F]/g, ' ')
+          .trim();
+      }
+
+      function parseSignedAmount(raw) {
+        const empty = { value: NaN, abs: NaN, sign: 0, hasDr: false, hasCr: false, hasPlus: false };
+        if (raw === null || raw === undefined) return empty;
+        let s = normalizeAmountText(raw);
+        if (!s || /^(-+|nil|n\/?a|null)$/i.test(s)) return empty;
+
+        // Detect DR / CR markers BEFORE stripping (handles 500.00DR, DR500, 500.00(DR), (500.00)Dr)
+        const hasDr = /(^|[^a-z])(dr|debit|debited|withdrawal|wdl)([^a-z]|$)/i.test(s);
+        const hasCr = /(^|[^a-z])(cr|credit|credited|deposit|dep)([^a-z]|$)/i.test(s);
+
+        // Strip DR/CR/debit/credit tokens (including parenthesized (DR)/(CR)) BEFORE checking accounting parens
+        s = s
+          .replace(/\(\s*(?:dr|cr|debit|debited|credit|credited|withdrawal|wdl|deposit|dep)\.?\s*\)/gi, '')
+          .replace(/(^|[^a-z])(dr|cr|debit|debited|credit|credited|withdrawal|wdl|deposit|dep)\.?([^a-z]|$)/gi, '$1$3');
+
+        // Strip currency symbols/codes and spaces
+        s = s
+          .replace(/(?:rs\.?|inr|usd|eur|gbp)/gi, '')
+          .replace(/[₹$€£]/g, '')
+          .replace(/\s+/g, '')
+          .trim();
+
+        if (!s || /^-+$/.test(s)) return empty;
+
         let neg = false;
-        if (/^\(.*\)$/.test(s)) {
+        let hasPlus = false;
+        // Parenthesized negative: (1,200.00)
+        if (/^\([^()]+\)$/.test(s)) {
           neg = true;
-          s = s.slice(1, -1);
+          s = s.slice(1, -1).trim();
         }
-        s = s.replace(/[₹$€£,\s]/g, '').replace(/(rs\.?|inr|usd|eur|gbp|cr\.?|dr\.?)/gi, '');
-        if (!s) return NaN;
-        const val = parseFloat(s);
-        if (!Number.isFinite(val)) return NaN;
-        return neg ? -Math.abs(val) : val;
+        // Leading sign: -500.00, +500.00
+        if (s.startsWith('-')) {
+          neg = true;
+          s = s.slice(1);
+        } else if (s.startsWith('+')) {
+          hasPlus = true;
+          s = s.slice(1);
+        }
+        // Trailing sign: 500.00-, 1,250.00-, 500.00+
+        if (s.endsWith('-')) {
+          neg = true;
+          s = s.slice(0, -1);
+        } else if (s.endsWith('+')) {
+          hasPlus = true;
+          s = s.slice(0, -1);
+        }
+
+        // Normalize Indian/US grouping vs European decimal comma
+        if (/,\d{1,2}$/.test(s) && !s.includes('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else if (/\.\d{3},\d{1,2}$/.test(s)) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+
+        if (!s || !/^\d+(?:\.\d+)?$/.test(s)) return empty;
+        const abs = parseFloat(s);
+        if (!Number.isFinite(abs)) return empty;
+        if (abs === 0) return { value: 0, abs: 0, sign: 0, hasDr, hasCr, hasPlus };
+        return {
+          value: neg ? -abs : abs,
+          abs,
+          sign: neg ? -1 : 1,
+          hasDr,
+          hasCr,
+          hasPlus
+        };
+      }
+
+      function parseCleanAmount(raw) {
+        return parseSignedAmount(raw).value;
+      }
+
+      function resolveTypesWithRunningBalance(rows, forceVerifyFlip) {
+        if (!Array.isArray(rows) || rows.length < 2) return rows;
+        const balRows = rows.filter(r => Number.isFinite(r.bal));
+        if (balRows.length < 2) return rows;
+
+        // Detect statement order (ascending oldest->newest vs descending newest->oldest)
+        let ascMatches = 0, descMatches = 0;
+        for (let i = 1; i < rows.length; i++) {
+          const prev = rows[i - 1], cur = rows[i];
+          if (!Number.isFinite(prev.bal) || !Number.isFinite(cur.bal)) continue;
+          const curAmt = Number(cur.amount) || 0;
+          const prevAmt = Number(prev.amount) || 0;
+          if (curAmt > 0 && Math.abs(Math.abs(cur.bal - prev.bal) - curAmt) <= Math.max(0.05, curAmt * 0.02)) ascMatches += 1;
+          if (prevAmt > 0 && Math.abs(Math.abs(prev.bal - cur.bal) - prevAmt) <= Math.max(0.05, prevAmt * 0.02)) descMatches += 1;
+        }
+        const firstDate = rows[0].date || '';
+        const lastDate = rows[rows.length - 1].date || '';
+        const isDesc = descMatches > ascMatches || (descMatches === ascMatches && firstDate > lastDate);
+        rows._order = isDesc ? 'desc' : 'asc';
+
+        const walk = isDesc
+          ? Array.from({ length: rows.length }, (_, k) => rows.length - 1 - k)
+          : Array.from({ length: rows.length }, (_, k) => k);
+
+        let prevBal = NaN;
+        for (let step = 0; step < walk.length; step++) {
+          const r = rows[walk[step]];
+          if (Number.isFinite(r.bal) && Number.isFinite(prevBal)) {
+            const delta = Math.round((r.bal - prevBal) * 100) / 100;
+            const absDelta = Math.abs(delta);
+            // Case 1: missing amount but valid consecutive closing balance -> recover debit/credit from delta!
+            if ((!Number.isFinite(r.amount) || r.amount <= 0) && absDelta >= 0.01 && absDelta <= MAX_AMOUNT && r.rawDesc && r.rawDesc.length >= 2) {
+              r.amount = absDelta;
+              r.type = delta < 0 ? 'expense' : 'income';
+              r.typeExplicit = true;
+              r.recoveredByBal = true;
+            } else if (Number.isFinite(r.amount) && r.amount > 0 && Math.abs(absDelta - r.amount) <= Math.max(0.05, r.amount * 0.001)) {
+              // Case 2: exact balance delta confirms direction (flips mis-columned debits like +₹2 when balance dropped ₹2!)
+              if (forceVerifyFlip || !r.typeExplicit) {
+                r.type = delta < 0 ? 'expense' : 'income';
+                r.typeExplicit = true;
+              }
+            } else if (!r.typeExplicit && absDelta >= 0.01 && Math.abs(absDelta - r.amount) <= Math.max(2, r.amount * 0.02)) {
+              r.type = delta < 0 ? 'expense' : 'income';
+              r.typeExplicit = true;
+            }
+          }
+          if (Number.isFinite(r.bal)) prevBal = r.bal;
+        }
+        return rows;
+      }
+
+      function logSkippedImportRow(reason, rawInfo, debugBucket) {
+        try {
+          console.warn('[KaasuFlow Import Skipped]', reason, rawInfo);
+          if (debugBucket && debugBucket.length < 10) {
+            const rawStr = typeof rawInfo === 'string'
+              ? rawInfo
+              : (rawInfo && (rawInfo.line || rawInfo.raw || rawInfo.desc || JSON.stringify(rawInfo)));
+            debugBucket.push({ reason: String(reason || 'skipped'), text: String(rawStr || '').replace(/\s+/g, ' ').trim().slice(0, 140) });
+          }
+        } catch (e) {}
       }
 
       function autoCategorize(desc, type) {
-        const lower = ` ${String(desc || '').toLowerCase()} `;
-        // 0. Check user keyword categorisation rules first
-        const validIds = (type === 'income' ? getIncomeCats() : getExpenseCats()).map(c => c.id);
+        const raw = String(desc || '').trim();
+        const lower = raw.toLowerCase();
+        const cleanedNote = cleanBankNarration(raw);
+        const lowerNote = cleanedNote.toLowerCase().trim();
+        const normRaw = normalizeMatchCopy(lower);
+        const normNote = normalizeMatchCopy(lowerNote);
+        const txType = type === 'income' ? 'income' : 'expense';
+        const validIds = (txType === 'income' ? getIncomeCats() : getExpenseCats()).map(c => c.id);
+
+        // 1. User keyword categorisation rules (check both rawDesc and cleaned note)
         for (let i = 0; i < catRules.length; i++) {
           const r = catRules[i];
-          if (r.type !== type || !validIds.includes(r.category)) continue;
-          if (r.keywords.some(kw => lower.includes(kw))) return r.category;
-        }
-        // 1. Check user custom categories next so personal tags win!
-        const customList = ((state.customCategories && state.customCategories[type]) || []);
-        for (let i = 0; i < customList.length; i++) {
-          const name = customList[i].id.toLowerCase();
-          if (name.length >= 2 && lower.includes(name)) return customList[i].id;
-        }
-        // 2. Match curated Indian & global merchant keywords
-        const rules = CAT_KEYWORDS[type] || [];
-        for (let i = 0; i < rules.length; i++) {
-          const rule = rules[i];
-          for (let j = 0; j < rule.words.length; j++) {
-            if (lower.includes(rule.words[j])) return rule.cat;
+          if (r.type !== txType || !validIds.includes(r.category)) continue;
+          if (r.keywords.some(kw => matchesKeyword(lower, kw, normRaw) || (lowerNote && matchesKeyword(lowerNote, kw, normNote)))) {
+            return {
+              category: r.category,
+              source: 'rule',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, r.category, null) : 'need'
+            };
           }
         }
-        return 'Other';
+
+        // 2. Past merchant history (exact cleaned merchant name, then distinctive token >= 4 chars)
+        if (merchantIndex && merchantIndex.size > 0 && raw.length >= 2) {
+          const exactHit = lowerNote ? merchantIndex.get(lowerNote) : null;
+          if (exactHit && exactHit.type === txType && validIds.includes(exactHit.category)) {
+            return {
+              category: exactHit.category,
+              source: 'history',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, exactHit.category, exactHit.spendingType) : 'need'
+            };
+          }
+          let bestHist = null;
+          let bestHistScore = 0;
+          merchantIndex.forEach(m => {
+            if (m.type !== txType || !validIds.includes(m.category)) return;
+            if (!m.key || m.key.length < 4) return;
+            if (matchesKeyword(lower, m.key, normRaw)) {
+              const sc = m.key.length * 10 + Math.min(m.count || 1, 10) + 100;
+              if (sc > bestHistScore) { bestHistScore = sc; bestHist = m; }
+              return;
+            }
+            const tokens = m.key.split(/\s+/).filter(tk => tk.length >= 4 && !NOISE_HISTORY_TOKENS.has(tk) && !LOW_WEIGHT_KW_SET.has(tk));
+            if (tokens.some(tk => tk.length >= 5 && matchesKeyword(lower, tk, normRaw))) {
+              const bestTokLen = Math.max(...tokens.filter(tk => tk.length >= 5 && matchesKeyword(lower, tk, normRaw)).map(tk => tk.length));
+              const sc = bestTokLen * 8 + Math.min(m.count || 1, 10);
+              if (sc > bestHistScore) { bestHistScore = sc; bestHist = m; }
+            }
+          });
+          if (bestHist) {
+            return {
+              category: bestHist.category,
+              source: 'history',
+              spendingType: txType === 'expense' ? inferSpendingType(raw, bestHist.category, bestHist.spendingType) : 'need'
+            };
+          }
+        }
+
+        // 3. User custom categories (Tier B for <= 4 chars, Tier A for >= 5 chars)
+        const customList = ((state.customCategories && state.customCategories[txType]) || []);
+        let bestCustom = null;
+        for (let i = 0; i < customList.length; i++) {
+          const name = String(customList[i].id || '').trim();
+          if (name.length >= 2 && matchesKeyword(lower, name, normRaw)) {
+            if (!bestCustom || name.length > bestCustom.length) bestCustom = name;
+          }
+        }
+        if (bestCustom) {
+          return {
+            category: bestCustom,
+            source: 'custom',
+            spendingType: txType === 'expense' ? inferSpendingType(raw, bestCustom, null) : 'need'
+          };
+        }
+
+        // 4. Scored built-in CAT_KEYWORDS (specific combos & brands beat generic suffixes)
+        const rules = CAT_KEYWORDS[txType] || [];
+        let bestCat = null;
+        let bestScore = 0;
+        let bestLen = 0;
+        for (let i = 0; i < rules.length; i++) {
+          const rule = rules[i];
+          if (!validIds.includes(rule.cat)) continue;
+          let catScore = 0;
+          let hitCount = 0;
+          let maxTermLen = 0;
+          for (let j = 0; j < rule.words.length; j++) {
+            const term = rule.words[j].trim().toLowerCase();
+            if (!term || !matchesKeyword(lower, term, normRaw)) continue;
+            hitCount += 1;
+            const wordCount = term.split(/[\s\-]+/).filter(Boolean).length;
+            let weight;
+            if (LOW_WEIGHT_KW_SET.has(term)) {
+              weight = 1;
+            } else if (wordCount >= 2) {
+              weight = wordCount * 22 + term.length * 2;
+            } else if (GENERIC_KW_SET.has(term)) {
+              weight = 8 + term.length;
+            } else if (AGGREGATOR_KW_SET.has(term)) {
+              weight = 20 + term.length;
+            } else {
+              weight = 26 + term.length * 2;
+            }
+            if (weight > catScore) catScore = weight;
+            if (term.length > maxTermLen) maxTermLen = term.length;
+          }
+          if (hitCount > 0) {
+            const totalScore = catScore + (catScore > 1 ? Math.min((hitCount - 1) * 5, 15) : 0);
+            if (totalScore > bestScore || (totalScore === bestScore && maxTermLen > bestLen)) {
+              bestScore = totalScore;
+              bestLen = maxTermLen;
+              bestCat = rule.cat;
+            }
+          }
+        }
+        if (bestCat) {
+          return {
+            category: bestCat,
+            source: 'auto',
+            spendingType: txType === 'expense' ? inferSpendingType(raw, bestCat, null) : 'need'
+          };
+        }
+
+        return {
+          category: 'Other',
+          source: 'none',
+          spendingType: txType === 'expense' ? inferSpendingType(raw, 'Other', null) : 'need'
+        };
+      }
+
+      function buildParsedStmtEntry(date, type, amount, rawDescInput, fallbackNote) {
+        const safeAmt = sanitizeAmount(Math.abs(Number(amount)));
+        if (!safeAmt || safeAmt <= 0) {
+          logSkippedImportRow('non-positive-amount', { date, type, amount, rawDescInput });
+          return null;
+        }
+        const safeType = type === 'income' ? 'income' : (type === 'transfer' ? 'transfer' : 'expense');
+        const rawDesc = String(rawDescInput || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+        const note = sanitizeText(cleanBankNarration(rawDesc || fallbackNote || 'Statement Entry'), 60);
+        const autoRes = autoCategorize(rawDesc || note, safeType);
+        const transferHint = detectTransferHint(rawDesc || note, safeType);
+        const dup = isDuplicateTx(date, safeType, safeAmt);
+        return {
+          date,
+          type: safeType,
+          origType: safeType,
+          amount: safeAmt,
+          category: autoRes.category,
+          origCat: autoRes.category,
+          source: autoRes.source,
+          spendingType: safeType === 'expense' ? autoRes.spendingType : 'need',
+          toWallet: transferHint ? transferHint.toWallet : (WALLETS.find(w => w.id === 'Cash') ? 'Cash' : 'Bank'),
+          transferHint,
+          rawDesc,
+          note,
+          catChanged: false,
+          showRaw: autoRes.category === 'Other',
+          dup,
+          selected: !dup
+        };
+      }
+
+      function logImportDiagnostics(parsed, mode) {
+        try {
+          const items = Array.isArray(parsed) ? parsed : [];
+          const otherItems = items.filter(it => it && it.type !== 'transfer' && it.category === 'Other');
+          console.log('[KaasuFlow Import]', {
+            mode: mode || 'statement',
+            total: items.length,
+            otherCount: otherItems.length,
+            sampleOther: otherItems.slice(0, 5).map(it => it.rawDesc || it.note)
+          });
+        } catch (e) {}
       }
 
       function splitDelimitedLine(line, delim) {
@@ -9655,7 +10552,9 @@
         const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
         if (!text) return [];
         const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-        const results = [];
+        const candidates = [];
+        const skippedSamples = [];
+        let skipped = 0;
 
         // Detect delimiter across lines
         const sample = lines.slice(0, 15).join('\n');
@@ -9665,21 +10564,29 @@
         const delim = tabCnt >= commaCnt && tabCnt >= semiCnt && tabCnt > 2 ? '\t'
           : (semiCnt > commaCnt && semiCnt > 2 ? ';' : ',');
 
-        // Look for a CSV header row in the first 15 lines
+        const typeHdrRe = /^type$|txn\s*type|transaction\s*type|dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|\bmode\b/;
+        const debitExclRe = /credit|\bcr\b|debit\s*\/\s*credit|credit\s*\/\s*debit|dr\s*\/\s*cr|cr\s*\/\s*dr|paid\s*via|order/;
+        const creditExclRe = /debit|\bdr\b|debit\s*\/\s*credit|credit\s*\/\s*debit|dr\s*\/\s*cr|cr\s*\/\s*dr|paid\s*via|order/;
+        const drFlagRe = /(^|[^a-z])(dr|debit|debited|expense|paid|out|sent|withdrawal|wdl)([^a-z]|$)/i;
+        const crFlagRe = /(^|[^a-z])(cr|credit|credited|income|deposit|received|in)([^a-z]|$)/i;
+
+        // Look for a CSV header row in the first 25 lines
         let headerIdx = -1;
         let cols = null;
-        for (let i = 0; i < Math.min(lines.length, 15); i++) {
-          const cells = splitDelimitedLine(lines[i], delim).map(c => c.toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').trim());
+        for (let i = 0; i < Math.min(lines.length, 25); i++) {
+          const cells = splitDelimitedLine(lines[i], delim).map(c => c.toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').replace(/\s+/g, ' ').trim());
           if (cells.length < 3) continue;
-          const dateCol = cells.findIndex(c => c.includes('date') || c === 'dt');
-          const descCol = cells.findIndex(c => /desc|narration|particular|detail|remark|merchant|note|payee|title/.test(c));
-          const debitCol = cells.findIndex(c => /debit|withdrawal|dr\b|spent|paid|out\b/.test(c));
-          const creditCol = cells.findIndex(c => /credit|deposit|cr\b|received|in\b/.test(c));
-          const amtCol = cells.findIndex(c => /amount|amt|value|txn amt/.test(c));
-          const typeCol = cells.findIndex(c => /^type$|dr\s*\/?\s*cr|cr\s*\/?\s*dr|txn type|mode/.test(c));
-          if (dateCol >= 0 && (debitCol >= 0 || creditCol >= 0 || amtCol >= 0)) {
+          const dateCol = cells.findIndex(c => (c.includes('date') || c === 'dt') && !/value\s*date|val\s*date|print\s*date|due\s*date/.test(c));
+          const fallbackDateCol = dateCol >= 0 ? dateCol : cells.findIndex(c => c.includes('date') || c === 'dt');
+          const typeCol = cells.findIndex(c => typeHdrRe.test(c));
+          const descCol = cells.findIndex((c, idx) => idx !== typeCol && /desc|narration|particular|detail|remark|merchant|note|payee|title/.test(c));
+          const debitCol = cells.findIndex((c, idx) => idx !== typeCol && /debit|withdrawal|withdraw|money\s*out|\bdr\s*amt\b|^dr$|paid\s*out|spent\s*amt/.test(c) && !debitExclRe.test(c));
+          const creditCol = cells.findIndex((c, idx) => idx !== typeCol && /credit|deposit|money\s*in|\bcr\s*amt\b|^cr$|received\s*amt/.test(c) && !creditExclRe.test(c));
+          const balCol = cells.findIndex(c => /\b(balance|closing\s*bal|running\s*bal|avl\s*bal|bal)\b/.test(c));
+          const amtCol = cells.findIndex((c, idx) => idx !== debitCol && idx !== creditCol && idx !== typeCol && idx !== balCol && /amount|amt|txn\s*amt|^value$/.test(c) && !/date|\bdt\b/.test(c));
+          if (fallbackDateCol >= 0 && (debitCol >= 0 || creditCol >= 0 || amtCol >= 0)) {
             headerIdx = i;
-            cols = { dateCol, descCol, debitCol, creditCol, amtCol, typeCol };
+            cols = { dateCol: fallbackDateCol, descCol, debitCol, creditCol, amtCol, typeCol, balCol };
             break;
           }
         }
@@ -9691,120 +10598,142 @@
             const date = parseFlexibleDate(cells[cols.dateCol]);
             if (!date) continue;
 
+            const balParsed = cols.balCol >= 0 ? parseSignedAmount(cells[cols.balCol]) : null;
+            const balVal = balParsed && Number.isFinite(balParsed.value) ? balParsed.value : NaN;
             let type = 'expense';
+            let typeExplicit = false;
             let amount = NaN;
+
             if (cols.debitCol >= 0 || cols.creditCol >= 0) {
-              const dr = cols.debitCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.debitCol])) : NaN;
-              const cr = cols.creditCol >= 0 ? Math.abs(parseCleanAmount(cells[cols.creditCol])) : NaN;
+              const drP = cols.debitCol >= 0 ? parseSignedAmount(cells[cols.debitCol]) : null;
+              const crP = cols.creditCol >= 0 ? parseSignedAmount(cells[cols.creditCol]) : null;
+              const dr = drP && Number.isFinite(drP.abs) ? drP.abs : NaN;
+              const cr = crP && Number.isFinite(crP.abs) ? crP.abs : NaN;
               if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
                 type = 'income';
                 amount = cr;
+                typeExplicit = true;
               } else if (Number.isFinite(dr) && dr > 0) {
                 type = 'expense';
                 amount = dr;
+                typeExplicit = true;
               } else if (Number.isFinite(cr) && cr > 0) {
                 type = 'income';
                 amount = cr;
+                typeExplicit = true;
               }
             }
             if (!Number.isFinite(amount) && cols.amtCol >= 0) {
               const rawCell = String(cells[cols.amtCol] || '');
-              const parsedAmt = parseCleanAmount(rawCell);
-              if (Number.isFinite(parsedAmt) && parsedAmt !== 0) {
-                amount = Math.abs(parsedAmt);
-                const tStr = cols.typeCol >= 0 ? String(cells[cols.typeCol] || '').toLowerCase() : '';
-                if (parsedAmt < 0 || /\b(dr|debit|expense|paid|out|sent)\b/i.test(tStr) || /\bdr\b/i.test(rawCell)) {
+              const parsed = parseSignedAmount(rawCell);
+              if (Number.isFinite(parsed.abs) && parsed.abs > 0) {
+                amount = parsed.abs;
+                const tStr = cols.typeCol >= 0 ? String(cells[cols.typeCol] || '').trim() : '';
+                if (parsed.value < 0 || parsed.hasDr || drFlagRe.test(tStr)) {
                   type = 'expense';
-                } else if (/\b(cr|credit|income|deposit|received|in)\b/i.test(tStr) || /\bcr\b/i.test(rawCell)) {
+                  typeExplicit = true;
+                } else if (parsed.hasCr || crFlagRe.test(tStr) || parsed.hasPlus) {
                   type = 'income';
+                  typeExplicit = true;
                 } else {
                   type = 'expense';
+                  typeExplicit = false;
                 }
               }
             }
-            if (!Number.isFinite(amount) || amount <= 0) continue;
+            if (!Number.isFinite(amount) || amount <= 0) {
+              skipped += 1;
+              logSkippedImportRow('no amount', lines[i], skippedSamples);
+              continue;
+            }
 
-            let note = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
-            if (!note) note = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && c.length > 2) || 'Statement Entry';
-            note = note.replace(/\s+/g, ' ').slice(0, 60);
-            const rounded = Math.round(amount * 100) / 100;
-            const cat = autoCategorize(note, type);
-            const dup = isDuplicateTx(date, type, rounded);
-            results.push({ date, type, amount: rounded, category: cat, note, dup, selected: !dup });
+            let rawDesc = cols.descCol >= 0 ? String(cells[cols.descCol] || '').trim() : '';
+            if (!rawDesc) rawDesc = cells.find((c, idx) => idx !== cols.dateCol && idx !== cols.debitCol && idx !== cols.creditCol && idx !== cols.amtCol && idx !== cols.balCol && idx !== cols.typeCol && c.length > 2) || 'Statement Entry';
+            candidates.push({ date, type, typeExplicit, amount, bal: balVal, rawDesc });
           }
         }
 
-        // Fallback: headerless CSV rows or pasted SMS / text statement lines
-        if (!results.length) {
+        // Fallback: headerless delimited statement rows (CSV / TSV / semicolon files only)
+        if (!candidates.length) {
           lines.forEach(line => {
-            const lower = line.toLowerCase();
             if (/opening balance|closing balance|statement period|account no|branch/i.test(line)) return;
-
-            // Try simple delimited row (Date, Note, Amount[, Dr/Cr])
             const cells = splitDelimitedLine(line, delim);
-            if (cells.length >= 3) {
-              const d = parseFlexibleDate(cells[0]);
-              if (d) {
-                const rawAmtStr = cells[2];
-                let a = parseCleanAmount(rawAmtStr);
-                if (Number.isFinite(a) && a !== 0) {
-                  const flag = `${cells[3] || ''} ${rawAmtStr}`.toLowerCase();
-                  let type = 'expense';
-                  if (/\b(cr|credit|income|deposit|received)\b/.test(flag)) type = 'income';
-                  else if (/\b(dr|debit|expense|paid|spent)\b/.test(flag)) type = 'expense';
-                  else if (a > 0 && /salary|refund|cashback|interest|credited/i.test(cells[1])) type = 'income';
-                  const rounded = Math.round(Math.abs(a) * 100) / 100;
-                  const note = String(cells[1] || 'Statement Entry').replace(/\s+/g, ' ').slice(0, 60);
-                  const dup = isDuplicateTx(d, type, rounded);
-                  results.push({ date: d, type, amount: rounded, category: autoCategorize(note, type), note, dup, selected: !dup });
-                  return;
+            if (cells.length < 3) return;
+            const d = parseFlexibleDate(cells[0]);
+            if (!d) return;
+
+            const rawDesc = String(cells[1] || 'Statement Entry').trim() || 'Statement Entry';
+            let matched = false;
+
+            // Case A: 4-6 columns with separate Debit & Credit columns (blank / - / 0.00 allowed)
+            if (cells.length >= 4) {
+              const p2 = parseSignedAmount(cells[2]);
+              const p3 = parseSignedAmount(cells[3]);
+              const cell3LooksLikeFlag = /^(dr|cr|debit|credit|expense|income)$/i.test(String(cells[3] || '').trim());
+              const hasDrCrCols = !cell3LooksLikeFlag && (Number.isFinite(p2.abs) || Number.isFinite(p3.abs));
+              if (hasDrCrCols && ((Number.isFinite(p2.abs) && p2.abs > 0) !== (Number.isFinite(p3.abs) && p3.abs > 0) || cells.length >= 5)) {
+                const balP = cells.length >= 5 ? parseSignedAmount(cells[4]) : null;
+                const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
+                if (Number.isFinite(p2.abs) && p2.abs > 0 && (!Number.isFinite(p3.abs) || p3.abs === 0)) {
+                  candidates.push({ date: d, type: 'expense', typeExplicit: true, amount: p2.abs, bal: balVal, rawDesc });
+                  matched = true;
+                } else if (Number.isFinite(p3.abs) && p3.abs > 0 && (!Number.isFinite(p2.abs) || p2.abs === 0)) {
+                  candidates.push({ date: d, type: 'income', typeExplicit: true, amount: p3.abs, bal: balVal, rawDesc });
+                  matched = true;
                 }
               }
             }
 
-            // Free-form SMS / text parsing
-            const date = parseFlexibleDate(line) || todayISO();
-            const isCredit = /\b(credited|credit|received|deposited|refund|cashback|salary|\bcr\b)/i.test(line);
-            const isDebit = /\b(debited|debit|spent|paid|withdrawn|purchase|sent|\bdr\b)/i.test(line);
-            if (!isCredit && !isDebit) {
-              // Require an explicit date if no debit/credit keyword is found
-              if (!parseFlexibleDate(line)) return;
+            // Case B: single signed amount row (Date, Note, -450.00[, Dr/Cr][, Balance])
+            if (!matched) {
+              const rawAmtStr = cells[2];
+              const p = parseSignedAmount(rawAmtStr);
+              if (Number.isFinite(p.abs) && p.abs > 0) {
+                const flag = String(cells[3] || '').trim();
+                const balP = cells.length >= 5 ? parseSignedAmount(cells[4]) : (cells.length === 4 && !/^(dr|cr|debit|credit|expense|income)$/i.test(flag) ? parseSignedAmount(cells[3]) : null);
+                const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
+                let type = 'expense';
+                let typeExplicit = false;
+                if (p.value < 0 || p.hasDr || drFlagRe.test(flag)) {
+                  type = 'expense'; typeExplicit = true;
+                } else if (p.hasCr || crFlagRe.test(flag) || p.hasPlus) {
+                  type = 'income'; typeExplicit = true;
+                } else if (/salary|refund|cashback|interest|credited|sal cr|neft cr|ach c/i.test(rawDesc)) {
+                  type = 'income';
+                }
+                candidates.push({ date: d, type, typeExplicit, amount: p.abs, bal: balVal, rawDesc });
+                matched = true;
+              }
             }
-            const type = isCredit && !isDebit ? 'income' : 'expense';
 
-            // Extract currency amount
-            let amtMatch = line.match(/(?:rs\.?|inr|₹|\$|€|£)\s*([\d,]+(?:\.\d{1,2})?)/i);
-            if (!amtMatch) {
-              // Remove date substrings before picking standalone number
-              const noDate = line
-                .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, ' ')
-                .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, ' ')
-                .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, ' ');
-              const nums = noDate.match(/\d[\d,]*(?:\.\d{1,2})?/g);
-              if (!nums) return;
-              const lastNum = nums[nums.length - 1];
-              amtMatch = [lastNum, lastNum];
+            if (!matched) {
+              skipped += 1;
+              logSkippedImportRow('no amount', line, skippedSamples);
             }
-            const amount = parseCleanAmount(amtMatch[1]);
-            if (!Number.isFinite(amount) || amount <= 0) return;
-
-            let note = line
-              .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, ' ')
-              .replace(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/g, ' ')
-              .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, ' ')
-              .replace(/(?:rs\.?|inr|₹|\$|€|£)\s*[\d,]+(?:\.\d{1,2})?/gi, ' ')
-              .replace(/\b(your a\/?c|account|xx+\d+|is debited|is credited|debited by|credited by|debited|credited|spent|paid|withdrawn|on|at|to|info:|ref no\.?\s*\S*|avl bal.*|balance.*|\bdr\b|\bcr\b)\b/gi, ' ')
-              .replace(/[^\w\s&'\-\/\.]/g, ' ')
-              .replace(/\s+/g, ' ')
-              .trim();
-            if (!note || note.length < 2) note = autoCategorize(line, type);
-            note = note.slice(0, 60);
-            const rounded = Math.round(amount * 100) / 100;
-            const dup = isDuplicateTx(date, type, rounded);
-            results.push({ date, type, amount: rounded, category: autoCategorize(line, type), note, dup, selected: !dup });
           });
         }
 
+        // Resolve ambiguous unsigned rows using running balance delta
+        resolveTypesWithRunningBalance(candidates);
+        const results = [];
+        candidates.forEach(c => {
+          if (!c.typeExplicit && /salary|refund|cashback|interest|credited|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
+          }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else skipped += 1;
+        });
+
+        stmtSkippedCount = skipped;
+        lastImportDebug = {
+          mode: 'csv',
+          headerInfo: cols ? `date:${cols.dateCol} · desc:${cols.descCol} · dr:${cols.debitCol} · cr:${cols.creditCol} · amt:${cols.amtCol} · type:${cols.typeCol} · bal:${cols.balCol}` : 'headerless',
+          rowOrder: candidates._order || 'auto',
+          clusters: [],
+          skippedCount: skipped,
+          skippedSamples
+        };
         // Sort newest date first
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
@@ -9905,136 +10834,648 @@
         return /^(page\s+\d+\s*(of|\/)\s*\d+|opening\s+balance|closing\s+balance|statement\s+(summary|period|of\s+account)|account\s+(no|number|holder|summary)|generated\s+on|branch\s+code|ifsc|micr|ckyc|registered\s+office|this\s+is\s+a\s+computer|note\s*:|brought\s+forward|carried\s+forward|b\/f|c\/f)/i.test(line.trim());
       }
 
-      function parsePdfBankRows(allPageRows) {
-        // Detect column header coordinates from the first 60 rows
-        let hdr = null;
-        let hdrIdx = -1;
-        for (let i = 0; i < Math.min(allPageRows.length, 60); i++) {
-          const items = allPageRows[i].items;
-          if (items.length < 3) continue;
-          let dateX = null, descX = null, debitX = null, creditX = null, amtX = null, typeX = null, balX = null;
-          for (let j = 0; j < items.length; j++) {
-            const txt = items[j].str.toLowerCase().replace(/[^a-z0-9\s\/\.]/g, ' ').replace(/\s+/g, ' ').trim();
-            const cx = items[j].x + items[j].w / 2;
-            if (dateX === null && /\b(date|dt|txn\s*date|value\s*date|tran\s*date)\b/.test(txt) && !/statement\s*date|due\s*date|print\s*date/.test(txt)) {
-              dateX = cx;
-            } else if (descX === null && /narration|particular|description|details|remarks|merchant|transaction\s*desc/.test(txt)) {
-              descX = cx;
-            } else if (debitX === null && /withdrawal|debit|\bdr\s*amt\b|\bdr\b/.test(txt) && !/credit|cr\b/.test(txt)) {
-              debitX = cx;
-            } else if (creditX === null && /deposit|credit|\bcr\s*amt\b|\bcr\b/.test(txt) && !/debit|dr\b/.test(txt)) {
-              creditX = cx;
-            } else if (balX === null && /\b(balance|closing\s*bal|running\s*bal|avl\s*bal)\b/.test(txt)) {
-              balX = cx;
-            } else if (typeX === null && /\b(dr\s*\/?\s*cr|cr\s*\/?\s*dr|type)\b/.test(txt)) {
-              typeX = cx;
-            } else if (amtX === null && /\b(amount|amt|txn\s*amt)\b/.test(txt)) {
-              amtX = cx;
+      // Split any single PDF textItem that merges multiple header columns
+      // (e.g. "Withdrawal Amt. Deposit Amt. Closing Balance" or "Date Narration Chq./Ref.No.")
+      const HDR_TOKEN_SPECS = [
+        { key: 'valDate', re: /\b(?:value\s*date|value\s*dt\.?|val\s*date|val\s*dt\.?)\b/gi },
+        { key: 'date',    re: /\b(?:txn\.?\s*date|transaction\s*date|tran\.?\s*date|posting\s*date|post\s*date|date|dt\.?)\b/gi },
+        { key: 'ref',     re: /\b(?:chq\.?\s*\/?\s*ref\.?\s*no\.?|cheque\s*\/?\s*ref\.?\s*(?:no\.?)?|chq\.?\s*(?:no\.?)?|cheque(?:\s*no\.?)?|ref\.?\s*no\.?|reference(?:\s*no\.?)?|utr(?:\s*no\.?)?)\b/gi },
+        { key: 'desc',    re: /\b(?:transaction\s*(?:details|desc(?:ription)?|remarks|particulars)|narration|particulars?|description|details|remarks?|merchant|payee)\b/gi },
+        { key: 'type',    re: /\b(?:dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\.?\s*type|transaction\s*type|type)\b/gi },
+        { key: 'debit',   re: /\b(?:withdrawal\s*amt\.?|withdrawals?|withdrawal\s*amount|debit\s*amt\.?|debit\s*amount|debits?|dr\.?\s*amt\.?|dr\.?\s*amount|money\s*out|outflow|wdl\.?|dr)\b/gi },
+        { key: 'credit',  re: /\b(?:deposit\s*amt\.?|deposits?|deposit\s*amount|credit\s*amt\.?|credit\s*amount|credits?|cr\.?\s*amt\.?|cr\.?\s*amount|money\s*in|inflow|cr)\b/gi },
+        { key: 'bal',     re: /\b(?:closing\s*balance|closing\s*bal\.?|running\s*balance|running\s*bal\.?|available\s*balance|avl\.?\s*bal\.?|balance|bal\.?)\b/gi },
+        { key: 'amt',     re: /\b(?:transaction\s*amount|txn\.?\s*amt\.?|amount|amt\.?|value)\b/gi }
+      ];
+
+      function splitMergedHeaderItems(items) {
+        const out = [];
+        for (let i = 0; i < (items || []).length; i++) {
+          const it = items[i];
+          const str = String(it.str || '');
+          const len = str.length;
+          if (!len) continue;
+          const totalW = Math.max(Number(it.w) || 0, len * 4.5);
+          // Skip obvious non-header noise strings
+          if (/\d{4,}|statement\s+date|print\s+date|due\s+date/i.test(str)) {
+            out.push(it);
+            continue;
+          }
+          const matches = [];
+          const claimed = [];
+          const overlaps = (s, e) => claimed.some(([cs, ce]) => s < ce && e > cs);
+          for (let k = 0; k < HDR_TOKEN_SPECS.length; k++) {
+            const spec = HDR_TOKEN_SPECS[k];
+            spec.re.lastIndex = 0;
+            let m;
+            while ((m = spec.re.exec(str)) !== null) {
+              const s = m.index;
+              const e = s + m[0].length;
+              if (overlaps(s, e)) continue;
+              // Guard against "statement date", "due date", "print date", "value" inside "value date"
+              const pre = str.slice(Math.max(0, s - 12), s).toLowerCase();
+              const post = str.slice(e, e + 10).toLowerCase();
+              if (spec.key === 'date' && /(statement|due|print|generated|from|to|value|val)\s+$/.test(pre)) continue;
+              if (spec.key === 'amt' && /^value$/i.test(m[0]) && /^\s*(dt|date)\b/.test(post)) continue;
+              if (spec.key === 'debit' && /credit\s*\/?\s*$/.test(pre)) continue;
+              if (spec.key === 'credit' && /debit\s*\/?\s*$/.test(pre)) continue;
+              claimed.push([s, e]);
+              matches.push({ key: spec.key, start: s, end: e, text: m[0] });
             }
           }
-          if (dateX !== null && (debitX !== null || creditX !== null || amtX !== null)) {
-            hdr = { dateX, descX, debitX, creditX, amtX, typeX, balX };
-            hdrIdx = i;
-            break;
+          if (matches.length >= 2) {
+            matches.sort((a, b) => a.start - b.start);
+            matches.forEach(m => {
+              const subX = it.x + (m.start / len) * totalW;
+              const subW = Math.max(8, ((m.end - m.start) / len) * totalW);
+              out.push({ str: m.text, x: subX, y: it.y || 0, w: subW, _hdrKey: m.key });
+            });
+          } else if (matches.length === 1) {
+            out.push({ str: it.str, x: it.x, y: it.y || 0, w: Number(it.w) || totalW, _hdrKey: matches[0].key });
+          } else {
+            out.push(it);
           }
         }
-        if (!hdr || hdrIdx < 0) return [];
+        return out;
+      }
 
-        const cols = [
-          { key: 'date', x: hdr.dateX },
-          hdr.descX !== null ? { key: 'desc', x: hdr.descX } : null,
-          hdr.debitX !== null ? { key: 'debit', x: hdr.debitX } : null,
-          hdr.creditX !== null ? { key: 'credit', x: hdr.creditX } : null,
-          hdr.amtX !== null ? { key: 'amt', x: hdr.amtX } : null,
-          hdr.typeX !== null ? { key: 'type', x: hdr.typeX } : null,
-          hdr.balX !== null ? { key: 'bal', x: hdr.balX } : null
-        ].filter(Boolean);
+      function rebuildPdfHeaderIntervals(found) {
+        found.sort((a, b) => a.left - b.left);
+        const intervals = found.map((c, idx) => {
+          const prev = found[idx - 1];
+          const next = found[idx + 1];
+          const isNumeric = c.key === 'debit' || c.key === 'credit' || c.key === 'amt' || c.key === 'bal';
+          const lo = prev
+            ? (prev.right < c.left ? (prev.right + c.left) / 2 : (prev.center + c.center) / 2)
+            : -Infinity;
+          const hi = next
+            ? (c.right < next.left ? (c.right + next.left) / 2 : (c.center + next.center) / 2)
+            : Infinity;
+          return {
+            key: c.key,
+            left: c.left,
+            right: c.right,
+            center: c.center,
+            learnedRight: c.learnedRight !== undefined ? c.learnedRight : c.right,
+            lo,
+            hi,
+            isNumeric
+          };
+        });
+        return intervals;
+      }
 
-        function nearestCol(item) {
-          const ix = item.x;
-          const icx = item.x + item.w / 2;
-          let best = cols[0];
+      function detectPdfHeader(items) {
+        if (!items || items.length < 1) return null;
+        const expanded = splitMergedHeaderItems(items);
+        if (expanded.length < 3) return null;
+        const found = [];
+        let hasDate = false, hasVal = false, hasDesc = false;
+        const seenKeys = new Set();
+        for (let j = 0; j < expanded.length; j++) {
+          const it = expanded[j];
+          const txt = String(it.str || '').toLowerCase().replace(/[^a-z0-9\s\/\.]/g, ' ').replace(/\s+/g, ' ').trim();
+          const left = it.x;
+          const right = it.x + Math.max(Number(it.w) || 0, 8);
+          const center = (left + right) / 2;
+          let key = it._hdrKey || null;
+          if (!key) {
+            if (/\b(value\s*date|value\s*dt|val\s*date)\b/.test(txt)) key = 'valDate';
+            else if (/\b(txn\s*date|transaction\s*date|tran\s*date|posting\s*date|date|dt)\b/.test(txt) && !/statement\s*date|due\s*date|print\s*date/.test(txt)) key = 'date';
+            else if (/narration|particular|description|details|remarks|merchant|transaction\s*desc/.test(txt)) key = 'desc';
+            else if (/\b(chq|cheque|ref\s*\.?\s*no|utr|reference)\b/.test(txt)) key = 'ref';
+            else if (/\b(dr\s*\/\s*cr|cr\s*\/\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|txn\s*type|transaction\s*type|type)\b/.test(txt)) key = 'type';
+            else if (/withdrawal|withdraw|debit|money\s*out|outflow|\bdr\s*amt\b|^dr$/.test(txt) && !/credit|\bcr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) key = 'debit';
+            else if (/deposit|credit|money\s*in|inflow|\bcr\s*amt\b|^cr$/.test(txt) && !/debit|\bdr\b|debit\s*\/\s*credit|dr\s*\/\s*cr|cr\s*\/\s*dr/.test(txt)) key = 'credit';
+            else if (/\b(closing\s*bal|running\s*bal|available\s*bal|avl\s*bal|balance|bal)\b/.test(txt)) key = 'bal';
+            else if (/\b(transaction\s*amount|txn\s*amt|amount|amt)\b/.test(txt)) key = 'amt';
+          }
+          if (key && !seenKeys.has(key)) {
+            seenKeys.add(key);
+            if (key === 'date') hasDate = true;
+            if (key === 'desc') hasDesc = true;
+            if (key === 'debit' || key === 'credit' || key === 'amt') hasVal = true;
+            found.push({ key, left, right, center, learnedRight: right });
+          }
+        }
+        if (!hasDate || !hasVal) return null;
+        const intervals = rebuildPdfHeaderIntervals(found);
+        const getCol = k => found.find(c => c.key === k);
+        const dateCol = getCol('date') || found[0];
+        const refCol = getCol('ref');
+        const valDateCol = getCol('valDate');
+        const numCols = intervals.filter(c => c.isNumeric);
+        const numericMinX = numCols.length ? Math.min(...numCols.map(c => c.left)) : Infinity;
+        return {
+          found,
+          intervals,
+          numCols,
+          learnedClusters: [],
+          hasDebit: seenKeys.has('debit'),
+          hasCredit: seenKeys.has('credit'),
+          hasAmt: seenKeys.has('amt'),
+          hasBal: seenKeys.has('bal'),
+          hasDesc,
+          dateX: Math.round(dateCol.left),
+          valDateX: valDateCol ? Math.round(valDateCol.left) : -1,
+          chqX: refCol ? Math.round(refCol.left) : -1,
+          typeX: seenKeys.has('type') ? Math.round(getCol('type').left) : -1,
+          debitX: seenKeys.has('debit') ? Math.round(getCol('debit').right) : -1,
+          creditX: seenKeys.has('credit') ? Math.round(getCol('credit').right) : -1,
+          amtX: seenKeys.has('amt') ? Math.round(getCol('amt').right) : -1,
+          balX: seenKeys.has('bal') ? Math.round(getCol('bal').right) : -1,
+          numericMinX,
+          dateRight: dateCol.right + 28,
+          dateLeft: dateCol.left
+        };
+      }
+
+      // First-pass histogram clustering of numeric token right-edges (x + w)
+      // Eliminates drift when headers like "Withdrawal Amt." are wider/shifted relative to short right-aligned numbers (e.g. "2.00")
+      function learnNumericColumnClusters(allPageRows, hdr, startIdx) {
+        if (!hdr || !hdr.numCols || !hdr.numCols.length) return hdr;
+        const firstNumLeft = hdr.numericMinX;
+        const bandStart = firstNumLeft - 32;
+        const rights = [];
+        for (let i = startIdx; i < allPageRows.length; i++) {
+          const merged = mergeAdjacentNumericTokens(allPageRows[i].items);
+          for (let j = 0; j < merged.length; j++) {
+            const it = merged[j];
+            const s = normalizeAmountText(it.str);
+            if (!/\d/.test(s)) continue;
+            // Must look like a monetary amount (has decimal .XX, comma, currency, or sign; skip 10+ digit refs & dates)
+            if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(s)) continue;
+            const looksMoney = /^-?\s*(?:rs\.?|inr|₹|\$|€|£)?\s*(?:\d{1,3}(?:,\d{2,3})+|\d+)\.\d{2}\s*-?\s*(?:\)|dr|cr)?$/i.test(s.replace(/^\(\s*/, ''));
+            if (!looksMoney) continue;
+            if (it.x + it.w < bandStart) continue;
+            rights.push(it.x + it.w);
+          }
+        }
+        if (rights.length < 2) return hdr;
+        rights.sort((a, b) => a - b);
+        const clusters = [];
+        const tol = 12;
+        for (let i = 0; i < rights.length; i++) {
+          const r = rights[i];
+          const last = clusters[clusters.length - 1];
+          if (!last || Math.abs(r - last.right) > tol) {
+            clusters.push({ right: r, count: 1, sum: r });
+          } else {
+            last.count += 1;
+            last.sum += r;
+            last.right = last.sum / last.count;
+          }
+        }
+        const minHits = rights.length >= 6 ? 2 : 1;
+        const strong = clusters.filter(c => c.count >= minHits).sort((a, b) => a.right - b.right);
+        hdr.learnedClusters = strong.map(c => ({ right: Math.round(c.right * 10) / 10, count: c.count }));
+        const numFound = hdr.found.filter(c => c.key === 'debit' || c.key === 'credit' || c.key === 'amt' || c.key === 'bal').sort((a, b) => a.right - b.right);
+
+        if (strong.length === numFound.length) {
+          // Exact 1-to-1 snap of Withdrawal / Deposit / Closing Balance right-edge anchors!
+          for (let k = 0; k < numFound.length; k++) {
+            numFound[k].learnedRight = strong[k].right;
+          }
+        } else if (strong.length > 0) {
+          // Partial clusters (e.g. statement has withdrawals + balances only, zero deposits)
+          const usedCols = new Set();
+          // First anchor rightmost cluster to rightmost column if close (Closing Balance is almost always present)
+          if (hdr.hasBal && strong.length >= 1) {
+            const balCol = numFound[numFound.length - 1];
+            const lastCl = strong[strong.length - 1];
+            if (Math.abs(lastCl.right - balCol.right) <= 65) {
+              balCol.learnedRight = lastCl.right;
+              usedCols.add(balCol.key);
+            }
+          }
+          strong.forEach(cl => {
+            let bestCol = null;
+            let bestDist = Infinity;
+            numFound.forEach(col => {
+              if (usedCols.has(col.key)) return;
+              const d = Math.abs(cl.right - col.right);
+              if (d < bestDist && d <= 52) {
+                bestDist = d;
+                bestCol = col;
+              }
+            });
+            if (bestCol) {
+              bestCol.learnedRight = cl.right;
+              usedCols.add(bestCol.key);
+            }
+          });
+        }
+        hdr.intervals = rebuildPdfHeaderIntervals(hdr.found);
+        hdr.numCols = hdr.intervals.filter(c => c.isNumeric).sort((a, b) => a.learnedRight - b.learnedRight);
+        const getF = k => hdr.found.find(c => c.key === k);
+        if (hdr.hasDebit) hdr.debitX = Math.round(getF('debit').learnedRight);
+        if (hdr.hasCredit) hdr.creditX = Math.round(getF('credit').learnedRight);
+        if (hdr.hasAmt) hdr.amtX = Math.round(getF('amt').learnedRight);
+        if (hdr.hasBal) hdr.balX = Math.round(getF('bal').learnedRight);
+        return hdr;
+      }
+
+      function assignPdfCol(hdr, item) {
+        const ivs = hdr.intervals;
+        const left = item.x;
+        const right = item.x + Math.max(Number(item.w) || 0, 2);
+        const normStr = normalizeAmountText(item.str);
+        const isDateTok = /^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(normStr);
+        const isNumLike = /\d/.test(normStr) && !isDateTok && !/[a-z]{3,}/i.test(normStr.replace(/(?:rs\.?|inr|usd|eur|gbp|dr|cr|debit|credit)/gi, ''));
+        const isBareSignCur = /^(?:[-+]|₹|\$|€|£|rs\.?|inr)$/i.test(normStr);
+
+        // If token is numeric/sign/currency inside the numeric column zone, match by RIGHT EDGE (x + w)
+        // against learned right-edge anchors (immune to short right-aligned values like "2.00")
+        if ((isNumLike || isBareSignCur) && hdr.numCols && hdr.numCols.length && right >= hdr.numericMinX - 24) {
+          // Make sure a Chq./Ref.No. long integer sitting well left of debit isn't misread as debit
+          const refCol = ivs.find(c => c.key === 'ref');
+          const firstNum = hdr.numCols[0];
+          const midRefNum = refCol ? (refCol.right + firstNum.left) / 2 : -Infinity;
+          if (!refCol || left >= midRefNum || /\.\d{2}/.test(normStr)) {
+            let bestNum = firstNum;
+            let bestDist = Infinity;
+            for (let k = 0; k < hdr.numCols.length; k++) {
+              const nc = hdr.numCols[k];
+              const d = Math.abs(right - nc.learnedRight);
+              if (d < bestDist) { bestDist = d; bestNum = nc; }
+            }
+            // Only snap to numeric column if within reasonable right-edge proximity or clearly inside numeric zone
+            if (bestDist <= 68 || left >= firstNum.lo) {
+              return bestNum.key;
+            }
+          }
+        }
+
+        // Non-numeric text columns (date, valDate, desc, ref, type): match left-edge against intervals
+        for (let k = 0; k < ivs.length; k++) {
+          const iv = ivs[k];
+          if (iv.isNumeric) {
+            if (left >= iv.lo && left < iv.hi && (isNumLike || isBareSignCur)) return iv.key;
+            continue;
+          }
+          if (left >= iv.lo && left < iv.hi) return iv.key;
+        }
+
+        // Fallback: closest left-edge for text, closest learnedRight for numbers
+        let best = ivs[0];
+        let bestDist = Infinity;
+        for (let k = 0; k < ivs.length; k++) {
+          const iv = ivs[k];
+          const d = iv.isNumeric ? Math.abs(right - iv.learnedRight) : Math.abs(left - iv.left);
+          if (d < bestDist) { bestDist = d; best = iv; }
+        }
+        return best.key;
+      }
+
+      function mergeSplitHeaderRows(itemsA, itemsB) {
+        if (!itemsA || !itemsB) return [];
+        const groups = itemsA.map(it => ({
+          str: it.str,
+          x: it.x,
+          w: Math.max(it.w, 6),
+          right: it.x + Math.max(it.w, 6)
+        }));
+        itemsB.forEach(b => {
+          const bRight = b.x + Math.max(b.w, 6);
+          const bCenter = (b.x + bRight) / 2;
+          let best = null;
+          let bestOverlap = 0;
           let bestDist = Infinity;
-          for (let k = 0; k < cols.length; k++) {
-            const c = cols[k];
-            // Right-aligned numbers sit near header right/center; text starts near header left
-            const pt = (c.key === 'debit' || c.key === 'credit' || c.key === 'amt' || c.key === 'bal') ? icx : ix;
-            const d = Math.abs(pt - c.x);
-            if (d < bestDist) { bestDist = d; best = c; }
+          groups.forEach(g => {
+            const ov = Math.min(g.right + 8, bRight + 8) - Math.max(g.x - 8, b.x - 8);
+            const gCenter = (g.x + g.right) / 2;
+            const dist = Math.abs(gCenter - bCenter);
+            if (ov > bestOverlap || (ov > 0 && ov === bestOverlap && dist < bestDist)) {
+              bestOverlap = ov;
+              bestDist = dist;
+              best = g;
+            }
+          });
+          if (best && (bestOverlap > 0 || bestDist <= 28)) {
+            best.str = `${best.str} ${b.str}`.replace(/\s+/g, ' ').trim();
+            best.x = Math.min(best.x, b.x);
+            best.right = Math.max(best.right, bRight);
+            best.w = best.right - best.x;
+          } else {
+            groups.push({ str: b.str, x: b.x, w: Math.max(b.w, 6), right: bRight });
           }
-          return best.key;
-        }
+        });
+        groups.sort((a, b) => a.x - b.x);
+        return groups.map(g => ({ str: g.str, x: g.x, w: g.w, y: 0 }));
+      }
 
-        const results = [];
+      function detectPdfHeaderAt(allPageRows, i) {
+        const cur = allPageRows[i];
+        if (!cur) return null;
+        const single = detectPdfHeader(cur.items);
+        if (single) return { hdr: single, span: 1 };
+        const next = allPageRows[i + 1];
+        if (next && Math.abs(cur.y - next.y) <= 22) {
+          const merged = mergeSplitHeaderRows(cur.items, next.items);
+          const split = detectPdfHeader(merged);
+          if (split) return { hdr: split, span: 2 };
+        }
+        return null;
+      }
+
+      // Glue split PDF amount tokens (e.g. ["-", "500.00"], ["₹", "−", "120.00"], ["(", "1,200.00", ")", "Dr"])
+      function mergeAdjacentNumericTokens(items) {
+        if (!items || !items.length) return [];
+        const isPrefixTok = s => /^(?:[-+]|rs\.?|inr|usd|eur|gbp|₹|\$|€|£|\(|dr|cr|debit|credit)$/i.test(normalizeAmountText(s));
+        const isSuffixTok = s => /^(?:[-+]|\)|dr\.?|cr\.?|debit|credit|\(dr\)|\(cr\))$/i.test(normalizeAmountText(s));
+        const isNumLike = s => {
+          const n = normalizeAmountText(s);
+          return /\d/.test(n) && /^[\(\)\-+₹$€£\s.,0-9a-z]+$/i.test(n) && !/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(n);
+        };
+        const out = items.map(it => ({ str: String(it.str || ''), x: it.x, y: it.y || 0, w: Number(it.w) || 0 }));
+
+        // Pass 1: merge prefix tokens (right-to-left so ["₹", "−", "120.00"] folds cleanly into one token!)
+        for (let i = out.length - 2; i >= 0; i--) {
+          const a = out[i], b = out[i + 1];
+          const gap = b.x - (a.x + a.w);
+          if (gap <= 24 && isPrefixTok(a.str) && isNumLike(b.str)) {
+            const aNorm = normalizeAmountText(a.str);
+            // Don't accidentally attach a standalone word "Dr" if it's clearly part of text ("Dr Kumar")
+            if (/^(dr|cr|debit|credit)$/i.test(aNorm) && !/^[\(\-+₹$€£\d]/.test(normalizeAmountText(b.str))) continue;
+            const sep = /^[\(\-+₹$€£]$/.test(aNorm) ? '' : ' ';
+            b.str = `${a.str}${sep}${b.str}`.trim();
+            b.w = (b.x + b.w) - a.x;
+            b.x = a.x;
+            out.splice(i, 1);
+          }
+        }
+        // Pass 2: merge suffix tokens (left-to-right for ["500.00", "-"], ["(1,200.00", ")", "Dr"], ["500.00", "DR"])
+        for (let i = 0; i < out.length - 1; ) {
+          const a = out[i], b = out[i + 1];
+          const gap = b.x - (a.x + a.w);
+          if (gap <= 24 && isNumLike(a.str) && isSuffixTok(b.str)) {
+            const bNorm = normalizeAmountText(b.str);
+            // Avoid merging trailing '-' if followed by text word
+            if (bNorm === '-' && i + 2 < out.length && /[a-z]{2,}/i.test(out[i + 2].str)) {
+              i += 1;
+              continue;
+            }
+            const sep = /^[\)\-+]$/.test(bNorm) ? '' : ' ';
+            a.str = `${a.str}${sep}${b.str}`.trim();
+            a.w = (b.x + b.w) - a.x;
+            out.splice(i + 1, 1);
+          } else {
+            i += 1;
+          }
+        }
+        return out;
+      }
+
+      function extractTrailingSignedAmtFromDesc(descText) {
+        const norm = normalizeAmountText(descText);
+        if (!norm) return null;
+        const m = norm.match(/((?:\(\s*)?(?:[-+]\s*)?(?:(?:rs\.?|inr|₹|\$|€|£)\s*)?(?:[-+]\s*)?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d{1,2})?(?:\s*[-+])?(?:\s*\))?(?:\s*(?:dr|cr|debit|credit))?)\s*$/i);
+        if (!m) return null;
+        const tok = m[1].trim();
+        // Only rescue when explicitly signed or marked DR/CR, and skip long UTR numbers
+        const p = parseSignedAmount(tok);
+        const hasSignal = p.value < 0 || p.hasDr || p.hasCr || p.hasPlus;
+        const digitsOnly = tok.replace(/[^\d]/g, '');
+        if (!hasSignal || !Number.isFinite(p.abs) || p.abs <= 0 || (digitsOnly.length >= 10 && !tok.includes('.'))) return null;
+        return { parsed: p, cleanDesc: norm.slice(0, m.index).trim() };
+      }
+
+      function parsePdfLinesFallback(allPageRows) {
+        const candidates = [];
+        const skippedSamples = [];
+        let skipped = 0;
+        const dateStartRe = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4})(?:\s+|$)/i;
+        const trailingAmtRe = /((?:\(\s*)?(?:[-+]\s*)?(?:(?:rs\.?|inr|₹|\$|€|£)\s*)?(?:[-+]\s*)?(?:[\d,]*\d\.\d{1,2}|\d{1,3}(?:,\d{2,3})+|\d+)(?:\s*[-+])?(?:\s*\))?\s*(?:dr|cr|debit|credit|d|c)?\s*)$/i;
         let cur = null;
 
-        function flushCur() {
+        function extractTrailingAmounts(rest) {
+          const normRest = normalizeAmountText(rest);
+          const tokens = normRest.split(/\s+/).filter(Boolean);
+          const amts = [];
+          let idx = tokens.length - 1;
+          while (idx >= 0 && amts.length < 3) {
+            // Assemble candidate chunk of 1..4 trailing tokens to support "₹ - 349.00", "DR 450.00", "(1,200.00) Dr"
+            let matchedLen = 0;
+            let matchedParsed = null;
+            let matchedTok = '';
+            for (let span = 1; span <= Math.min(4, idx + 1); span++) {
+              const slice = tokens.slice(idx - span + 1, idx + 1);
+              const joined = slice.join(' ');
+              // Reject spans containing long text words unrelated to amount/currency/DR/CR
+              if (slice.some(t => /[a-z]{3,}/i.test(t) && !/^(?:rs\.?|inr|usd|eur|gbp|dr\.?|cr\.?|debit|debited|credit|credited|\(dr\)|\(cr\))$/i.test(t))) {
+                break;
+              }
+              const digitsOnly = joined.replace(/[^\d]/g, '');
+              if (!digitsOnly) continue;
+              if (digitsOnly.length >= 10 && !joined.includes('.')) continue; // skip UTR/ref numbers
+              // Require at least one digit token with decimal, comma, currency, sign, or >= 10 (or explicit Dr/Cr)
+              const p = parseSignedAmount(joined);
+              if (Number.isFinite(p.abs) && p.abs > 0) {
+                const looksMonetary = /[\.,₹$€£()\-+]|rs\.?|inr|dr|cr/i.test(joined) || Number(digitsOnly) >= 10;
+                if (looksMonetary) {
+                  matchedLen = span;
+                  matchedParsed = p;
+                  matchedTok = joined;
+                }
+              }
+            }
+            if (matchedLen > 0 && matchedParsed) {
+              amts.unshift({
+                parsed: matchedParsed,
+                tok: matchedTok
+              });
+              idx -= matchedLen;
+              continue;
+            }
+            break;
+          }
+          const desc = tokens.slice(0, idx + 1).join(' ').replace(/\s+/g, ' ').trim();
+          return { desc, amts };
+        }
+
+        function pushCur() {
           if (!cur) return;
-          const d = cur.date;
-          const noteRaw = cur.desc.join(' ').replace(/\s+/g, ' ').trim();
-          const lowerNote = noteRaw.toLowerCase();
-          if (d && !/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/.test(lowerNote)) {
-            let type = 'expense';
-            let amount = NaN;
-            if (hdr.debitX !== null || hdr.creditX !== null) {
-              const drStr = cur.debit.join(' ').replace(/\s+/g, '');
-              const crStr = cur.credit.join(' ').replace(/\s+/g, '');
-              const dr = drStr ? Math.abs(parseCleanAmount(drStr)) : NaN;
-              const cr = crStr ? Math.abs(parseCleanAmount(crStr)) : NaN;
-              if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
-                type = 'income';
-                amount = cr;
-              } else if (Number.isFinite(dr) && dr > 0) {
-                type = 'expense';
-                amount = dr;
-              } else if (Number.isFinite(cr) && cr > 0) {
-                type = 'income';
-                amount = cr;
+          const combined = cur.lines.join(' ').replace(/\s+/g, ' ').trim();
+          if (combined && !isPdfNoiseRow(combined)) {
+            const { desc, amts } = extractTrailingAmounts(combined);
+            if (amts.length >= 1 && desc.length >= 2) {
+              const useBal = amts.length >= 2;
+              const balVal = useBal ? amts[amts.length - 1].parsed.value : NaN;
+              const txnP = useBal ? amts[amts.length - 2].parsed : amts[0].parsed;
+              let type = 'expense';
+              let typeExplicit = false;
+              if (txnP.value < 0 || txnP.hasDr) { type = 'expense'; typeExplicit = true; }
+              else if (txnP.hasCr || txnP.hasPlus) { type = 'income'; typeExplicit = true; }
+              if (!/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/i.test(desc)) {
+                candidates.push({ date: cur.date, type, typeExplicit, amount: txnP.abs, bal: balVal, rawDesc: desc.slice(0, 240) });
               }
-            }
-            if (!Number.isFinite(amount) && hdr.amtX !== null) {
-              const aStr = cur.amt.join(' ').trim();
-              const tStr = cur.type.join(' ').trim();
-              const parsed = parseCleanAmount(aStr);
-              if (Number.isFinite(parsed) && parsed !== 0) {
-                amount = Math.abs(parsed);
-                const flag = `${tStr} ${aStr}`.toLowerCase();
-                if (parsed < 0 || /\b(dr|debit)\b/.test(flag)) type = 'expense';
-                else if (/\b(cr|credit)\b/.test(flag)) type = 'income';
-                else if (/credited|salary|refund|cashback|interest|dividend/i.test(noteRaw)) type = 'income';
-              }
-            }
-            if (Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT) {
-              const rounded = Math.round(amount * 100) / 100;
-              const note = (noteRaw || 'Statement Entry').slice(0, 60);
-              const cat = autoCategorize(note, type);
-              const dup = isDuplicateTx(d, type, rounded);
-              results.push({ date: d, type, amount: rounded, category: cat, note, dup, selected: !dup });
+            } else {
+              skipped += 1;
+              logSkippedImportRow('no amount', `${cur.date} ${combined}`, skippedSamples);
             }
           }
           cur = null;
         }
 
-        for (let i = hdrIdx + 1; i < allPageRows.length; i++) {
-          const items = allPageRows[i].items;
+        for (let i = 0; i < allPageRows.length; i++) {
+          const mergedItems = mergeAdjacentNumericTokens(allPageRows[i].items);
+          const lineTxt = rowItemsToText(mergedItems).replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
+          const dm = lineTxt.match(dateStartRe);
+          const d = dm ? parseFlexibleDate(dm[1]) : null;
+          if (d) {
+            pushCur();
+            let rest = lineTxt.slice(dm[0].length).trim();
+            const dm2 = rest.match(dateStartRe);
+            if (dm2 && parseFlexibleDate(dm2[1])) rest = rest.slice(dm2[0].length).trim();
+            cur = { date: d, lines: [rest] };
+          } else if (cur && cur.lines.join(' ').length < 240) {
+            if (!trailingAmtRe.test(lineTxt) || cur.lines.join(' ').length < 18) {
+              cur.lines.push(lineTxt);
+            }
+          }
+        }
+        pushCur();
+
+        const order = resolveTypesWithRunningBalance(candidates);
+        const results = [];
+        candidates.forEach(c => {
+          if (!c.typeExplicit && /salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
+          }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else {
+            skipped += 1;
+            logSkippedImportRow('amount=0', `${c.date} ${c.rawDesc}`, skippedSamples);
+          }
+        });
+        stmtSkippedCount = skipped;
+        lastImportDebug = {
+          mode: 'pdf-fallback',
+          headerInfo: 'no table header detected (structured fallback)',
+          rowOrder: (order && order._order) || 'auto',
+          clusters: [],
+          skippedCount: skipped,
+          skippedSamples
+        };
+        results.sort((a, b) => b.date.localeCompare(a.date));
+        return results;
+      }
+
+      function parsePdfBankRows(allPageRows) {
+        let hdr = null;
+        let hdrEndIdx = -1;
+        for (let i = 0; i < Math.min(allPageRows.length, 120); i++) {
+          const hit = detectPdfHeaderAt(allPageRows, i);
+          if (hit) {
+            hdr = hit.hdr;
+            hdrEndIdx = i + hit.span - 1;
+            break;
+          }
+        }
+        if (!hdr || hdrEndIdx < 0) {
+          return parsePdfLinesFallback(allPageRows);
+        }
+
+        // First-pass numeric right-edge histogram clustering to snap Withdrawal/Deposit/Balance anchors
+        learnNumericColumnClusters(allPageRows, hdr, hdrEndIdx + 1);
+
+        const candidates = [];
+        const skippedSamples = [];
+        let skipped = 0;
+        let cur = null;
+
+        function flushCur() {
+          if (!cur) return;
+          const d = cur.date;
+          let rawDesc = cur.desc.join(' ').replace(/\s+/g, ' ').trim().slice(0, 240);
+          const lowerDesc = rawDesc.toLowerCase();
+          if (d && !/^(opening\s+balance|closing\s+balance|brought\s+forward|carried\s+forward|total\b)/.test(lowerDesc)) {
+            const balP = hdr.hasBal && cur.bal.length ? parseSignedAmount(cur.bal.join(' ')) : null;
+            const balVal = balP && Number.isFinite(balP.value) ? balP.value : NaN;
+            let type = 'expense';
+            let typeExplicit = false;
+            let amount = NaN;
+
+            if (hdr.hasDebit || hdr.hasCredit) {
+              const drP = parseSignedAmount(cur.debit.join(' '));
+              const crP = parseSignedAmount(cur.credit.join(' '));
+              const dr = Number.isFinite(drP.abs) ? drP.abs : NaN;
+              const cr = Number.isFinite(crP.abs) ? crP.abs : NaN;
+              if (Number.isFinite(cr) && cr > 0 && (!Number.isFinite(dr) || dr === 0)) {
+                type = 'income'; amount = cr; typeExplicit = true;
+              } else if (Number.isFinite(dr) && dr > 0) {
+                type = 'expense'; amount = dr; typeExplicit = true;
+              } else if (Number.isFinite(cr) && cr > 0) {
+                type = 'income'; amount = cr; typeExplicit = true;
+              }
+            }
+            if (!Number.isFinite(amount) && hdr.hasAmt) {
+              const aStr = cur.amt.join(' ').trim();
+              const tStr = cur.type.join(' ').trim();
+              const parsed = parseSignedAmount(aStr);
+              if (Number.isFinite(parsed.abs) && parsed.abs > 0) {
+                amount = parsed.abs;
+                const drTypeRe = /(^|[^a-z])(dr|debit|debited|withdrawal|wdl|out)([^a-z]|$)/i;
+                const crTypeRe = /(^|[^a-z])(cr|credit|credited|deposit|dep|in)([^a-z]|$)/i;
+                if (parsed.value < 0 || parsed.hasDr || drTypeRe.test(tStr)) {
+                  type = 'expense'; typeExplicit = true;
+                } else if (parsed.hasCr || crTypeRe.test(tStr) || parsed.hasPlus) {
+                  type = 'income'; typeExplicit = true;
+                } else {
+                  type = 'expense'; typeExplicit = false;
+                }
+              }
+            }
+            // Rescue tight-spacing PDF debit/signed number that landed inside desc or ref when amount cols are empty
+            if (!Number.isFinite(amount)) {
+              const rescued = extractTrailingSignedAmtFromDesc(rawDesc);
+              if (rescued) {
+                amount = rescued.parsed.abs;
+                if (rescued.parsed.value < 0 || rescued.parsed.hasDr) { type = 'expense'; typeExplicit = true; }
+                else if (rescued.parsed.hasCr || rescued.parsed.hasPlus) { type = 'income'; typeExplicit = true; }
+                if (rescued.cleanDesc.length >= 2) rawDesc = rescued.cleanDesc;
+              }
+            }
+            // Push even if amount is missing WHEN closing balance exists (delta recovery pass will fill it!)
+            if (Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT) {
+              candidates.push({ date: d, type, typeExplicit, amount, bal: balVal, rawDesc });
+            } else if (Number.isFinite(balVal) && rawDesc.length >= 2) {
+              candidates.push({ date: d, type: 'expense', typeExplicit: false, amount: NaN, bal: balVal, rawDesc, _curRef: cur.ref.join(' ') });
+            } else {
+              skipped += 1;
+              logSkippedImportRow('debit/credit empty', `${d} ${rawDesc || cur.linePreview || ''}`, skippedSamples);
+            }
+          }
+          cur = null;
+        }
+
+        for (let i = hdrEndIdx + 1; i < allPageRows.length; i++) {
+          const rawItems = allPageRows[i].items;
+          const items = mergeAdjacentNumericTokens(rawItems);
           const lineTxt = rowItemsToText(items);
           if (!lineTxt || isPdfNoiseRow(lineTxt)) continue;
-          // Skip repeated header rows on subsequent pages
-          const lt = lineTxt.toLowerCase();
-          if (/\bdate\b/.test(lt) && /narration|particular|description|withdrawal|deposit/.test(lt) && /\bbalance\b/.test(lt)) {
+
+          // Detect & skip repeated single-row or 2-row headers on multi-page PDFs
+          const repeated = detectPdfHeaderAt(allPageRows, i);
+          if (repeated) {
+            hdr = repeated.hdr;
+            learnNumericColumnClusters(allPageRows, hdr, i + repeated.span);
+            if (repeated.span === 2) i += 1;
             continue;
           }
 
           // Check if the leftmost cell starts with a date
           const firstTwo = items.slice(0, 2).map(it => it.str).join(' ');
           const rowDate = parseFlexibleDate(items[0].str) || parseFlexibleDate(firstTwo);
-          const nearDateCol = items[0].x <= hdr.dateX + 65;
+          const nearDateCol = items[0].x <= hdr.dateRight;
 
           if (rowDate && nearDateCol) {
             flushCur();
-            cur = { date: rowDate, desc: [], debit: [], credit: [], amt: [], type: [] };
+            cur = { date: rowDate, desc: [], ref: [], debit: [], credit: [], amt: [], type: [], bal: [], linePreview: lineTxt.slice(0, 120) };
             items.forEach(it => {
-              const col = nearestCol(it);
+              const col = assignPdfCol(hdr, it);
               if (col === 'date') {
                 const stripped = it.str
                   .replace(/\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g, '')
@@ -10042,6 +11483,10 @@
                   .replace(/\d{1,2}[\s\-\/](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-\/,]*\d{2,4}/gi, '')
                   .trim();
                 if (stripped && !/^\d{1,2}[\/\-\.]\d{1,2}/.test(stripped)) cur.desc.push(stripped);
+              } else if (col === 'valDate') {
+                // Explicitly ignored so value dates never pollute desc or debit
+              } else if (col === 'ref') {
+                cur.ref.push(it.str);
               } else if (col === 'desc') {
                 cur.desc.push(it.str);
               } else if (col === 'debit') {
@@ -10052,23 +11497,69 @@
                 cur.amt.push(it.str);
               } else if (col === 'type') {
                 cur.type.push(it.str);
+              } else if (col === 'bal') {
+                cur.bal.push(it.str);
               }
             });
           } else if (cur) {
-            // Continuation line: attach extra narration & fill missing debit/credit/amt if wrapped
+            // Continuation line: preserve narration up to 240 chars & fill wrapped numeric/sign/currency cells
             items.forEach(it => {
-              const col = nearestCol(it);
-              if (col === 'debit' && !cur.debit.length && /[\d,.]/.test(it.str)) cur.debit.push(it.str);
-              else if (col === 'credit' && !cur.credit.length && /[\d,.]/.test(it.str)) cur.credit.push(it.str);
-              else if (col === 'amt' && !cur.amt.length && /[\d,.]/.test(it.str)) cur.amt.push(it.str);
+              const col = assignPdfCol(hdr, it);
+              const isSignOrCurOrDigit = /[\d,.\-−–+₹$€£()]|dr|cr/i.test(it.str);
+              if (col === 'valDate') return;
+              if (col === 'ref') { cur.ref.push(it.str); return; }
+              if (col === 'debit' && !/\d/.test(cur.debit.join('')) && isSignOrCurOrDigit) cur.debit.push(it.str);
+              else if (col === 'credit' && !/\d/.test(cur.credit.join('')) && isSignOrCurOrDigit) cur.credit.push(it.str);
+              else if (col === 'amt' && !/\d/.test(cur.amt.join('')) && isSignOrCurOrDigit) cur.amt.push(it.str);
+              else if (col === 'bal' && !/\d/.test(cur.bal.join('')) && isSignOrCurOrDigit) cur.bal.push(it.str);
               else if (col === 'type' && !cur.type.length) cur.type.push(it.str);
               else if (col === 'desc' || (col === 'date' && !/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}$/.test(it.str))) {
-                if (cur.desc.join(' ').length < 140) cur.desc.push(it.str);
+                if (cur.desc.join(' ').length < 240) cur.desc.push(it.str);
               }
             });
           }
         }
         flushCur();
+        if (!candidates.length) return parsePdfLinesFallback(allPageRows);
+
+        // Cross-check & recover debits/credits using running closing balance deltas!
+        resolveTypesWithRunningBalance(candidates, true);
+
+        const results = [];
+        candidates.forEach(c => {
+          if (!Number.isFinite(c.amount) || c.amount <= 0) {
+            skipped += 1;
+            logSkippedImportRow('no amount / bal delta mismatch', `${c.date} ${c.rawDesc}`, skippedSamples);
+            return;
+          }
+          if (!c.typeExplicit && /credited|salary|refund|cashback|interest|dividend|sal cr|neft cr|ach c/i.test(c.rawDesc)) {
+            c.type = 'income';
+          }
+          const entry = buildParsedStmtEntry(c.date, c.type, c.amount, c.rawDesc, 'Statement Entry');
+          if (entry) results.push(entry);
+          else {
+            skipped += 1;
+            logSkippedImportRow('amount=0', `${c.date} ${c.rawDesc}`, skippedSamples);
+          }
+        });
+        stmtSkippedCount = skipped;
+        const hParts = [
+          `dateX:${hdr.dateX}`,
+          hdr.valDateX >= 0 ? `valDateX:${hdr.valDateX}` : null,
+          hdr.chqX >= 0 ? `chqX:${hdr.chqX}` : null,
+          hdr.debitX >= 0 ? `debitX:${hdr.debitX}` : null,
+          hdr.creditX >= 0 ? `creditX:${hdr.creditX}` : null,
+          hdr.amtX >= 0 ? `amtX:${hdr.amtX}` : null,
+          hdr.balX >= 0 ? `balX:${hdr.balX}` : null
+        ].filter(Boolean).join(' · ');
+        lastImportDebug = {
+          mode: 'pdf-table',
+          headerInfo: hParts,
+          rowOrder: candidates._order || 'auto',
+          clusters: hdr.learnedClusters || [],
+          skippedCount: skipped,
+          skippedSamples
+        };
         results.sort((a, b) => b.date.localeCompare(a.date));
         return results;
       }
@@ -10104,6 +11595,7 @@
         if (!parsed.length && rawText) {
           parsed = parseStatementText(rawText);
         }
+        logImportDiagnostics(parsed, 'pdf');
         return { parsed, rawText, totalPages };
       }
 
@@ -10307,7 +11799,6 @@
           pwInput.type = 'password';
           pwRow.style.display = 'none';
           pendingPdfBuffer = null;
-          document.getElementById('stmt-paste-input').value = rawText.slice(0, 60000);
           if (!parsed.length) {
             setPdfStatus(`Unlocked (${totalPages} page${totalPages === 1 ? '' : 's'}), but no transactions detected. Is it a scanned image PDF?`, 'err');
             return showToast('No text transactions found in PDF');
@@ -10335,7 +11826,7 @@
           } else {
             const msg = String((err && err.message) || '');
             if (msg.includes('Failed to load')) {
-              setPdfStatus('PDF engine missing (./vendor/pdf.min.js). Use the APK/PWA build or paste text below.', 'err');
+              setPdfStatus('PDF engine missing (./vendor/pdf.min.js). Use the APK/PWA build or import a CSV statement.', 'err');
             } else {
               setPdfStatus('Could not read this PDF file. Check if it is valid or corrupted.', 'err');
             }
@@ -10346,14 +11837,39 @@
         }
       }
 
+      function renderStmtDebugBox() {
+        const metaEl = document.getElementById('stmt-debug-meta');
+        const listEl = document.getElementById('stmt-debug-list');
+        if (!metaEl || !listEl) return;
+        const d = lastImportDebug || {};
+        const clTxt = (d.clusters && d.clusters.length)
+          ? ` | clusters: [${d.clusters.map(c => `${c.right}(×${c.count})`).join(', ')}]`
+          : '';
+        metaEl.textContent = `${d.mode || 'unknown'} · order: ${d.rowOrder || 'auto'} · ${d.headerInfo || 'none'}${clTxt}`;
+        const samples = d.skippedSamples || [];
+        if (!samples.length) {
+          listEl.innerHTML = `<div class="stmt-debug-row">No skipped sample lines recorded.</div>`;
+        } else {
+          listEl.innerHTML = samples.map(s =>
+            `<div class="stmt-debug-row"><span class="stmt-debug-reason">[${escapeHtml(s.reason)}]</span>${escapeHtml(s.text)}</div>`
+          ).join('');
+        }
+      }
+
       function openStmtSheet(preferredWallet) {
         haptic();
         stmtParsedItems = [];
+        stmtPreviewFilter = 'all';
+        stmtSkippedCount = 0;
+        lastImportDebug = { mode: '', headerInfo: '', rowOrder: '', clusters: [], skippedCount: 0, skippedSamples: [] };
+        const dbgBox = document.getElementById('stmt-debug-box');
+        if (dbgBox) dbgBox.style.display = 'none';
+        const warnEl = document.getElementById('stmt-warn-banner');
+        if (warnEl) warnEl.style.display = 'none';
         resetPdfState();
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
         document.getElementById('stmt-file-label').textContent = 'Pick PDF / CSV / TXT Statement';
-        document.getElementById('stmt-paste-input').value = '';
         document.getElementById('stmt-file-input').value = '';
         const targetW = preferredWallet && WALLETS.some(w => w.id === preferredWallet)
           ? preferredWallet
@@ -10371,19 +11887,114 @@
         bd.setAttribute('aria-hidden', 'true');
       }
 
+      function extractRuleKeyword(item) {
+        const cleaned = cleanBankNarration((item && (item.note || item.rawDesc)) || '')
+          .replace(/[^\w\s&]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+        if (!cleaned || cleaned === 'statement entry') return '';
+        return sanitizeText(cleaned, 30);
+      }
+
+      function saveRuleFromPreviewItem(idx) {
+        const it = stmtParsedItems[idx];
+        if (!it || it.type === 'transfer') return;
+        const kw = extractRuleKeyword(it);
+        if (!kw || kw.length < 2) return showToast('No clean keyword found');
+        const targetType = it.type === 'income' ? 'income' : 'expense';
+        const targetCat = it.category;
+
+        // Avoid duplicate rule; update category if same keyword+type already exists
+        let existingRule = catRules.find(r => r.type === targetType && r.keywords.includes(kw));
+        if (existingRule) {
+          existingRule.category = targetCat;
+        } else {
+          if (catRules.length >= 500) return showToast('Rule limit reached (500)');
+          catRules.unshift({
+            id: `rule_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            type: targetType,
+            keywords: [kw],
+            category: targetCat
+          });
+        }
+        saveCatRules();
+        if (activeTab === 'settings') renderSettingsRules();
+
+        // Re-apply to all matching rows in the current preview immediately
+        let updatedRows = 0;
+        stmtParsedItems.forEach(row => {
+          if (row.type !== targetType) return;
+          const hay = `${row.rawDesc || ''} ${row.note || ''}`.toLowerCase();
+          if (matchesKeyword(hay, kw)) {
+            if (row.category !== targetCat || row.source !== 'rule' || row.catChanged) {
+              row.category = targetCat;
+              row.origCat = targetCat;
+              row.source = 'rule';
+              row.catChanged = false;
+              if (row.type === 'expense') {
+                row.spendingType = inferSpendingType(row.rawDesc || row.note, targetCat, null);
+              }
+              updatedRows += 1;
+            }
+          }
+        });
+        haptic();
+        renderStmtPreview();
+        showToast(`Rule saved: "${kw}" → ${targetCat} (${updatedRows} row${updatedRows === 1 ? '' : 's'})`);
+      }
+
       function updateStmtTotals() {
         const chosen = stmtParsedItems.filter(it => it.selected);
+        const debitCount = chosen.filter(it => it.type === 'expense').length;
+        const creditCount = chosen.filter(it => it.type === 'income').length;
         const totIn = chosen.filter(it => it.type === 'income').reduce((a, b) => a + b.amount, 0);
         const totOut = chosen.filter(it => it.type === 'expense').reduce((a, b) => a + b.amount, 0);
         const dupCount = stmtParsedItems.filter(it => it.dup).length;
+        const reviewCount = stmtParsedItems.filter(it => (it.type !== 'transfer' && (it.category === 'Other' || Boolean(it.catChanged))) || Boolean(it.transferHint)).length;
         document.getElementById('stmt-sum-count').textContent = `${chosen.length}/${stmtParsedItems.length}`;
         document.getElementById('stmt-sum-in').textContent = compactMoney(totIn);
         document.getElementById('stmt-sum-out').textContent = compactMoney(totOut);
-        document.getElementById('stmt-dup-note').textContent = dupCount > 0
-          ? `${dupCount} duplicate${dupCount > 1 ? 's' : ''} unchecked · sorted newest first`
-          : 'Sorted newest first · edit any category';
-        const recFound = stmtParsedItems.filter(it => it.recMatch).length;
-        const recChosen = chosen.filter(it => it.recMatch && it.syncToCal).length;
+        const noteEl = document.getElementById('stmt-dup-note');
+        const noteParts = [`${String(debitCount)} Debit`, `${String(creditCount)} Credit`];
+        if (dupCount > 0) noteParts.push(`${String(dupCount)} dup${dupCount > 1 ? 's' : ''} unchecked`);
+        if (stmtSkippedCount > 0) {
+          noteParts.push(`<button class="stmt-skip-link" id="stmt-skip-toggle" type="button">${stmtSkippedCount} skipped</button>`);
+        }
+        noteEl.innerHTML = noteParts.join(' · ');
+        const skipToggle = document.getElementById('stmt-skip-toggle');
+        if (skipToggle) {
+          skipToggle.addEventListener('click', () => {
+            const box = document.getElementById('stmt-debug-box');
+            if (!box) return;
+            const willShow = box.style.display === 'none';
+            box.style.display = willShow ? 'block' : 'none';
+            if (willShow) renderStmtDebugBox();
+          });
+        }
+        const warnEl = document.getElementById('stmt-warn-banner');
+        if (warnEl) {
+          if (debitCount === 0 && stmtSkippedCount > 5) {
+            warnEl.style.display = 'block';
+            warnEl.textContent = `⚠ 0 debits detected with ${stmtSkippedCount} skipped rows — tap "${stmtSkippedCount} skipped" above to inspect columns.`;
+          } else {
+            warnEl.style.display = 'none';
+          }
+        }
+
+        const chipRow = document.getElementById('stmt-filter-row');
+        if (chipRow) {
+          chipRow.querySelectorAll('.stmt-filter-chip').forEach(ch => {
+            const k = ch.dataset.sfilter;
+            ch.classList.toggle('active', k === stmtPreviewFilter);
+            if (k === 'all') ch.textContent = `All (${stmtParsedItems.length})`;
+            if (k === 'review') ch.textContent = `Other / Check (${reviewCount})`;
+            if (k === 'dup') ch.textContent = `Duplicates (${dupCount})`;
+          });
+        }
+
+        const recFound = stmtParsedItems.filter(it => it.recMatch && it.type === 'expense').length;
+        const recChosen = chosen.filter(it => it.recMatch && it.syncToCal && it.type === 'expense').length;
         const syncBar = document.getElementById('stmt-cal-sync-bar');
         const syncLabel = document.getElementById('stmt-cal-sync-label');
         const syncChk = document.getElementById('stmt-cal-sync-toggle');
@@ -10401,31 +12012,73 @@
 
       function renderStmtPreview() {
         const listEl = document.getElementById('stmt-preview-list');
-        listEl.innerHTML = stmtParsedItems.map((it, idx) => {
+        const srcLabels = { rule: 'Rule', history: 'History', custom: 'Custom', auto: 'Auto', none: 'Check' };
+        const visible = stmtParsedItems
+          .map((it, idx) => ({ it, idx }))
+          .filter(({ it }) => {
+            if (stmtPreviewFilter === 'review') return (it.type !== 'transfer' && (it.category === 'Other' || Boolean(it.catChanged))) || Boolean(it.transferHint);
+            if (stmtPreviewFilter === 'dup') return Boolean(it.dup);
+            return true;
+          });
+
+        if (!visible.length) {
+          listEl.innerHTML = `<div class="tx-empty" style="padding:18px 12px;"><div class="tx-empty-sub">No entries in this filter.</div></div>`;
+          updateStmtTotals();
+          return;
+        }
+
+        listEl.innerHTML = visible.map(({ it, idx }) => {
+          const isXfer = it.type === 'transfer';
           const cats = it.type === 'income' ? getIncomeCats() : getExpenseCats();
           const opts = cats.map(c =>
             `<option value="${escapeHtml(c.id)}"${c.id === it.category ? ' selected' : ''}>${c.emoji} ${escapeHtml(c.id)}</option>`
           ).join('');
-          const sign = it.type === 'income' ? '+' : '−';
-          const cls = it.type === 'income' ? 'val-income' : 'val-expense';
+          const sign = isXfer ? '⇄ ' : (it.type === 'income' ? '+' : '−');
+          const cls = isXfer ? 'val-transfer' : (it.type === 'income' ? 'val-income' : 'val-expense');
+          const srcKey = isXfer ? 'auto' : (it.category === 'Other' && it.source !== 'rule' && it.source !== 'history' && it.source !== 'custom' ? 'check' : (it.source || 'none'));
+          const srcLabel = isXfer ? 'Transfer' : (srcLabels[srcKey] || 'Check');
+          const hasRawDiff = Boolean(it.rawDesc && (it.category === 'Other' || it.rawDesc.toLowerCase() !== String(it.note || '').toLowerCase()));
+          const spLabel = it.spendingType === 'want' ? 'Extra' : 'Must';
+          const walletOpts = WALLETS.map(w => `<option value="${escapeHtml(w.id)}"${w.id === it.toWallet ? ' selected' : ''}>→ ${escapeHtml(w.id)}</option>`).join('');
           return `
             <div class="stmt-row${it.dup ? ' dup' : ''}">
               <input class="stmt-check" type="checkbox" data-idx="${idx}" ${it.selected ? 'checked' : ''} />
               <div class="stmt-row-body">
                 <div class="stmt-row-top">
-                  <span class="stmt-row-title">${escapeHtml(it.note)}</span>
+                  <span class="stmt-row-title${hasRawDiff ? ' expandable' : ''}" data-raw-idx="${idx}" title="${hasRawDiff ? 'Tap to view raw narration' : ''}">${escapeHtml(it.note)}</span>
                   <span class="stmt-row-amt tabular ${cls}">${sign}${formatMoney(it.amount)}</span>
                 </div>
+                ${hasRawDiff ? `<div class="stmt-row-raw${it.showRaw ? ' open' : ''}" id="stmt-raw-${idx}">${escapeHtml(it.rawDesc)}</div>` : ''}
                 <div class="stmt-row-meta">
                   <span class="stmt-date">${escapeHtml(it.date)}</span>
-                  <select class="stmt-cat-select" data-idx="${idx}">${opts}</select>
-                  ${it.recMatch ? `<button class="stmt-rec-badge${it.syncToCal && autoSyncCal ? '' : ' off'}" data-idx="${idx}" type="button" title="Toggle Calendar sync">🔁 ${escapeHtml(it.recMatch.type)} · ${ordinalDay(it.recMatch.dueDay)}</button>` : ''}
+                  <span class="stmt-src-badge ${srcKey}">${srcLabel}</span>
+                  ${it.transferHint ? `
+                    <span class="stmt-xfer-badge">${escapeHtml(it.transferHint.label)}</span>
+                    <select class="stmt-type-select" data-idx="${idx}" aria-label="Entry type">
+                      <option value="expense"${it.type === 'expense' ? ' selected' : ''}>Expense</option>
+                      <option value="income"${it.type === 'income' ? ' selected' : ''}>Income</option>
+                      <option value="transfer"${it.type === 'transfer' ? ' selected' : ''}>Transfer</option>
+                    </select>` : ''}
+                  ${isXfer ? `<select class="stmt-towallet-select" data-idx="${idx}" aria-label="Destination wallet">${walletOpts}</select>` : `<select class="stmt-cat-select" data-idx="${idx}">${opts}</select>`}
+                  ${it.type === 'expense' ? `<button class="stmt-sp-badge ${it.spendingType === 'want' ? 'want' : 'need'}" data-idx="${idx}" type="button" title="Toggle Must / Extra">${spLabel}</button>` : ''}
+                  ${it.catChanged && !isXfer ? `<button class="stmt-save-rule-btn" data-idx="${idx}" type="button">Save Rule</button>` : ''}
+                  ${it.recMatch && it.type === 'expense' ? `<button class="stmt-rec-badge${it.syncToCal && autoSyncCal ? '' : ' off'}" data-idx="${idx}" type="button" title="Toggle Calendar sync">🔁 ${escapeHtml(it.recMatch.type)} · ${ordinalDay(it.recMatch.dueDay)}</button>` : ''}
                   ${it.dup ? '<span class="stmt-dup-badge">Duplicate</span>' : ''}
                 </div>
               </div>
             </div>`;
         }).join('');
 
+        listEl.querySelectorAll('.stmt-row-title.expandable').forEach(el => {
+          el.addEventListener('click', () => {
+            const i = Number(el.dataset.rawIdx);
+            const it = stmtParsedItems[i];
+            if (!it) return;
+            it.showRaw = !it.showRaw;
+            const rawEl = document.getElementById(`stmt-raw-${i}`);
+            if (rawEl) rawEl.classList.toggle('open', it.showRaw);
+          });
+        });
         listEl.querySelectorAll('.stmt-rec-badge').forEach(badge => {
           badge.addEventListener('click', e => {
             e.preventDefault();
@@ -10442,6 +12095,42 @@
             renderStmtPreview();
           });
         });
+        listEl.querySelectorAll('.stmt-sp-badge').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = stmtParsedItems[Number(btn.dataset.idx)];
+            if (!it || it.type !== 'expense') return;
+            it.spendingType = it.spendingType === 'want' ? 'need' : 'want';
+            haptic();
+            renderStmtPreview();
+          });
+        });
+        listEl.querySelectorAll('.stmt-save-rule-btn').forEach(btn => {
+          btn.addEventListener('click', () => saveRuleFromPreviewItem(Number(btn.dataset.idx)));
+        });
+        listEl.querySelectorAll('.stmt-type-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (!it) return;
+            it.type = sel.value;
+            if (it.type === 'transfer') {
+              it.category = 'Transfer';
+            } else {
+              const autoRes = autoCategorize(it.rawDesc || it.note, it.type);
+              it.category = autoRes.category;
+              it.source = autoRes.source;
+              it.spendingType = it.type === 'expense' ? autoRes.spendingType : 'need';
+            }
+            it.catChanged = false;
+            haptic();
+            renderStmtPreview();
+          });
+        });
+        listEl.querySelectorAll('.stmt-towallet-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (it) it.toWallet = sel.value;
+          });
+        });
         listEl.querySelectorAll('.stmt-check').forEach(chk => {
           chk.addEventListener('change', () => {
             stmtParsedItems[Number(chk.dataset.idx)].selected = chk.checked;
@@ -10450,7 +12139,14 @@
         });
         listEl.querySelectorAll('.stmt-cat-select').forEach(sel => {
           sel.addEventListener('change', () => {
-            stmtParsedItems[Number(sel.dataset.idx)].category = sel.value;
+            const it = stmtParsedItems[Number(sel.dataset.idx)];
+            if (!it) return;
+            it.category = sel.value;
+            it.catChanged = it.category !== it.origCat;
+            if (it.type === 'expense') {
+              it.spendingType = inferSpendingType(it.rawDesc || it.note, it.category, null);
+            }
+            renderStmtPreview();
           });
         });
         updateStmtTotals();
@@ -10684,28 +12380,54 @@
       document.getElementById('settings-import-stmt-btn').addEventListener('click', () => openStmtSheet('Bank'));
       document.getElementById('stmt-sheet-close').addEventListener('click', closeStmtSheet);
       document.getElementById('stmt-sheet-backdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeStmtSheet(); });
+      document.querySelectorAll('#stmt-filter-row .stmt-filter-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          haptic();
+          stmtPreviewFilter = ch.dataset.sfilter || 'all';
+          renderStmtPreview();
+        });
+      });
+      document.getElementById('stmt-copy-debug-btn').addEventListener('click', () => {
+        const d = lastImportDebug || {};
+        const lines = [
+          `KaasuFlow Import Debug`,
+          `mode: ${d.mode || 'unknown'}`,
+          `order: ${d.rowOrder || 'auto'}`,
+          `header: ${d.headerInfo || 'none'}`,
+          `clusters: ${JSON.stringify(d.clusters || [])}`,
+          `parsed: ${stmtParsedItems.length} (${stmtParsedItems.filter(x => x.type === 'expense').length} debit, ${stmtParsedItems.filter(x => x.type === 'income').length} credit)`,
+          `skipped: ${stmtSkippedCount}`,
+          `--- skipped samples ---`,
+          ...(d.skippedSamples || []).map(s => `[${s.reason}] ${s.text}`)
+        ];
+        const report = lines.join('\n');
+        if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+          try { window.AndroidBridge.shareText('KaasuFlow_Import_Debug.txt', 'text/plain', report); return; } catch (e) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => showToast('Debug info copied')).catch(() => showToast('Could not copy debug'));
+        } else {
+          showToast('Debug ready in panel');
+        }
+      });
       document.getElementById('stmt-back-btn').addEventListener('click', () => {
         document.getElementById('stmt-step-input').style.display = 'block';
         document.getElementById('stmt-step-preview').style.display = 'none';
       });
-      function runStatementParse() {
-        const raw = document.getElementById('stmt-paste-input').value.trim();
-        if (!raw && pendingPdfBuffer) {
-          handlePdfUnlock(document.getElementById('stmt-pdf-password').value);
-          return;
-        }
-        if (!raw) return showToast('Pick a file or paste statement text');
+      function runStatementTextParse(rawText) {
+        const raw = String(rawText || '').trim();
+        if (!raw) return showToast('Selected file is empty');
         stmtParsedItems = parseStatementText(raw);
+        logImportDiagnostics(stmtParsedItems, 'csv');
         annotateRecurringOnItems(stmtParsedItems);
         if (!stmtParsedItems.length) {
-          return showToast('Could not detect transactions');
+          return showToast('Could not detect transactions in file');
         }
         document.getElementById('stmt-step-input').style.display = 'none';
         document.getElementById('stmt-step-preview').style.display = 'block';
         renderStmtPreview();
         showToast(`Found ${stmtParsedItems.length} entries`);
       }
-      document.getElementById('stmt-parse-btn').addEventListener('click', runStatementParse);
       document.getElementById('stmt-pdf-unlock-btn').addEventListener('click', () => {
         handlePdfUnlock(document.getElementById('stmt-pdf-password').value);
       });
@@ -10736,7 +12458,6 @@
         const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
         if (isPdf) {
           resetPdfState();
-          document.getElementById('stmt-paste-input').value = '';
           setPdfStatus('Loading PDF offline...');
           const reader = new FileReader();
           reader.onload = () => {
@@ -10748,10 +12469,7 @@
         } else {
           resetPdfState();
           const reader = new FileReader();
-          reader.onload = () => {
-            document.getElementById('stmt-paste-input').value = String(reader.result || '');
-            runStatementParse();
-          };
+          reader.onload = () => runStatementTextParse(reader.result);
           reader.readAsText(file);
         }
       });
@@ -10775,27 +12493,51 @@
           return showToast(`Transaction limit is ${MAX_TRANSACTIONS}`);
         }
         const stamp = Date.now();
+        let importedDebits = 0, importedCredits = 0, importedTransfers = 0;
         chosen.forEach((it, i) => {
-          const amount = sanitizeAmount(it.amount);
-          if (!amount) return;
+          const amount = sanitizeAmount(Math.abs(Number(it.amount)));
+          if (!amount || amount <= 0) return;
+          const safeType = it.type === 'income' ? 'income' : (it.type === 'transfer' ? 'transfer' : 'expense');
+          if (safeType === 'transfer') {
+            const dest = WALLETS.some(w => w.id === it.toWallet) && it.toWallet !== targetWallet
+              ? it.toWallet
+              : (WALLETS.find(w => w.id !== targetWallet) || { id: 'Cash' }).id;
+            state.transactions.push({
+              id: `stmt_${stamp}_${i}`,
+              type: 'transfer',
+              amount,
+              category: 'Transfer',
+              wallet: targetWallet,
+              toWallet: dest,
+              date: sanitizeDate(it.date),
+              note: sanitizeText(it.note)
+            });
+            importedTransfers += 1;
+            return;
+          }
           const txEntry = {
             id: `stmt_${stamp}_${i}`,
-            type: it.type,
+            type: safeType,
             amount,
             category: sanitizeText(it.category, 20) || 'Other',
             wallet: targetWallet,
             date: sanitizeDate(it.date),
             note: sanitizeText(it.note)
           };
-          if (it.type === 'expense') txEntry.spendingType = 'need';
+          if (safeType === 'expense') {
+            txEntry.spendingType = it.spendingType === 'want' ? 'want' : 'need';
+            importedDebits += 1;
+          } else {
+            importedCredits += 1;
+          }
           state.transactions.push(txEntry);
         });
         let calRes = { added: 0, updated: 0 };
         if (autoSyncCal) {
           const recCandidates = chosen
-            .filter(it => it.recMatch && it.syncToCal)
+            .filter(it => it.type === 'expense' && it.recMatch && it.syncToCal)
             .map(it => Object.assign({}, it.recMatch, {
-              amount: Math.round((sanitizeAmount(it.amount) || it.recMatch.amount) * 100) / 100,
+              amount: Math.round((sanitizeAmount(Math.abs(Number(it.amount))) || it.recMatch.amount) * 100) / 100,
               category: sanitizeText(it.category, 20) || it.recMatch.category
             }));
           if (recCandidates.length) {
@@ -10807,12 +12549,19 @@
         rebuildMerchantIndex();
         closeStmtSheet();
         if (activeTab === 'budget') budgetSelectedWallet = targetWallet;
+        if (importedDebits > 0 && (activeFilter === 'Income' || activeFilter === 'Transfer')) activeFilter = 'All';
+        if (importedCredits > 0 && (activeFilter === 'Expense' || activeFilter === 'Transfer')) activeFilter = 'All';
         renderAll();
         const syncedCount = calRes.added + calRes.updated;
+        const summaryParts = [];
+        if (importedDebits > 0) summaryParts.push(`${importedDebits} debit`);
+        if (importedCredits > 0) summaryParts.push(`${importedCredits} credit`);
+        if (importedTransfers > 0) summaryParts.push(`${importedTransfers} transfer`);
+        const summaryTxt = summaryParts.length ? summaryParts.join(' + ') : `${chosen.length}`;
         if (syncedCount > 0) {
-          showToast(`Imported ${chosen.length} · ${syncedCount} synced to Calendar!`);
+          showToast(`Imported ${summaryTxt} into ${targetWallet} · ${syncedCount} synced!`);
         } else {
-          showToast(`Imported ${chosen.length} into ${targetWallet}!`);
+          showToast(`Imported ${summaryTxt} into ${targetWallet}!`);
         }
       });
 
@@ -11015,7 +12764,7 @@
       document.getElementById('streak-mode-select').addEventListener('change', e => {
         saveStreakMode(e.target.value);
         renderStreakCard();
-        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Want Days');
+        showToast(streakMode === 'strict' ? 'Streak: Strict ₹0 Total Days' : 'Streak: ₹0 Extra Days');
       });
 
       // Settings inline Monthly Budget (₹) synced to kaasuflow_monthly_budget
@@ -11222,9 +12971,31 @@
       document.getElementById('lock-setup-btn').addEventListener('click', () => openPinSheet('enable'));
       document.getElementById('lock-change-btn').addEventListener('click', () => openPinSheet('change'));
       document.getElementById('lock-disable-btn').addEventListener('click', () => openPinSheet('disable'));
-      document.getElementById('lock-now-btn').addEventListener('click', () => {
+      document.getElementById('lock-bio-toggle').addEventListener('change', e => {
+        const wantOn = Boolean(e.target.checked);
+        if (!appLockCfg.enabled) {
+          e.target.checked = false;
+          return;
+        }
+        if (!wantOn) {
+          appLockCfg.biometricEnabled = false;
+          saveAppLockCfg();
+          renderLockSettings();
+          showToast('Fingerprint Unlock disabled');
+          return;
+        }
+        if (!isBioAvailable()) {
+          e.target.checked = false;
+          return showToast(getBiometricStatus() === 'none_enrolled' ? 'Enroll a fingerprint in phone Settings first' : 'Fingerprint unavailable on this device');
+        }
+        // Keep checkbox unchecked until live fingerprint confirmation succeeds
+        e.target.checked = false;
+        triggerBiometricPrompt(true);
+      });
+      document.getElementById('lock-bio-btn').addEventListener('click', () => {
+        if (!isAppLocked || Date.now() < appLockCfg.lockoutUntil) return;
         haptic();
-        lockApp();
+        triggerBiometricPrompt(false);
       });
       document.getElementById('lock-auto-toggle').addEventListener('change', e => {
         appLockCfg.autoLock = Boolean(e.target.checked);
@@ -11246,7 +13017,7 @@
           if (!verifyPin(cur)) return showToast('Current PIN is incorrect');
         }
         if (pinSheetMode === 'disable') {
-          appLockCfg = { enabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
+          appLockCfg = { enabled: false, biometricEnabled: false, salt: '', hash: '', autoLock: true, fails: 0, lockoutUntil: 0 };
           isAppLocked = false;
           saveAppLockCfg();
           closePinSheet();
@@ -11259,6 +13030,7 @@
         const salt = generateSalt();
         appLockCfg = {
           enabled: true,
+          biometricEnabled: pinSheetMode === 'change' ? Boolean(appLockCfg.biometricEnabled) : false,
           salt,
           hash: sha256Hex(`${salt}:${nw}`),
           autoLock: appLockCfg.autoLock !== false,
@@ -11288,6 +13060,7 @@
 
       // Auto-lock on backgrounding (Browser + Android native lifecycle hooks)
       function triggerAutoLock() {
+        if (isBiometricPromptActive || Date.now() < bioCooldownUntil) return;
         if (appLockCfg.enabled && appLockCfg.autoLock !== false && !isAppLocked) {
           lockApp();
         }
@@ -11464,7 +13237,7 @@
           wallet = 'Bank';
         }
 
-        const category = autoCategorize(cleaned, type);
+        const category = autoCategorize(cleaned, type).category;
         const date = parseFlexibleDate(cleaned) || todayISO();
         const note = sanitizeText(
           cleaned

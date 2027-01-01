@@ -2,7 +2,7 @@
 
 **100% offline, private Liquid Glass personal money tracker** packaged as a single-file HTML web app, installable **PWA**, Android **APK**, and Google Play **AAB** (`com.kaasuflow.app`).
 
-- **Current Version:** `v1.0.19` (`versionCode: 20`)
+- **Current Version:** `v1.0.20` (`versionCode: 21`)
 - **Zero backend / Zero cloud / Zero build step:** Everything lives in a single self-contained [`index.html`](index.html) and persists locally in `localStorage`.
 - **Android SDK:** `minSdkVersion 24` · `targetSdkVersion 35`
 
@@ -60,15 +60,15 @@ kaasuflow/
 ├── KaasuFlow.1.0.19.nupkg      # NuGet static-assets package (MIT)
 ├── icon-512.png                # App icon (512×512)
 ├── android/
-│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.19, code 20)
+│   ├── AndroidManifest.xml     # Package com.kaasuflow.app (v1.0.20, code 21)
 │   ├── src/com/kaasuflow/app/
-│   │   └── MainActivity.java   # WebView + JS bridge (print, share, haptic, lock, textZoom)
+│   │   └── MainActivity.java   # WebView + JS bridge (print, share, haptic, lock, biometric, textZoom)
 │   ├── assets/index.html       # Synced copy of root index.html
 │   └── res/                    # Icons, themes, and app shortcuts XML
 ├── pwa/
 │   ├── index.html              # Synced copy of root index.html
 │   ├── manifest.json           # PWA manifest, shortcuts & Web Share Target
-│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.19)
+│   ├── sw.js                   # Offline cache worker (kaasuflow-pwa-v1.0.20)
 │   ├── icons/                  # Launcher & shortcut icons
 │   ├── .nojekyll
 │   └── .well-known/
@@ -177,6 +177,7 @@ Configured in `pwa/manifest.json` and `android/res/xml/shortcuts.xml`:
 
 ## Release Highlights
 
+- **`v1.0.20` (`code 21`):** Renamed **Need / Want** UI labels to **Must / Extra**; upgraded offline PDF/CSV/TXT bank statement importer (removed SMS paste/parsing, Two-Tier keyword matching, merged & 2-row split header support, right-edge numeric clustering, signed/minus/debit amount parser, running-balance delta flip & recovery, in-app skipped-row diagnostics, Indian narration cleaner, transfer hints, `Save Rule`); added offline **Fingerprint / Biometric Unlock** (`BiometricPrompt` alongside 4-digit PIN) and removed the test lock row from Settings.
 - **`v1.0.19` (`code 20`):** Added **100% offline Broker Holdings Auto-Import** for **Zerodha, Groww, Upstox, and Dhan** (CSV/TXT/TSV & password-protected PDF reports, broker auto-detection, smart `Equity`/`Mutual Fund`/`Gold` tagging, and duplicate-safe `Update` upsert).
 - **`v1.0.18` (`code 19`):** Added **Statement → Bills & Calendar Auto-Sync** (detects EMI/NACH/Loan, SIP, Subscription & Bill keywords on PDF/CSV/TXT import, tappable per-row badges, Auto/Manual toggles, `±3 day` weekend-shift deduplication, and 1-tap `Scan History`).
 - **`v1.0.17` (`code 18`):** Added **100% offline PDF bank statement import with password support** (bundled PDF.js `v3.11.174`, column-aware multi-line bank table parser, show/hide password toggle, Android `application/pdf` file chooser, PWA precaching).
